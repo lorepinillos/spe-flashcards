@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 6 — Summary Notes: Housing, Economics & Society</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1d4ed8;   --blue-l:#dbeafe;  --blue-m:#bfdbfe;
+  --red:#dc2626;    --red-l:#fee2e2;   --red-m:#fecaca;
+  --purple:#7c3aed; --purple-l:#ede9fe;--purple-m:#ddd6fe;
+  --teal:#0e7490;   --teal-l:#cffafe;  --teal-m:#a5f3fc;
+  --amber:#b45309;  --amber-l:#fef3c7; --amber-m:#fde68a;
+  --green:#15803d;  --green-l:#dcfce7; --green-m:#bbf7d0;
+  --text:#1e293b;   --muted:#64748b;   --border:#e2e8f0;
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#ffffff;color:var(--text);line-height:1.6;font-size:15px}
+
+/* HEADER */
+.page-header{background:#1e293b;color:#fff;padding:32px 40px;margin-bottom:0}
+.page-header h1{font-size:1.6rem;font-weight:800;margin-bottom:4px}
+.page-header p{opacity:.65;font-size:.9rem}
+.source-strip{background:#f8fafc;border-bottom:1px solid var(--border);padding:10px 40px;display:flex;flex-wrap:wrap;gap:8px;font-size:.75rem;color:var(--muted)}
+.src-badge{background:#fff;border:1px solid var(--border);border-radius:20px;padding:3px 10px;font-weight:600}
+
+/* LAYOUT */
+.container{max-width:960px;margin:0 auto;padding:32px 24px}
+
+/* BIG PICTURE BOX */
+.big-picture{background:#1e293b;color:#fff;border-radius:12px;padding:24px 28px;margin-bottom:40px}
+.big-picture h2{font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.6;margin-bottom:12px}
+.big-picture p{font-size:1.05rem;line-height:1.7}
+.big-picture strong{color:#93c5fd}
+
+/* SECTION */
+.section{margin-bottom:48px}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--border)}
+.section-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:#fff;flex-shrink:0}
+.section h2{font-size:1.2rem;font-weight:800}
+
+/* CONTENT BLOCKS */
+.block{border-left:4px solid var(--border);padding:16px 20px;margin-bottom:16px;border-radius:0 8px 8px 0}
+.block h3{font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.block ul{list-style:none;padding:0}
+.block ul li{padding:4px 0 4px 18px;position:relative;font-size:.9rem}
+.block ul li::before{content:'→';position:absolute;left:0;color:var(--muted);font-weight:700}
+.block p{font-size:.9rem;margin-bottom:8px}
+.block p:last-child{margin-bottom:0}
+
+/* KEY TERM */
+.term{display:inline-block;font-weight:700;border-bottom:2px solid;padding-bottom:1px}
+.term-blue{border-color:var(--blue);color:var(--blue)}
+.term-red{border-color:var(--red);color:var(--red)}
+.term-purple{border-color:var(--purple);color:var(--purple)}
+.term-teal{border-color:var(--teal);color:var(--teal)}
+.term-amber{border-color:var(--amber);color:var(--amber)}
+.term-green{border-color:var(--green);color:var(--green)}
+
+/* STAT BOX */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:16px 0}
+.stat-box{border:1px solid;border-radius:10px;padding:14px 16px;text-align:center}
+.stat-box .num{font-size:1.6rem;font-weight:800;display:block;line-height:1.1}
+.stat-box .label{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;opacity:.75;margin-top:4px;display:block}
+
+/* QUOTE */
+.quote{background:#f8fafc;border-left:4px solid #94a3b8;padding:14px 20px;border-radius:0 8px 8px 0;margin:16px 0;font-style:italic;color:#475569;font-size:.9rem}
+.quote cite{display:block;margin-top:8px;font-style:normal;font-weight:700;font-size:.78rem;color:var(--muted)}
+
+/* BOTTOM LINE */
+.bottom-line{border-radius:10px;padding:16px 20px;margin-top:20px;font-size:.88rem;line-height:1.6}
+.bottom-line strong{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;opacity:.8}
+
+/* TWO-COLUMN */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.two-col{grid-template-columns:1fr}.stats-grid{grid-template-columns:1fr 1fr}.container{padding:20px 16px}.page-header{padding:24px 20px}.source-strip{padding:10px 20px}}
+
+/* VERSUS */
+.versus{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:16px 0}
+.versus .side{border-radius:10px;padding:14px 16px;font-size:.85rem}
+.versus .vs{font-weight:900;font-size:1.2rem;color:var(--muted);text-align:center}
+
+/* CITY CARDS */
+.city-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}
+.city-card{border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.city-card .city-name{font-weight:700;font-size:.85rem;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.city-card ul{list-style:none;padding:0}
+.city-card ul li{font-size:.78rem;padding:3px 0 3px 14px;position:relative;color:#475569}
+.city-card ul li::before{content:'·';position:absolute;left:0;font-weight:900;color:var(--muted)}
+
+/* COLOR VARIANTS */
+.blue  {border-left-color:var(--blue)  !important;background:var(--blue-l)}
+.red   {border-left-color:var(--red)   !important;background:var(--red-l)}
+.purple{border-left-color:var(--purple)!important;background:var(--purple-l)}
+.teal  {border-left-color:var(--teal)  !important;background:var(--teal-l)}
+.amber {border-left-color:var(--amber) !important;background:var(--amber-l)}
+.green {border-left-color:var(--green) !important;background:var(--green-l)}
+
+.stat-box.blue{border-color:var(--blue-m);background:var(--blue-l);color:var(--blue)}
+.stat-box.red{border-color:var(--red-m);background:var(--red-l);color:var(--red)}
+.stat-box.purple{border-color:var(--purple-m);background:var(--purple-l);color:var(--purple)}
+.stat-box.teal{border-color:var(--teal-m);background:var(--teal-l);color:var(--teal)}
+.stat-box.amber{border-color:var(--amber-m);background:var(--amber-l);color:var(--amber)}
+.stat-box.green{border-color:var(--green-m);background:var(--green-l);color:var(--green)}
+
+.bottom-line.blue{background:var(--blue-l);border:1px solid var(--blue-m);color:var(--blue)}
+.bottom-line.red{background:var(--red-l);border:1px solid var(--red-m);color:var(--red)}
+.bottom-line.purple{background:var(--purple-l);border:1px solid var(--purple-m);color:var(--purple)}
+.bottom-line.teal{background:var(--teal-l);border:1px solid var(--teal-m);color:var(--teal)}
+.bottom-line.amber{background:var(--amber-l);border:1px solid var(--amber-m);color:var(--amber)}
+.bottom-line.green{background:var(--green-l);border:1px solid var(--green-m);color:var(--green)}
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>Session 6 — Housing, Economics &amp; Society</h1>
+  <p>Summary Notes · Key Concepts · Data &amp; Arguments</p>
+</div>
+<div class="source-strip">
+  <span>Sources:</span>
+  <span class="src-badge">📻 Dignity &amp; the Social Value of Housing (ESADE Podcast)</span>
+  <span class="src-badge">📊 Eurocities Housing Report 2025</span>
+  <span class="src-badge">📖 Rescuing Economics from Neoliberalism — Dani Rodrik</span>
+  <span class="src-badge">🏠 Decent Housing: What Does It Mean?</span>
+  <span class="src-badge">🌍 The Housing Crisis: Local, Not Global</span>
+</div>
+
+<div class="container">
+
+  <!-- BIG PICTURE -->
+  <div class="big-picture">
+    <h2>The Big Picture</h2>
+    <p>Housing has been <strong>transformed from a social right into a financial asset</strong>. This shift — driven by neoliberal economics, speculative investment, and regulatory failure — has produced a severe affordability crisis across European cities. The solution requires <strong>active state intervention</strong>, reclaiming the social value of housing, and building political will for policies that markets alone will never deliver.</p>
+  </div>
+
+  <!-- SECTION 1: HOUSING AS A HUMAN RIGHT -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num" style="background:var(--blue)">1</div>
+      <h2 style="color:var(--blue)">Housing as a Human Right</h2>
+    </div>
+
+    <div class="block blue">
+      <h3>What is a home? — Beyond "four walls and a roof"</h3>
+      <ul>
+        <li><span class="term term-blue">Ontological Security</span> — the sense of safety, continuity, and identity that a home provides</li>
+        <li>The place where we <strong>protect ourselves</strong>, return from a hostile world, build intimate relationships</li>
+        <li>Philosopher José María Esquirol: "Think of home as the cushion fort you built as a child — that shelter"</li>
+        <li>Housing sits at the centre of <strong>health, education, employment, and emotional development</strong></li>
+      </ul>
+    </div>
+
+    <div class="block blue">
+      <h3>Housing as Triple Capital</h3>
+      <div class="two-col">
+        <ul>
+          <li><strong>Human capital:</strong> health outcomes, cognitive development, educational attainment</li>
+          <li><strong>Social capital:</strong> community bonds, relationships, civic participation</li>
+          <li><strong>Cultural capital:</strong> identity, belonging, intergenerational continuity</li>
+        </ul>
+        <ul>
+          <li>Precarious housing destroys all three simultaneously</li>
+          <li>Children in poor housing: more school absences, worse health, shame, trauma</li>
+          <li>"Temporary" precarity often becomes permanent</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block blue">
+      <h3>UN Right to Adequate Housing — 7 Criteria</h3>
+      <div class="two-col">
+        <ul>
+          <li><strong>1. Legal security of tenure</strong></li>
+          <li><strong>2. Availability of services</strong> &amp; infrastructure</li>
+          <li><strong>3. Affordability</strong> (≤30% of income)</li>
+          <li><strong>4. Habitability</strong> (size, safety, climate protection)</li>
+        </ul>
+        <ul>
+          <li><strong>5. Accessibility</strong> (for vulnerable groups)</li>
+          <li><strong>6. Location</strong> (near employment, schools, healthcare)</li>
+          <li><strong>7. Cultural adequacy</strong></li>
+          <li>⚠️ All 7 must be met simultaneously</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="versus">
+      <div class="side" style="background:var(--blue-l);border:1px solid var(--blue-m)">
+        <strong style="color:var(--blue);display:block;margin-bottom:6px">Housing as a SOCIAL RIGHT</strong>
+        Source of human dignity · Foundation for health, education, development · Cannot be treated as commodity · State has obligation to guarantee
+      </div>
+      <div class="vs">VS</div>
+      <div class="side" style="background:var(--red-l);border:1px solid var(--red-m)">
+        <strong style="color:var(--red);display:block;margin-bottom:6px">Housing as a COMMODITY</strong>
+        Financial asset for investment · Subject to supply &amp; demand · Profit motive dominates · Dominant model since 2008 crisis
+      </div>
+    </div>
+
+    <div class="bottom-line blue">
+      <strong>Bottom line</strong>
+      We have "so internalised" the economic view of housing that we forgot its social value. The crisis is fundamentally a <em>values problem</em>, not just a market problem. Putting social value back at the centre is the prerequisite for any solution.
+    </div>
+  </div>
+
+  <!-- SECTION 2: THE HOUSING CRISIS IN NUMBERS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num" style="background:var(--red)">2</div>
+      <h2 style="color:var(--red)">The Housing Crisis in Numbers</h2>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box red"><span class="num">10.6%</span><span class="label">EU urban households spending &gt;40% income on housing</span></div>
+      <div class="stat-box red"><span class="num">1 in 4</span><span class="label">Young adults (18–29) overburdened by housing costs</span></div>
+      <div class="stat-box red"><span class="num">+48.1%</span><span class="label">EU house purchase price rise 2015–2023</span></div>
+      <div class="stat-box red"><span class="num">+18%</span><span class="label">EU average rent increase 2010–2022</span></div>
+      <div class="stat-box red"><span class="num">51.4%</span><span class="label">Spain rental price rise (10 years)</span></div>
+      <div class="stat-box red"><span class="num">3.4%</span><span class="label">Spain salary rise over same 10 years</span></div>
+      <div class="stat-box red"><span class="num">39%</span><span class="label">Mayors reporting housing unaffordable for their residents (2025)</span></div>
+      <div class="stat-box red"><span class="num">14%</span><span class="label">Cities where housing remains accessible</span></div>
+    </div>
+
+    <div class="block red">
+      <h3>City-Level Snapshots</h3>
+      <div class="city-grid">
+        <div class="city-card">
+          <div class="city-name">🇪🇸 Barcelona</div>
+          <ul><li>Median rent: €1,150/month</li><li>Home price: ~€320,000</li><li>Only 2% social housing</li><li>1 in 5 flats on platforms (Florence)</li></ul>
+        </div>
+        <div class="city-card">
+          <div class="city-name">🇬🇧 Manchester</div>
+          <ul><li>Median rent: £1,163–£1,524</li><li>Median home: £263,877</li><li>Social housing wait: 7–36 months</li><li>27% social housing stock</li></ul>
+        </div>
+        <div class="city-card">
+          <div class="city-name">🇩🇪 Berlin</div>
+          <ul><li>33% households overburdened</li><li>55,000–85,000 vacant investment units</li><li>+27,000 new residents in 2023</li><li>Near-doubled costs in a decade</li></ul>
+        </div>
+        <div class="city-card">
+          <div class="city-name">🇳🇱 Utrecht</div>
+          <ul><li>21% households overburdened</li><li>Social housing wait: 11+ years</li><li>Shortage: ~30,000 units</li><li>29% social housing stock</li></ul>
+        </div>
+        <div class="city-card">
+          <div class="city-name">🇭🇷 Zagreb</div>
+          <ul><li>Apt prices +55.1% (2019–2023)</li><li>Wages +30.9% same period</li><li>55,000–85,000 vacant units</li><li>Median rent: €11.29/m²</li></ul>
+        </div>
+        <div class="city-card">
+          <div class="city-name">🇳🇴 Oslo</div>
+          <ul><li>Median home: €600,000</li><li>Highest rents in Europe</li><li>Cost overburden: 21%</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="block red">
+      <h3>Key Drivers of the Crisis</h3>
+      <ul>
+        <li><span class="term term-red">Financialisation</span> — housing treated as investment asset, not social good</li>
+        <li><span class="term term-red">Short-term rentals</span> — Airbnb removes stock from long-term market</li>
+        <li><span class="term term-red">Insufficient social housing</span> — decades of under-investment across Europe</li>
+        <li><span class="term term-red">Population growth</span> — demand outpaces supply in major cities</li>
+        <li><span class="term term-red">Rising construction costs</span> — materials, labour shortages, energy costs</li>
+        <li><span class="term term-red">Ageing housing stock</span> — renovation needed but unaffordable for many owners</li>
+      </ul>
+    </div>
+
+    <div class="bottom-line red">
+      <strong>Bottom line</strong>
+      The crisis is structural, not cyclical. It won't self-correct. The problem worsened after 2008 and has never recovered — because the policies implemented post-crisis deepened financialisation rather than reversing it.
+    </div>
+  </div>
+
+  <!-- SECTION 3: NEOLIBERALISM & ECONOMICS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num" style="background:var(--purple)">3</div>
+      <h2 style="color:var(--purple)">Neoliberalism &amp; Economics — Rodrik</h2>
+    </div>
+
+    <div class="block purple">
+      <h3>What is Neoliberalism?</h3>
+      <ul>
+        <li>A <strong>specific policy framework</strong> — not "economics" in general</li>
+        <li>Core elements: free markets · deregulation · privatisation · fiscal austerity · free trade · free capital flows</li>
+        <li>Became so dominant it was confused with economics itself</li>
+        <li>Rodrik's key argument: <em>"Economics has a far richer toolkit than neoliberalism suggests"</em></li>
+      </ul>
+    </div>
+
+    <div class="block purple">
+      <h3>Washington Consensus — The Neoliberal Blueprint</h3>
+      <div class="two-col">
+        <ul>
+          <li>Fiscal austerity (cut government spending)</li>
+          <li>Privatisation of state assets</li>
+          <li>Trade liberalisation (remove tariffs)</li>
+          <li>Deregulation of markets</li>
+          <li>Free capital flows across borders</li>
+        </ul>
+        <ul>
+          <li>Imposed on developing countries by IMF/World Bank</li>
+          <li>One-size-fits-all: ignored local context</li>
+          <li>Undermined industrial policy</li>
+          <li>Result: uneven growth, rising inequality</li>
+          <li>Applied to housing → market-only solutions fail</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block purple">
+      <h3>Market Failures — Why Markets Can't Solve Housing Alone</h3>
+      <ul>
+        <li><strong>Externalities:</strong> investment drives gentrification and displaces low-income residents</li>
+        <li><strong>Public goods:</strong> affordable housing benefits communities, not just occupants</li>
+        <li><strong>Information asymmetries:</strong> tenants know less than landlords; power imbalance</li>
+        <li><strong>Natural monopoly tendencies:</strong> land is finite; whoever controls land controls access</li>
+        <li>→ All of these justify active state intervention in housing markets</li>
+      </ul>
+    </div>
+
+    <div class="block purple">
+      <h3>Policy Space &amp; Alternatives</h3>
+      <ul>
+        <li><span class="term term-purple">Policy space</span> = right of governments to use heterodox economic tools suited to their context</li>
+        <li>Valid tools: industrial policy, capital controls, targeted subsidies, public investment</li>
+        <li>Neoliberalism denied this space; heterodox economics reclaims it</li>
+        <li>Applied to housing: active public construction, rent controls, financialisation limits are all economically justified</li>
+      </ul>
+    </div>
+
+    <div class="quote">
+      "Neoliberalism is a label for a particular set of policy prescriptions. It is not the same as economics. Economists have a far richer set of tools — and must do a better job of separating what the discipline says from what neoliberal ideology requires."
+      <cite>— Dani Rodrik, Rescuing Economics from Neoliberalism (2017)</cite>
+    </div>
+
+    <div class="bottom-line purple">
+      <strong>Bottom line</strong>
+      The housing crisis is partly an economics crisis: market-only housing policy is based on neoliberal ideology, not on economics. The discipline actually supports strong public intervention — we just need to reclaim that space.
+    </div>
+  </div>
+
+  <!-- SECTION 4: HOUSING MODELS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num" style="background:var(--teal)">4</div>
+      <h2 style="color:var(--teal)">Housing Models Across Europe</h2>
+    </div>
+
+    <div class="block teal">
+      <h3>Social Housing Stock — A Huge Spectrum</h3>
+      <div class="stats-grid">
+        <div class="stat-box teal"><span class="num">42%</span><span class="label">Vienna (gold standard)</span></div>
+        <div class="stat-box teal"><span class="num">29%</span><span class="label">Utrecht</span></div>
+        <div class="stat-box teal"><span class="num">27%</span><span class="label">Manchester &amp; Rennes</span></div>
+        <div class="stat-box red"><span class="num">5%</span><span class="label">Braga &amp; Florence</span></div>
+        <div class="stat-box red"><span class="num">2%</span><span class="label">Barcelona (crisis level)</span></div>
+      </div>
+    </div>
+
+    <div class="block teal">
+      <h3>Types of Housing Provision</h3>
+      <ul>
+        <li><span class="term term-teal">Publicly owned housing</span> — directly managed by municipalities; Vienna, Sweden models</li>
+        <li><span class="term term-teal">Housing associations</span> — non-profits under public regulation; Netherlands, Germany, UK</li>
+        <li><span class="term term-teal">Cooperatives</span> — worker/resident-controlled; increasingly promoted across Europe</li>
+        <li><span class="term term-teal">Private rental</span> — market-priced; dominates Barcelona (40%), Berlin, Manchester (41%)</li>
+        <li><span class="term term-teal">Owner-occupation</span> — dominates Southern &amp; Eastern Europe (Florence 70%+, Zagreb, Lodz)</li>
+      </ul>
+    </div>
+
+    <div class="block teal">
+      <h3>Housing First — Ending Homelessness</h3>
+      <ul>
+        <li>Immediate, permanent housing + wraparound support — <strong>no preconditions</strong></li>
+        <li>No sobriety, employment, or treatment requirements before housing is offered</li>
+        <li>Evidence: better outcomes than "treatment-first" approaches</li>
+        <li>EU goal: end homelessness in Europe by 2030 (Lisbon Declaration 2021)</li>
+        <li>Key insight: housing is the <em>solution</em>, not the reward for rehabilitation</li>
+      </ul>
+    </div>
+
+    <div class="block teal">
+      <h3>Cost-Rent Model vs. Market Rent</h3>
+      <div class="versus" style="margin:0">
+        <div class="side" style="background:var(--teal-l);border:1px solid var(--teal-m)">
+          <strong style="color:var(--teal);display:block;margin-bottom:6px">Cost-Rent</strong>
+          Based on construction &amp; management costs · Stable regardless of market · Used by Vienna, non-profits · Requires public financing
+        </div>
+        <div class="vs">VS</div>
+        <div class="side" style="background:var(--red-l);border:1px solid var(--red-m)">
+          <strong style="color:var(--red);display:block;margin-bottom:6px">Market Rent</strong>
+          Based on supply &amp; demand · Rises with speculation · Excludes low-income · Vulnerable to financialisation
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-line teal">
+      <strong>Bottom line</strong>
+      Cities with large social housing sectors are more resilient to market volatility. The size of the social housing stock is the single best predictor of housing affordability. This is a political choice, not an economic inevitability.
+    </div>
+  </div>
+
+  <!-- SECTION 5: CITY RESPONSES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num" style="background:var(--amber)">5</div>
+      <h2 style="color:var(--amber)">City Responses &amp; Innovation</h2>
+    </div>
+
+    <div class="block amber">
+      <h3>Barcelona Housing Plan 2026–2033</h3>
+      <ul>
+        <li><strong>Ban all tourist flats by 2028</strong> → 10,000 units returned to residential market</li>
+        <li>City-wide <strong>rental price index</strong> for equitable rents across neighbourhoods</li>
+        <li>IMHAB manages 12,800 units (up from 7,500 in 2015)</li>
+        <li>ESAL Framework: long-term leases of public land to cooperatives — 1,000 homes; 60% affordable rent, 40% cohousing</li>
+        <li><strong>Modular construction:</strong> delivery time -30%, CO2 emissions -35% (cross-laminated timber)</li>
+        <li>Participatory process: citizens, professionals, housing advocates via the Social Housing Council (CHSB)</li>
+      </ul>
+    </div>
+
+    <div class="block amber">
+      <h3>Manchester Housing Strategy 2022–2032</h3>
+      <ul>
+        <li>Target: <strong>36,000 new homes in 10 years</strong>, including 10,000 affordable</li>
+        <li><span class="term term-amber">Manchester Living Rent (MLR)</span> — capped at or below Local Housing Allowance</li>
+        <li>"This City" (council vehicle) + Greater Manchester Pension Fund joint venture: 1,583–1,600 homes</li>
+        <li><strong>Brownfield-first:</strong> 99% of new homes on brownfield sites; 81% within 500m of public transport</li>
+        <li>National Housing Bank (2025): £16bn public → unlocks £53bn private investment</li>
+        <li>UK Section 106: only delivered 2.8% affordable homes (viability loophole exploited by developers)</li>
+      </ul>
+    </div>
+
+    <div class="block amber">
+      <h3>Key Innovation Strategies Across Europe</h3>
+      <div class="two-col">
+        <ul>
+          <li><strong>New construction + renovation</strong> combined</li>
+          <li><strong>Modular/industrialised building</strong> (speed + climate)</li>
+          <li><strong>Public-private partnerships</strong> (share risk)</li>
+          <li><strong>Non-profit housing associations</strong></li>
+          <li><strong>Cooperatives &amp; land trusts</strong></li>
+        </ul>
+        <ul>
+          <li><strong>Vacancy taxes</strong> (penalise empty investment units)</li>
+          <li><strong>Short-term rental regulation</strong></li>
+          <li><strong>Affordable quotas</strong> in new developments</li>
+          <li><strong>Integrated urban regeneration</strong></li>
+          <li><strong>Housing First programmes</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bottom-line amber">
+      <strong>Bottom line</strong>
+      Cities are innovating — but they cannot solve this alone. They face structural constraints: limited land, expensive financing, regulatory barriers, and competition from investment funds. Multi-level governance (local + national + EU) is essential.
+    </div>
+  </div>
+
+  <!-- SECTION 6: EU POLICY -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num" style="background:var(--green)">6</div>
+      <h2 style="color:var(--green)">EU Policy &amp; Solutions</h2>
+    </div>
+
+    <div class="block green">
+      <h3>European Affordable Housing Plan — Key Milestones</h3>
+      <ul>
+        <li>First-ever <strong>EU Commissioner for Housing</strong>: Dan Jørgensen (2024)</li>
+        <li><strong>European Affordable Housing Plan</strong> — first EU-level housing strategy</li>
+        <li>EU Parliament <strong>Special Committee on Housing Crisis</strong> (Dec 2024, 33 MEPs, 12 months)</li>
+        <li><strong>Mayors for Housing Alliance</strong>: 16 city leaders advocating jointly at EU level</li>
+        <li>Only 14% of cities report housing remains accessible (2025 Eurocities survey)</li>
+      </ul>
+    </div>
+
+    <div class="block green">
+      <h3>Key EU Policy Tools</h3>
+      <ul>
+        <li><span class="term term-green">Cohesion Policy</span> — 2025 mid-term review: first time affordable housing acknowledged as investment priority</li>
+        <li><span class="term term-green">State Aid (SGEI) Reform</span> — expanding Services of General Economic Interest to cover more households; reform urgently needed</li>
+        <li><span class="term term-green">EPBD 2024</span> — Energy Performance of Buildings Directive: 16% energy reduction in residential buildings by 2030</li>
+        <li><span class="term term-green">Social Climate Fund</span> — supports vulnerable households through energy-efficient renovations (ETS2)</li>
+        <li><span class="term term-green">European Semester</span> — housing cost overburden rate monitored; proposal to lower threshold from 40% to 25%</li>
+      </ul>
+    </div>
+
+    <div class="block green">
+      <h3>The "Decent Housing" Framework — What Good Policy Must Achieve</h3>
+      <ul>
+        <li>Housing is <strong>not only a national matter</strong> — EU can shape frameworks, funding, and guidance</li>
+        <li>Solutions must operate at <strong>all levels simultaneously</strong>: EU, national, regional, local</li>
+        <li>Requires: <strong>legislative reform</strong> + <strong>economic investment</strong> + <strong>social commitment</strong></li>
+        <li>Private sector and third sector must be involved — but government must set the rules</li>
+        <li>No single solution: complex problem requires intersection of <strong>multiple institutions and systems</strong></li>
+      </ul>
+    </div>
+
+    <div class="quote">
+      "There is no simple solution. Complex problems are defined precisely by the absence of simple solutions. But the prerequisite is putting the social value of housing back at the centre — and making brave political decisions."
+      <cite>— Ignasi Martí, Director, ESADE Observatory of Decent Housing</cite>
+    </div>
+
+    <div class="bottom-line green">
+      <strong>Bottom line</strong>
+      The EU is at a turning point: housing has finally become a European issue, not just a national one. The tools exist. The window of political momentum is now. The question is whether governments will use them boldly enough.
+    </div>
+  </div>
+
+  <!-- MASTER KEY CONCEPTS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num" style="background:#1e293b">★</div>
+      <h2>Master Key Concepts — Quick Reference</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px">
+      <div class="block blue" style="margin:0"><strong class="term term-blue">Ontological Security</strong><br><span style="font-size:.82rem">The deep safety &amp; identity a home provides</span></div>
+      <div class="block blue" style="margin:0"><strong class="term term-blue">Housing Dignity</strong><br><span style="font-size:.82rem">Housing as human, social &amp; cultural capital</span></div>
+      <div class="block red" style="margin:0"><strong class="term term-red">Cost Overburden Rate</strong><br><span style="font-size:.82rem">&gt;40% income on housing = overburdened</span></div>
+      <div class="block red" style="margin:0"><strong class="term term-red">Financialisation</strong><br><span style="font-size:.82rem">Housing as investment asset, not social good</span></div>
+      <div class="block purple" style="margin:0"><strong class="term term-purple">Washington Consensus</strong><br><span style="font-size:.82rem">Neoliberal policy blueprint — failed for housing</span></div>
+      <div class="block purple" style="margin:0"><strong class="term term-purple">Policy Space</strong><br><span style="font-size:.82rem">Right to use heterodox tools — reclaim it</span></div>
+      <div class="block teal" style="margin:0"><strong class="term term-teal">Vienna Model</strong><br><span style="font-size:.82rem">42% social housing — the gold standard</span></div>
+      <div class="block teal" style="margin:0"><strong class="term term-teal">Housing First</strong><br><span style="font-size:.82rem">Permanent housing immediately, no preconditions</span></div>
+      <div class="block amber" style="margin:0"><strong class="term term-amber">Manchester Living Rent</strong><br><span style="font-size:.82rem">Rents capped at Local Housing Allowance</span></div>
+      <div class="block amber" style="margin:0"><strong class="term term-amber">Modular Construction</strong><br><span style="font-size:.82rem">-30% delivery time, -35% CO2 (Barcelona)</span></div>
+      <div class="block green" style="margin:0"><strong class="term term-green">EU Housing Commissioner</strong><br><span style="font-size:.82rem">Dan Jørgensen — first ever (2024)</span></div>
+      <div class="block green" style="margin:0"><strong class="term term-green">SGEI Reform</strong><br><span style="font-size:.82rem">Expand state aid for social housing — urgent</span></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

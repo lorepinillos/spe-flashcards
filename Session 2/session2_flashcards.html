@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 2 Flashcards – Globalization & Meritocracy</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --glob:#1d4ed8;    --glob-l:#dbeafe;
+  --ideo:#7c3aed;    --ideo-l:#ede9fe;
+  --neo:#dc2626;     --neo-l:#fee2e2;
+  --merit:#b45309;   --merit-l:#fef3c7;
+  --dem:#15803d;     --dem-l:#dcfce7;
+  --pop:#0e7490;     --pop-l:#cffafe;
+  --bg:#f1f5f9;--white:#fff;--text:#1e293b;--muted:#64748b;
+  --radius:16px;--shadow:0 4px 20px rgba(0,0,0,.12);
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{background:linear-gradient(135deg,#1e293b,#334155);color:#fff;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header h1{font-size:1.3rem;font-weight:700}
+header p{font-size:.8rem;opacity:.65;margin-top:3px}
+.mode-btns{display:flex;gap:8px}
+.mode-btn{padding:8px 18px;border:2px solid rgba(255,255,255,.35);border-radius:40px;background:transparent;color:#fff;font-size:.85rem;font-weight:600;cursor:pointer;transition:.2s}
+.mode-btn:hover,.mode-btn.active{background:#fff;color:#1e293b;border-color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px;padding:10px 28px;background:#fff;border-bottom:1px solid #e2e8f0}
+.leg{display:flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:20px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+#fc-view,#pin-view{display:none}
+#fc-view.on,#pin-view.on{display:block}
+#fc-view{padding:28px 16px}
+.fc-wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:20px;align-items:center}
+.prog-row{width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.prog-text{font-size:.8rem;color:var(--muted)}
+.stats{display:flex;gap:14px}
+.stat{text-align:center}
+.stat-n{font-size:1.2rem;font-weight:700}
+.stat-l{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.s-know .stat-n{color:#15803d}.s-again .stat-n{color:#dc2626}.s-left .stat-n{color:#1d4ed8}
+.prog-bar{width:100%;height:6px;background:#e2e8f0;border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#1d4ed8,#b45309);border-radius:4px;transition:width .4s}
+.card-box{width:100%;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;border-top:6px solid #e2e8f0;transition:box-shadow .2s}
+.card-box:hover{box-shadow:0 6px 28px rgba(0,0,0,.16)}
+.card-front{padding:40px 36px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;min-height:260px;justify-content:center}
+.c-emoji{font-size:3.5rem;line-height:1}
+.c-cat{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:3px 12px;border-radius:20px}
+.c-term{font-size:1.5rem;font-weight:700;line-height:1.25}
+.c-hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+.card-back{display:none;padding:32px 36px;gap:14px;flex-direction:column;border-top:1px solid #f1f5f9;background:#fafafa;min-height:260px}
+.card-back.show{display:flex}
+.b-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.b-emoji{font-size:1.8rem;line-height:1}
+.b-term{font-size:1.1rem;font-weight:700}
+.b-cat{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 10px;border-radius:12px}
+.divider{height:1px;background:#e2e8f0}
+.b-def{font-size:.93rem;line-height:1.65}
+.b-extra{font-size:.8rem;color:var(--muted);line-height:1.5;padding-top:10px;border-top:1px dashed #e2e8f0}
+.action-row{width:100%;display:none;gap:12px}
+.action-row.show{display:flex}
+.act-btn{flex:1;padding:15px;border:none;border-radius:14px;font-size:.95rem;font-weight:700;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.act-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-know{background:#dcfce7;color:#15803d}
+.btn-again{background:#fee2e2;color:#dc2626}
+.nav-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.nav-btn{padding:8px 16px;border:1px solid #e2e8f0;border-radius:40px;background:#fff;font-size:.82rem;cursor:pointer;transition:.15s;color:var(--text)}
+.nav-btn:hover{background:#f1f5f9}
+.nav-btn.pri{background:#1e293b;color:#fff;border-color:#1e293b}
+#done-screen{display:none;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:40px 20px}
+#done-screen.show{display:flex}
+#done-screen h2{font-size:1.8rem}
+#done-screen p{color:var(--muted);max-width:400px;line-height:1.55}
+#pin-view{padding:20px}
+.pin-title{text-align:center;margin-bottom:18px;color:var(--muted);font-size:1rem;font-weight:700}
+.masonry{columns:4 260px;column-gap:14px}
+.pin{break-inside:avoid;margin-bottom:14px;border-radius:14px;background:var(--white);box-shadow:var(--shadow);overflow:hidden;border-left:5px solid #e2e8f0;transition:.2s}
+.pin:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.15)}
+.pin-body{padding:18px}
+.p-cat{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 9px;border-radius:12px;display:inline-block;margin-bottom:9px}
+.p-emoji{display:block;margin-bottom:7px;line-height:1}
+.p-term{font-weight:700;margin-bottom:7px;line-height:1.25}
+.p-def{color:#475569;line-height:1.55}
+.p-extra{margin-top:9px;font-size:.76rem;color:var(--muted);line-height:1.45;padding-top:8px;border-top:1px solid #f1f5f9}
+.sz-lg .p-emoji{font-size:2.4rem}.sz-lg .p-term{font-size:1.1rem}.sz-lg .p-def{font-size:.88rem}
+.sz-md .p-emoji{font-size:1.9rem}.sz-md .p-term{font-size:1rem}.sz-md .p-def{font-size:.83rem}
+.sz-sm .p-emoji{font-size:1.4rem}.sz-sm .p-term{font-size:.88rem}.sz-sm .p-def{font-size:.78rem}
+.glob {background:var(--glob-l); color:var(--glob); border-left-color:var(--glob)!important; border-top-color:var(--glob)!important}
+.ideo {background:var(--ideo-l); color:var(--ideo); border-left-color:var(--ideo)!important; border-top-color:var(--ideo)!important}
+.neo  {background:var(--neo-l);  color:var(--neo);  border-left-color:var(--neo)!important;  border-top-color:var(--neo)!important}
+.merit{background:var(--merit-l);color:var(--merit);border-left-color:var(--merit)!important;border-top-color:var(--merit)!important}
+.dem  {background:var(--dem-l);  color:var(--dem);  border-left-color:var(--dem)!important;  border-top-color:var(--dem)!important}
+.pop  {background:var(--pop-l);  color:var(--pop);  border-left-color:var(--pop)!important;  border-top-color:var(--pop)!important}
+.card-box.glob {border-top-color:var(--glob)}
+.card-box.ideo {border-top-color:var(--ideo)}
+.card-box.neo  {border-top-color:var(--neo)}
+.card-box.merit{border-top-color:var(--merit)}
+.card-box.dem  {border-top-color:var(--dem)}
+.card-box.pop  {border-top-color:var(--pop)}
+@media(max-width:580px){header h1{font-size:1.05rem}.c-term{font-size:1.2rem}.card-front{padding:28px 20px}.card-back{padding:24px 20px}.masonry{columns:1}}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>📚 Session 2 — Globalization &amp; Meritocracy</h1>
+    <p>30 concepts · 6 categories · 2 study modes</p>
+  </div>
+  <div class="mode-btns">
+    <button class="mode-btn active" id="btn-fc"  onclick="setMode('fc')">🃏 Flashcards</button>
+    <button class="mode-btn"        id="btn-pin" onclick="setMode('pin')">🔲 Pinterest</button>
+  </div>
+</header>
+
+<div class="legend">
+  <span class="leg glob"> <span class="dot" style="background:var(--glob)"></span>Globalization</span>
+  <span class="leg ideo"> <span class="dot" style="background:var(--ideo)"></span>Ideologies</span>
+  <span class="leg neo">  <span class="dot" style="background:var(--neo)"></span>Neoliberalism &amp; Backlash</span>
+  <span class="leg merit"><span class="dot" style="background:var(--merit)"></span>Meritocracy</span>
+  <span class="leg dem">  <span class="dot" style="background:var(--dem)"></span>Democracy &amp; Work</span>
+  <span class="leg pop">  <span class="dot" style="background:var(--pop)"></span>Populism &amp; Disempowerment</span>
+</div>
+
+<div id="fc-view" class="on">
+  <div class="fc-wrap">
+    <div class="prog-row" style="width:100%">
+      <span class="prog-text" id="prog-text">Card 1 of 30</span>
+      <div class="stats">
+        <div class="stat s-know"><div class="stat-n" id="s-know">0</div><div class="stat-l">✅ Know it</div></div>
+        <div class="stat s-again"><div class="stat-n" id="s-again">0</div><div class="stat-l">🔄 Studying</div></div>
+        <div class="stat s-left"><div class="stat-n" id="s-left">30</div><div class="stat-l">📌 Left</div></div>
+      </div>
+    </div>
+    <div style="width:100%"><div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div></div>
+    <div class="card-box" id="card-box" onclick="flipCard()">
+      <div class="card-front" id="card-front"></div>
+      <div class="card-back"  id="card-back"></div>
+    </div>
+    <div class="action-row" id="action-row">
+      <button class="act-btn btn-know"  onclick="event.stopPropagation();markKnow()">✅ I knew it!</button>
+      <button class="act-btn btn-again" onclick="event.stopPropagation();markAgain()">🔄 Study again</button>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="prevCard()">← Prev</button>
+      <button class="nav-btn" onclick="shuffle()">🔀 Shuffle</button>
+      <button class="nav-btn" onclick="restart()">↺ Restart</button>
+      <button class="nav-btn pri" onclick="nextCard()">Next →</button>
+    </div>
+    <div id="done-screen">
+      <div style="font-size:4.5rem">🎉</div>
+      <h2>Round complete!</h2>
+      <p id="done-msg"></p>
+      <div class="nav-row"><button class="nav-btn pri" onclick="restart()">↺ Start over</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="pin-view">
+  <p class="pin-title">All 30 concepts · sorted by relevance · scroll to explore</p>
+  <div class="masonry" id="pin-grid"></div>
+</div>
+
+<script>
+const cards=[
+  // GLOBALIZATION
+  {id:1,emoji:'🌐',cat:'glob',sz:'lg',
+   term:'Globalization',
+   def:'The inexorable integration of markets, nation-states, and technologies to a degree never witnessed before. Enables the world to reach individuals, corporations, and nation-states farther, faster, deeper, and cheaper than ever before.',
+   extra:'Multidimensional: economic, political, social, and cultural aspects. Not a single process — an umbrella for many interlocking changes.'},
+  {id:2,emoji:'🔗',cat:'glob',sz:'sm',
+   term:'Internationalization',
+   def:'The intensification of cross-border interactions and interdependence between countries. A more limited concept than globalization — refers to relationships between nations, not transformation of global structures.',
+   extra:'Distinction: internationalization increases ties between nations; globalization dissolves the primacy of national borders.'},
+  {id:3,emoji:'🔓',cat:'glob',sz:'sm',
+   term:'Liberalization',
+   def:'The removal of government restrictions on movements between countries to create an "open" and "integrated" world economy. Includes removal of tariffs, capital controls, and trade barriers.',
+   extra:'Core mechanism of neoliberal globalization — the premise that open markets produce the best outcomes.'},
+  {id:4,emoji:'📱',cat:'glob',sz:'sm',
+   term:'Universalization',
+   def:'The spreading of products, objects, and experiences to ALL corners of the Earth. Local and regional cultures encounter the same global goods and media.',
+   extra:'Example: iPhone. Global brands become universal reference points across very different societies.'},
+  {id:5,emoji:'🍔',cat:'glob',sz:'sm',
+   term:'Westernization / McWorld',
+   def:'A progressive process of cultural transformation of the planet towards Western-based cultural patterns. Often experienced as the imposition of US/European cultural norms on the rest of the world.',
+   extra:'Critique: erases local traditions and diversity. Linked to concept of cultural imperialism.'},
+  {id:6,emoji:'📍',cat:'glob',sz:'md',
+   term:'Deterritorialization',
+   def:'The radical change in geography whereby places, distances, and territorial borders lose a large part of their value and influence. Physical location becomes less decisive in economic and cultural life.',
+   extra:'Example: low-cost flights collapsing geographic distance. Digital communication makes location almost irrelevant for many transactions.'},
+
+  // IDEOLOGIES
+  {id:7,emoji:'💡',cat:'ideo',sz:'md',
+   term:'Ideologies',
+   def:'Ideas and beliefs widely shared and accepted as true by significant groups of people. They offer a template to explain the world, help organise information, and convert complexity into easily interpretable patterns.',
+   extra:'Key features: proselytical (spread their values), set the agenda of topics to be discussed, shape what seems natural or inevitable.'},
+  {id:8,emoji:'📈',cat:'ideo',sz:'lg',
+   term:'Market Globalism',
+   def:'The dominant ideology of globalization. Believes: globalization is inevitable and benefits everyone, no one controls it, it spreads democracy, and market mechanisms are the primary instrument for achieving the public good.',
+   extra:'Core claim: free markets = freedom and prosperity for all. Used to justify deregulation, privatisation, and removal of social protections.'},
+  {id:9,emoji:'🏛️',cat:'ideo',sz:'md',
+   term:'Authoritarian Globalism',
+   def:'An ideology opposing the anti-state Western model. Advocates state control, social stability, and withdrawal from international commitments. Rule of law ≠ democracy. Relativism and Realpolitik over universal values.',
+   extra:'Characteristics: fear of external influences, opposition to transfer of sovereignty, resistance to supranational institutions.'},
+  {id:10,emoji:'🚫',cat:'ideo',sz:'md',
+   term:'Anti-globalization',
+   def:'An ideology opposed to globalization based on emotional populism. Protectionist in trade, identity, and migration. Fears external influences and opposes transfer of sovereignty.',
+   extra:'Distinction from alter-globalization: anti-globalization rejects connectivity itself; alter-globalization rejects only its CAPITALIST form.'},
+  {id:11,emoji:'🌱',cat:'ideo',sz:'md',
+   term:'Alter-globalization',
+   def:'Not against connectivity but against CAPITALIST globalization. Advocates: global Marshall Plan, Tobin tax, abolition of tax havens, strict environmental agreements, reform of WTO, and a globalization sensitive to gender issues.',
+   extra:'Goal: more equitable global development. Create new World Development Institution managed by the Global South. Transparency and accountability in global governance.'},
+
+  // NEOLIBERALISM & BACKLASH
+  {id:12,emoji:'💰',cat:'neo',sz:'lg',
+   term:'Neoliberal Globalization',
+   def:'The dominant form of globalization in the Western world. Combines globalization\'s core concepts with deregulation and privatisation. Based on the ideology of market globalism — markets as best allocators of resources and opportunities.',
+   extra:'Key policies: deregulation, privatisation of public assets, elimination of social welfare, and restrictions on labour migration (while freeing capital).'},
+  {id:13,emoji:'⚖️',cat:'neo',sz:'md',
+   term:'Deregulation',
+   def:'The easing of restrictions on capital flow and investment, plus elimination of government regulations seen as unfair trade barriers. Includes removal of protections for workers, consumers, and the environment.',
+   extra:'Result: markets can operate without "interference" — but also without safeguards against exploitation and environmental destruction.'},
+  {id:14,emoji:'🏗️',cat:'neo',sz:'md',
+   term:'Privatisation of Public Assets',
+   def:'Selling state-owned enterprises, goods, and services to private investors in the name of efficiency. Includes banks, highways, power, healthcare, education, and publicly owned natural resources (water, minerals, forests, land).',
+   extra:'Critique: public goods become private profits; those who cannot pay lose access to essential services.'},
+  {id:15,emoji:'📉',cat:'neo',sz:'lg',
+   term:'Economic Causes of Backlash',
+   def:'• Job losses: offshoring hollowed out manufacturing in high-income countries\n• Wage stagnation: global labour competition weakened workers\' bargaining power\n• Rising inequality: gains concentrated among skilled workers and capital owners\n• Deindustrialisation of entire regions (Rust Belt, UK industrial areas)\n• 2008 Financial Crisis eroding trust in global systems',
+   extra:'Key insight: globalization created winners AND losers — and the losers were systematically ignored by elites.'},
+  {id:16,emoji:'🗳️',cat:'neo',sz:'md',
+   term:'Political Causes of Backlash',
+   def:'• Loss of national sovereignty to trade agreements and supranational bodies\n• Perception that elites benefit more than citizens\n• Rise of populist movements framing globalization as harmful to "ordinary people"\n• Distrust in WTO, IMF as undemocratic\n• Brexit as symbolic backlash event',
+   extra:'Common thread: citizens feel decisions affecting their lives are made elsewhere, without their voice.'},
+  {id:17,emoji:'🧊',cat:'neo',sz:'lg',
+   term:'Tip of the Iceberg (Stiglitz)',
+   def:'Visible tip: daily experience of inequality (jobs that don\'t pay enough, rising costs, deep anxiety).\nSubmerged base: the RULES structuring the economy — financial regulation, tax structure, trade agreements, labour law, structural discrimination.\nFoundation: large forces — technology and globalization.',
+   extra:'Implication: you cannot fix inequality by addressing only visible symptoms. Must reform the underlying structures.'},
+
+  // MERITOCRACY
+  {id:18,emoji:'🏆',cat:'merit',sz:'lg',
+   term:'Meritocracy',
+   def:'A system in which advancement and rewards are based on individual ability and talent, not class privilege or wealth. Central premise: "If everyone has an equal chance, the winners deserve their winnings."',
+   extra:'Coined by Michael Young (1958) in "The Rise of the Meritocracy" — written as a WARNING, not an ideal. Young predicted meritocracy would produce hubris and humiliation.'},
+  {id:19,emoji:'⚠️',cat:'merit',sz:'lg',
+   term:'The Problem with Meritocracy (Sandel)',
+   def:'Two levels of failure: (1) The PRACTICE falls short of the ideal — equality of opportunity doesn\'t actually exist. (2) The IDEAL itself is morally flawed — even a perfect meritocracy would be problematic.',
+   extra:'Key argument: a perfect meritocracy generates hubris among winners and humiliation among losers — poisoning democratic solidarity.'},
+  {id:20,emoji:'😤',cat:'merit',sz:'lg',
+   term:'Meritocratic Hubris',
+   def:'The tendency of winners to inhale too deeply of their success — forgetting the luck and good fortune that helped them. Produces the smug conviction that successful people fully deserve their fate and that those at the bottom deserve theirs.',
+   extra:'"Meritocratic hubris is the moral companion of technocratic politics." It makes solidarity nearly impossible and fuels contempt for those who have not succeeded.'},
+  {id:21,emoji:'😞',cat:'merit',sz:'lg',
+   term:'Politics of Humiliation',
+   def:'The psychological impact on "losers" in a meritocratic system: outward resentment of winners COMBINED with inward self-doubt. More combustible than simple injustice because losers may blame themselves, not the system.',
+   extra:'Differs from politics of injustice: rather than blaming a rigged system, the meritocratic loser thinks "my failure is my own doing." This combination of outward resentment + inward self-doubt is politically explosive.'},
+  {id:22,emoji:'📢',cat:'merit',sz:'md',
+   term:'Rhetoric of Rising',
+   def:'Political messaging promising upward mobility through hard work and talent. Slogan: "Work hard and play by the rules and you can rise as far as your talents will take you." Used by Reagan, Bush, Clinton, Obama, and Hillary Clinton.',
+   extra:'Problem: the rhetoric now rings hollow — actual social mobility has DECREASED. Only 1 in 20 born in the bottom income fifth will reach the top fifth.'},
+  {id:23,emoji:'🎓',cat:'merit',sz:'md',
+   term:'Meritocratic Credentials Problem',
+   def:'Credentials are assumed to demonstrate pure merit — but they actually reflect economic advantage. SAT scores track family income. Wealthy parents buy test prep, private counselors, and expensive extracurriculars.',
+   extra:'Stats: more than two-thirds of Ivy League students come from the top 20% of income. At Princeton and Yale, more students from top 1% than from entire bottom 60%.'},
+  {id:24,emoji:'📊',cat:'merit',sz:'md',
+   term:'Failure of Equality of Opportunity',
+   def:'Equality of opportunity alone cannot address inequality or build a good society. Mobility depends less on the "spur of poverty" than on access to education, healthcare, and resources — which are unequally distributed.',
+   extra:'Countries with highest mobility tend to have the GREATEST equality (Nordic model). Easier to rise from poverty in Canada, Germany, or Denmark than in the US.'},
+
+  // DEMOCRACY & WORK
+  {id:25,emoji:'👷',cat:'dem',sz:'lg',
+   term:'Dignity of Work',
+   def:'Work is not only about making a living — it is about contributing to the common good and winning social recognition for doing so. Essential values from dignified work: fellowship, community, shared identity, participation in public ventures.',
+   extra:'MLK: "All labor has dignity." A sanitation worker is as significant as a physician — failure to do either job leads to harm. Society must align PAY and RECOGNITION with the actual importance of work.'},
+  {id:26,emoji:'🏥',cat:'dem',sz:'md',
+   term:'Essential Workers',
+   def:'Workers whose labour is essential to society\'s functioning — revealed during crises like pandemics. Delivery workers, grocery clerks, warehouse workers, truckers, nurse assistants, childcare workers, home health aides.',
+   extra:'Paradox: often NOT the best-paid or most socially honored workers. COVID-19 exposed the gap between who is truly essential and who is rewarded most.'},
+  {id:27,emoji:'🤝',cat:'dem',sz:'lg',
+   term:'Two Conceptions of the Common Good',
+   def:'CONSUMERIST: common good = maximising consumer welfare; adding up individual preferences. Works even in a fragmented society.\nCIVIC: common good arrived at only through deliberation with fellow citizens about worthy ends. Requires shared spaces, civic bonds, and genuine encounter across differences.',
+   extra:'Sandel argues the civic conception is essential for democracy. The consumerist version hollows out public life and leaves citizens isolated consumers rather than active participants.'},
+  {id:28,emoji:'🕊️',cat:'dem',sz:'md',
+   term:'Democracy and Humility',
+   def:'Democracy requires citizens from different walks of life to encounter one another in common spaces. Meritocracy\'s conviction that people deserve their market rewards makes solidarity almost impossible.',
+   extra:'"There, but for the grace of God, or the accident of birth, or the mystery of fate, go I." Humility is the civic virtue that reconnects winners and losers in a shared fate.'},
+
+  // POPULISM & DISEMPOWERMENT
+  {id:29,emoji:'🖥️',cat:'pop',sz:'md',
+   term:'Technocracy',
+   def:'A way of governing that drains public discourse of moral argument — treating ideologically contestable questions as matters of technical expertise. Places faith in markets and specialists. Narrows the scope of democratic argument.',
+   extra:'Effect: citizens sense decisions are made "elsewhere, out of public view" — by administrative agencies, central banks, bond markets, and corporate lobbyists. Produces growing democratic disempowerment.'},
+  {id:30,emoji:'💥',cat:'pop',sz:'lg',
+   term:'Populist Backlash',
+   def:'Political uprising in response to decades of rising inequality and meritocratic elites who look down on non-credentialed workers. NOT only economic — also moral and cultural: about social esteem as much as wages. Legitimate grievances entangled with xenophobia and nationalism.',
+   extra:'Two misdiagnoses: (1) "It\'s just racism/identity" — misses the deeper legitimacy. (2) "It\'s just economic dislocation" — absolves governing elites.\nReal cause: elites eroded the dignity of work and left people feeling disrespected and humiliated.'},
+];
+
+const catName={
+  glob:'Globalization',ideo:'Ideologies',neo:'Neoliberalism & Backlash',
+  merit:'Meritocracy',dem:'Democracy & Work',pop:'Populism & Disempowerment'
+};
+
+let deck=[...cards],idx=0,knownIds=new Set(),againIds=new Set(),revealed=false;
+
+function setMode(m){
+  document.getElementById('fc-view').classList.toggle('on',m==='fc');
+  document.getElementById('pin-view').classList.toggle('on',m==='pin');
+  document.getElementById('btn-fc').classList.toggle('active',m==='fc');
+  document.getElementById('btn-pin').classList.toggle('active',m==='pin');
+  if(m==='pin') buildPin();
+}
+
+function render(){
+  const done=document.getElementById('done-screen'),box=document.getElementById('card-box'),actRow=document.getElementById('action-row');
+  if(deck.length===0){
+    box.style.display='none';actRow.classList.remove('show');done.classList.add('show');
+    const k=knownIds.size,a=againIds.size;
+    document.getElementById('done-msg').textContent=`You knew ${k} card${k!==1?'s':''} and are still studying ${a}. `+(a===0?'Perfect score! 🏆':'Keep reviewing the marked ones!');
+    updateProgress();return;
+  }
+  done.classList.remove('show');box.style.display='';actRow.classList.remove('show');revealed=false;
+  const c=deck[idx];
+  document.getElementById('card-front').innerHTML=`
+    <div class="c-emoji">${c.emoji}</div>
+    <span class="c-cat ${c.cat}">${catName[c.cat]}</span>
+    <div class="c-term">${c.term}</div>
+    <div class="c-hint">👆 Click to reveal definition</div>`;
+  document.getElementById('card-back').className='card-back';
+  document.getElementById('card-back').innerHTML=`
+    <div class="b-header">
+      <span class="b-emoji">${c.emoji}</span>
+      <div><span class="b-cat ${c.cat}">${catName[c.cat]}</span><div class="b-term">${c.term}</div></div>
+    </div>
+    <div class="divider"></div>
+    <div class="b-def">${c.def.replace(/\n/g,'<br>')}</div>
+    ${c.extra?`<div class="b-extra">${c.extra}</div>`:''}`;
+  document.getElementById('card-box').className='card-box '+c.cat;
+  updateProgress();
+}
+
+function updateProgress(){
+  const total=cards.length,done=knownIds.size;
+  document.getElementById('prog-text').textContent=deck.length>0?`Card ${idx+1} of ${deck.length} remaining`:'Done!';
+  document.getElementById('prog-fill').style.width=(done/total*100)+'%';
+  document.getElementById('s-know').textContent=knownIds.size;
+  document.getElementById('s-again').textContent=againIds.size;
+  document.getElementById('s-left').textContent=deck.length;
+}
+
+function flipCard(){
+  if(deck.length===0)return;
+  if(!revealed){revealed=true;document.getElementById('card-back').classList.add('show');document.getElementById('action-row').classList.add('show');}
+  else{revealed=false;document.getElementById('card-back').classList.remove('show');document.getElementById('action-row').classList.remove('show');}
+}
+
+function markKnow(){const c=deck[idx];knownIds.add(c.id);againIds.delete(c.id);deck.splice(idx,1);if(idx>=deck.length&&deck.length>0)idx=0;render();}
+function markAgain(){const c=deck[idx];againIds.add(c.id);deck.splice(idx,1);deck.push(c);if(idx>=deck.length)idx=0;render();}
+function nextCard(){if(deck.length===0)return;idx=(idx+1)%deck.length;render();}
+function prevCard(){if(deck.length===0)return;idx=(idx-1+deck.length)%deck.length;render();}
+function shuffle(){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}idx=0;render();}
+function restart(){deck=[...cards];knownIds.clear();againIds.clear();idx=0;document.getElementById('done-screen').classList.remove('show');document.getElementById('card-box').style.display='';render();}
+
+function buildPin(){
+  const grid=document.getElementById('pin-grid');grid.innerHTML='';
+  const order={lg:0,md:1,sm:2};
+  [...cards].sort((a,b)=>order[a.sz]-order[b.sz]).forEach(c=>{
+    const p=document.createElement('div');p.className=`pin sz-${c.sz} ${c.cat}`;
+    p.innerHTML=`<div class="pin-body"><span class="p-cat ${c.cat}">${catName[c.cat]}</span><span class="p-emoji">${c.emoji}</span><div class="p-term">${c.term}</div><div class="p-def">${c.def.replace(/\n/g,'<br>')}</div>${c.extra?`<div class="p-extra">${c.extra}</div>`:''}</div>`;
+    grid.appendChild(p);
+  });
+}
+
+render();
+</script>
+</body>
+</html>

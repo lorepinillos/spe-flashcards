@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session 3 — Feminism, Globalization & Inequality · Flashcards</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdf5f0;
+      --shadow: 0 2px 16px rgba(100,50,30,0.09);
+      --shadow-hover: 0 8px 32px rgba(100,50,30,0.18);
+
+      --coral:      #f5c5b0;
+      --coral-text: #7a2e10;
+      --rose:       #f5d0d8;
+      --rose-text:  #7a1a38;
+      --sand:       #f5e8c8;
+      --sand-text:  #6a4a10;
+      --terrac:     #e8c0a8;
+      --terrac-text:#6a2a10;
+      --sage:       #d0e8d0;
+      --sage-text:  #1a5a2a;
+      --sky:        #c8ddf0;
+      --sky-text:   #1a3a6a;
+      --lavender:   #ddd0f0;
+      --lav-text:   #3a1a6a;
+      --blush:      #f0d0e8;
+      --blush-text: #6a1a5a;
+      --gold:       #f0e8c0;
+      --gold-text:  #5a4a10;
+      --slate:      #d0d8e8;
+      --slate-text: #2a3a5a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); font-family: 'Inter', sans-serif; color: #1e120a; min-height: 100vh; }
+
+    header {
+      text-align: center;
+      padding: 52px 24px 36px;
+      background: linear-gradient(135deg, #fdf5f0 0%, #f5e5d8 100%);
+      border-bottom: 1px solid rgba(180,100,60,0.15);
+    }
+    header .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #9a5a3a; margin-bottom: 10px; }
+    header h1 { font-family: 'Playfair Display', serif; font-size: clamp(26px, 5vw, 46px); font-weight: 700; color: #1e0e06; line-height: 1.15; margin-bottom: 12px; }
+    header h1 em { font-style: italic; color: #8a3a1a; }
+    header p { font-size: 14px; color: #7a5a48; max-width: 540px; margin: 0 auto 22px; line-height: 1.6; }
+
+    .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0 24px 10px; }
+    .chip { padding: 6px 16px; border-radius: 100px; font-size: 12px; font-weight: 500; cursor: pointer; border: 1.5px solid rgba(160,80,40,0.22); background: white; color: #5a3a28; transition: all 0.2s; }
+    .chip:hover, .chip.active { background: #2a1408; color: white; border-color: #2a1408; }
+
+    .stats { text-align: center; font-size: 12px; color: #9a7a68; padding: 8px 24px 28px; letter-spacing: 0.04em; }
+    .stats span { color: #5a3a28; font-weight: 600; }
+
+    .board { column-count: 4; column-gap: 18px; padding: 0 24px 60px; max-width: 1400px; margin: 0 auto; }
+    @media (max-width: 1200px) { .board { column-count: 3; } }
+    @media (max-width: 860px)  { .board { column-count: 2; } }
+    @media (max-width: 540px)  { .board { column-count: 1; } }
+
+    .card { break-inside: avoid; margin-bottom: 18px; border-radius: 16px; background: #fff; box-shadow: var(--shadow); transition: transform 0.25s, box-shadow 0.25s; overflow: hidden; position: relative; }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .card.hidden { display: none; }
+
+    .card-band { height: 6px; }
+    .card-body { padding: 18px 20px 20px; }
+    .rank { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; font-size: 11px; font-weight: 700; margin-bottom: 10px; }
+    .tag { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; margin-bottom: 12px; margin-left: 6px; }
+    .concept { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; line-height: 1.25; margin-bottom: 8px; color: #100806; }
+    .author { font-size: 11px; font-weight: 500; color: #9a7a68; margin-bottom: 10px; font-style: italic; }
+    .definition { font-size: 13px; line-height: 1.65; color: #2a1a10; }
+    .formula { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: rgba(140,70,30,0.05); font-size: 12.5px; font-style: italic; line-height: 1.55; color: #4a2a18; border-left: 3px solid rgba(140,70,30,0.2); }
+    .vs-table { margin-top: 12px; width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    .vs-table th { padding: 5px 8px; text-align: left; font-weight: 600; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: #7a5a48; border-bottom: 1px solid rgba(140,70,30,0.12); }
+    .vs-table td { padding: 5px 8px; vertical-align: top; color: #2a1a10; border-bottom: 1px solid rgba(140,70,30,0.06); }
+    .vs-table tr:last-child td { border-bottom: none; }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .pill { padding: 4px 10px; border-radius: 100px; font-size: 11.5px; font-weight: 500; background: rgba(140,70,30,0.07); color: #2a1a10; }
+    .likelihood { position: absolute; top: 16px; right: 16px; font-size: 10px; color: #c8784a; letter-spacing: 1px; }
+
+    .theme-intersect .card-band { background: linear-gradient(90deg, #d05030, #f0a080); }
+    .theme-intersect .rank { background: var(--coral); color: var(--coral-text); }
+    .theme-intersect .tag  { background: var(--coral); color: var(--coral-text); }
+
+    .theme-feminism .card-band { background: linear-gradient(90deg, #c03060, #f080a8); }
+    .theme-feminism .rank { background: var(--rose); color: var(--rose-text); }
+    .theme-feminism .tag  { background: var(--rose); color: var(--rose-text); }
+
+    .theme-globalization .card-band { background: linear-gradient(90deg, #3870b8, #80b0e8); }
+    .theme-globalization .rank { background: var(--sky); color: var(--sky-text); }
+    .theme-globalization .tag  { background: var(--sky); color: var(--sky-text); }
+
+    .theme-neoliberal .card-band { background: linear-gradient(90deg, #c09020, #f0d060); }
+    .theme-neoliberal .rank { background: var(--gold); color: var(--gold-text); }
+    .theme-neoliberal .tag  { background: var(--gold); color: var(--gold-text); }
+
+    .theme-theory .card-band { background: linear-gradient(90deg, #8038a8, #c080e0); }
+    .theme-theory .rank { background: var(--lavender); color: var(--lav-text); }
+    .theme-theory .tag  { background: var(--lavender); color: var(--lav-text); }
+
+    .theme-postcolonial .card-band { background: linear-gradient(90deg, #b05830, #e0a878); }
+    .theme-postcolonial .rank { background: var(--terrac); color: var(--terrac-text); }
+    .theme-postcolonial .tag  { background: var(--terrac); color: var(--terrac-text); }
+
+    .theme-labor .card-band { background: linear-gradient(90deg, #28906a, #78d0a8); }
+    .theme-labor .rank { background: var(--sage); color: var(--sage-text); }
+    .theme-labor .tag  { background: var(--sage); color: var(--sage-text); }
+
+    .theme-politics .card-band { background: linear-gradient(90deg, #b04070, #e080b0); }
+    .theme-politics .rank { background: var(--blush); color: var(--blush-text); }
+    .theme-politics .tag  { background: var(--blush); color: var(--blush-text); }
+
+    .theme-concepts .card-band { background: linear-gradient(90deg, #507898, #98b8d8); }
+    .theme-concepts .rank { background: var(--slate); color: var(--slate-text); }
+    .theme-concepts .tag  { background: var(--slate); color: var(--slate-text); }
+
+    footer { text-align: center; padding: 28px; font-size: 12px; color: #b09080; border-top: 1px solid rgba(160,80,40,0.12); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">ESADE · C8 · Session 3</div>
+  <h1>Feminism, Globalization &amp;<br/><em>Increasing Inequalities</em></h1>
+  <p>45 flashcards ordered by exam likelihood — most critical concepts first. Filter by category to study specific themes.</p>
+</header>
+
+<div class="filters">
+  <button class="chip active" onclick="filterCards('all',event)">All (45)</button>
+  <button class="chip" onclick="filterCards('intersect',event)">Intersectionality</button>
+  <button class="chip" onclick="filterCards('feminism',event)">Feminisms</button>
+  <button class="chip" onclick="filterCards('globalization',event)">Globalization</button>
+  <button class="chip" onclick="filterCards('neoliberal',event)">Neoliberalism</button>
+  <button class="chip" onclick="filterCards('postcolonial',event)">Postcolonial</button>
+  <button class="chip" onclick="filterCards('labor',event)">Labor &amp; Gender</button>
+  <button class="chip" onclick="filterCards('theory',event)">Theory</button>
+  <button class="chip" onclick="filterCards('politics',event)">Politics</button>
+  <button class="chip" onclick="filterCards('concepts',event)">Key Concepts</button>
+</div>
+<div class="stats">Showing <span id="count">45</span> of 45 cards · ordered by exam relevance</div>
+
+<main class="board" id="board">
+
+  <!-- 1 -->
+  <div class="card theme-intersect" data-cat="intersect">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">1</span><span class="tag">Intersectionality</span></div>
+      <div class="concept">Intersectionality</div>
+      <div class="author">Dr. Kimberlé Crenshaw (1989)</div>
+      <div class="definition">A framework highlighting the ways in which different identity categories — race, gender, class, sexual orientation, disability, nationality — <strong>interact and overlap to produce distinct and compounding forms of discrimination</strong>. Oppression does not operate along a single axis; it is multidimensional and its combinations produce qualitatively different experiences that cannot be reduced to a sum of parts.</div>
+      <div class="formula">Core critique of mainstream feminism: "we're all women so we're all fighting for the same thing" is false — different women face different struggles shaped by the intersection of all their identities.</div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="card theme-feminism" data-cat="feminism">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">2</span><span class="tag">Feminisms</span></div>
+      <div class="concept">Glass Ceiling Feminism — Critique</div>
+      <div class="author">Video 1 speaker · Session 3</div>
+      <div class="definition">The "glass ceiling" metaphor describes a barrier preventing women from reaching the top of organisational hierarchies. <strong>Critique:</strong> It is <em>inherently elitist</em> — "grounded from the very outset in hierarchies." Only those already <em>near the top</em> (typically white and/or affluent women) can reach a ceiling to break. The metaphor is therefore irrelevant to poor women, working-class women, women of colour, and trans women of colour — the majority of women globally.</div>
+      <div class="formula">"Glass ceiling feminism is grounded from the very outset in hierarchies — those who are already high enough to reach the ceiling are probably white and if not white then already affluent."</div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="card theme-feminism" data-cat="feminism">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">3</span><span class="tag">Feminisms</span></div>
+      <div class="concept">Bourgeois / Mainstream Feminism — Critique</div>
+      <div class="author">Video 1 · Session 3</div>
+      <div class="definition">The dominant, most-documented form of feminism — associated with white, middle/upper-class women's concerns (executive pay equity, leadership positions, Hollywood representation). <strong>Critical argument:</strong> This is not THE feminism — it is <em>one</em> kind of feminism, over-represented because it is better documented. Feminist movements existed in Latin America, Africa, and Asia but went systematically undocumented. <strong>Documentation bias ≠ primacy</strong>.</div>
+      <div class="formula">"Bourgeois feminism, white voice feminism... is unfortunately the most represented feminism today and most people think that IS feminism." — Video 1</div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="card theme-neoliberal" data-cat="neoliberal">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">4</span><span class="tag">Neoliberalism</span></div>
+      <div class="concept">Neoliberalism — Full Definition</div>
+      <div class="author">Parekh &amp; Wilcox, Stanford Encyclopedia (2020)</div>
+      <div class="definition">Rooted in classical liberal economic thought; claims that a largely unregulated capitalist economy: (1) embodies the ideal of free individual choice; (2) maximises economic efficiency and growth; (3) promotes technological progress; (4) achieves distributive justice. Key institutions: <strong>WTO, IMF, World Bank</strong>.</div>
+      <div class="pill-list">
+        <span class="pill">1. Trade liberalisation</span>
+        <span class="pill">2. Deregulation</span>
+        <span class="pill">3. Privatisation of public assets</span>
+        <span class="pill">4. Elimination of social welfare programmes</span>
+        <span class="pill">5. Immigration restrictions</span>
+      </div>
+      <div class="formula">Feminist conclusion: globalization has been "a system hostile or antagonistic to women." (Jaggar 2001)</div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="card theme-neoliberal" data-cat="neoliberal">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">5</span><span class="tag">Neoliberalism</span></div>
+      <div class="concept">Structural Adjustment Policies (SAPs)</div>
+      <div class="author">World Bank / IMF · Parekh &amp; Wilcox (2020)</div>
+      <div class="definition">Since the early 1980s, the World Bank and IMF have required debtor nations — primarily in the Global South — to adopt SAPs as a <strong>condition of borrowing money or improving loan terms</strong>. SAPs require: removing government regulation, eliminating social welfare programmes, and promoting market competition. Feminist critique: SAPs have <strong>disproportionately harmed women</strong> by eliminating healthcare, education, and social safety nets that women and children rely on most.</div>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="card theme-labor" data-cat="labor">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">6</span><span class="tag">Labor &amp; Gender</span></div>
+      <div class="concept">Global Assembly Line &amp; Feminisation of Labor</div>
+      <div class="author">Parekh &amp; Wilcox (2020) · Session 3 Slides</div>
+      <div class="definition">In the Global South, foreign-owned manufacturing and assembly plants proliferate in <strong>free trade zones</strong> (areas exempt from labour and environmental regulation). Historically, industrial expansion brought more jobs to men; the global assembly line primarily employs <strong>women</strong> — creating a new "international, industrial proletariat" that is predominantly female. Women are preferred by employers as they can be paid less, are less likely to unionise, and can be more easily dismissed.</div>
+      <div class="formula">Three structural injustices of neoliberal globalization: (1) Inequalities harm democracy; (2) Precariousness harms the Welfare State; (3) Sweatshops harm Human Rights.</div>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="card theme-theory" data-cat="theory">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">7</span><span class="tag">Theory</span></div>
+      <div class="concept">Equity vs. Equality</div>
+      <div class="author">Video 2 · Intersectional Feminism</div>
+      <div class="definition">A critical distinction in intersectional feminist politics:</div>
+      <table class="vs-table">
+        <tr><th>Concept</th><th>Definition</th></tr>
+        <tr><td><strong>Equality</strong></td><td>Sharing the same thing equally — distributing resources evenly regardless of different starting points or barriers</td></tr>
+        <tr><td><strong>Equity</strong></td><td>Each person has their own resources; opportunities based on talent and skills — NOT on gender, skin colour, or other identity markers. <em>No barriers exist</em></td></tr>
+      </table>
+      <div class="formula">"It's not saying we're going to share the water equally. No — it's like you have your bottle of water and I have my bottle of water. There is enough water for all of us." — Video 2</div>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="card theme-postcolonial" data-cat="postcolonial">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">8</span><span class="tag">Postcolonial</span></div>
+      <div class="concept">Postcolonial &amp; Decolonial Feminisms</div>
+      <div class="author">Mohanty, Narayan, Khader, Scholz · Parekh &amp; Wilcox (2020)</div>
+      <div class="definition">Approaches insisting that <strong>globalization must be understood within the context of Western colonialism and imperialism</strong>. Core claims: (1) practices in developing countries cannot be understood without acknowledging their connection to Western colonialism; (2) many aspects of globalisation are best understood as neo-colonial practices; (3) appeals to "universal" values (freedom, rights, autonomy) can further imperialist projects; (4) colonialism's conditions have been sustained and intensified by neoliberalism.</div>
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="card theme-postcolonial" data-cat="postcolonial">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">9</span><span class="tag">Postcolonial</span></div>
+      <div class="concept">Mohanty's Critique of Western Feminism</div>
+      <div class="author">Chandra Talpade Mohanty (1980s / 2003)</div>
+      <div class="definition">Western feminist scholarship tends to adopt an <strong>ethnocentric perspective</strong> depicting so-called Third-World women as one-dimensional, non-agentic, and homogeneous.</div>
+      <div class="formula">"The average Third World woman leads an essentially truncated life based on her feminine gender (read: sexually constrained) and her being 'Third World' (read: ignorant, poor, uneducated, tradition-bound, domestic, family-oriented, victimized, etc.). This, I suggest, is in contrast to the (implicit) self-representation of Western women as educated, as modern, as having control over their own bodies and sexualities." — Mohanty, 2003</div>
+      <div class="definition" style="margin-top:8px;">Prescription: feminists must <em>decenter their habitual standpoints</em> (Schutte).</div>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="card theme-feminism" data-cat="feminism">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">10</span><span class="tag">Feminisms</span></div>
+      <div class="concept">Heteropatriarchy</div>
+      <div class="author">Video 1 · Session 3</div>
+      <div class="definition">A system combining <strong>heterosexual norms</strong> with <strong>patriarchal structures</strong> — the enforcement of compulsory heterosexuality alongside male dominance. Rejection of heteropatriarchy involves refusing assimilation into social structures that are simultaneously misogynist and heteronormative. A key concept in intersectional and queer feminist analysis, highlighting how gender oppression and sexual-orientation norms mutually reinforce each other.</div>
+    </div>
+  </div>
+
+  <!-- 11 -->
+  <div class="card theme-postcolonial" data-cat="postcolonial">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">11</span><span class="tag">Postcolonial</span></div>
+      <div class="concept">Neocolonialism</div>
+      <div class="author">Sally Scholz (2010) · Parekh &amp; Wilcox</div>
+      <div class="definition">The continuation of colonial power relationships through economic rather than direct political/military means. Multinational corporations and global businesses, centred in Western nations, bring colonising influence through business models, hegemonic culture, exploitation of workers, and displacement of traditional trades.</div>
+      <div class="formula">"Old style colonialism often killed or displaced indigenous peoples; the new style of colonialism impoverishes a culture by swamping society with Western values, products or ideals." — Scholz, 2010</div>
+    </div>
+  </div>
+
+  <!-- 12 -->
+  <div class="card theme-feminism" data-cat="feminism">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">12</span><span class="tag">Feminisms</span></div>
+      <div class="concept">NGO-ization of Feminism</div>
+      <div class="author">Video 1 speaker (India) · Session 3</div>
+      <div class="definition">The absorption of feminist movements into the institutional frameworks of Non-Governmental Organizations, with <strong>depoliticising effects</strong>. When feminism becomes NGO-ized: certain topics are deemed "feminist" (sex work, gender issues, malnutrition) but questioning overarching economic policy is not. NGOs define women as <strong>recipients of care</strong> rather than as <strong>political subjects mobilising on their own behalf</strong>. NGOs are also temporary — they abandon movements without sustainability, and operate with inherent paternalism.</div>
+    </div>
+  </div>
+
+  <!-- 13 -->
+  <div class="card theme-theory" data-cat="theory">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">13</span><span class="tag">Theory</span></div>
+      <div class="concept">Social Connection Model</div>
+      <div class="author">Iris Marion Young (2011)</div>
+      <div class="definition">A theory of political responsibility for structural injustice. Young argues that individuals bear <strong>responsibility for structural injustices</strong> because their actions contribute to institutional processes that produce such injustices — even when they did not directly cause the harm. Applied to sweatshops: Northern consumers bear responsibility and have a duty to organise collectively to reform sweatshop labour conditions.</div>
+      <div class="formula">Contrasts with traditional "liability model": instead of blaming direct perpetrators, the social connection model assigns political responsibility to all who participate in the social structures producing injustice.</div>
+    </div>
+  </div>
+
+  <!-- 14 -->
+  <div class="card theme-globalization" data-cat="globalization">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">14</span><span class="tag">Globalization</span></div>
+      <div class="concept">Political Globalization: Polycentric vs. Westphalian</div>
+      <div class="author">Parekh &amp; Wilcox (2020) · Fraser (2013)</div>
+      <div class="definition"><strong>Westphalian Model:</strong> Political power exercised through sovereign territorial states; international system of non-interference; problems treated as national security issues, not global justice matters.<br/><br/><strong>Polycentric Model:</strong> Political power exercised by non-state institutions from "above" (UN, WTO, EU, NATO) and "below" (transnational NGOs, social movements, global civil society) the state. The distinction between globalization <em>from above</em> (supra-national institutions privileging Western interests) and <em>from below</em> (transnational feminist solidarity networks).</div>
+    </div>
+  </div>
+
+  <!-- 15 -->
+  <div class="card theme-theory" data-cat="theory">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">15</span><span class="tag">Theory</span></div>
+      <div class="concept">Three Feminist Methodological Commitments</div>
+      <div class="author">Parekh &amp; Wilcox (2020)</div>
+      <div class="definition">What distinguishes feminist theoretical approaches to globalization methodologically:</div>
+      <div class="pill-list">
+        <span class="pill">1. Intersectionality — systems of oppression interact; gender cannot be isolated from race, class, nationality, etc.</span>
+        <span class="pill">2. Sensitivity to context — concrete specificity; moving between local conditions and global pressures</span>
+        <span class="pill">3. Self-reflexive critique — willingness to critically examine feminist claims themselves; decenter Western standpoints</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 16 -->
+  <div class="card theme-feminism" data-cat="feminism">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">16</span><span class="tag">Feminisms</span></div>
+      <div class="concept">Pre-Colonial Gender Relations &amp; Colonialism's Role</div>
+      <div class="author">Video 1 (West Africa) · Video 2 (Ghana / Aisha Ado)</div>
+      <div class="definition">Historical argument: In pre-colonial West Africa (e.g., Eastern/Southern Nigeria, Ghana), women had significantly more <strong>agency, power, and complex gender roles</strong>. Colonialism — specifically Victorian Christianity — <strong>imported and intensified patriarchy</strong>, not created it from scratch. Key insight: patriarchy was not an original "African tradition" but a colonial imposition. Most African countries were matriarchal before colonisation. This reframes the narrative: Western feminism cannot "rescue" African women from their own traditions when those traditions were distorted by Western colonialism.</div>
+    </div>
+  </div>
+
+  <!-- 17 -->
+  <div class="card theme-intersect" data-cat="intersect">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">17</span><span class="tag">Intersectionality</span></div>
+      <div class="concept">Categorical Representation of Women — Critique</div>
+      <div class="author">Video 1 · Session 3</div>
+      <div class="definition">The error of treating "women" as a coherent, homogeneous category whose interests can be uniformly represented in politics, policy, or feminist theory. The critique: as soon as one assumes women can be categorically represented, <strong>"there is some clandestine racialization happening."</strong> Any categorical representation necessarily silences the diversity of women's experiences and privileges the dominant subgroup (white, affluent, Western women) as the default.</div>
+      <div class="formula">"Revolutionary hope resides precisely among those women who have been abandoned by history and who are now standing up and making their demands."</div>
+    </div>
+  </div>
+
+  <!-- 18 -->
+  <div class="card theme-globalization" data-cat="globalization">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">18</span><span class="tag">Globalization</span></div>
+      <div class="concept">Transnational Public Sphere</div>
+      <div class="author">Nancy Fraser (2009)</div>
+      <div class="definition">Globalization has created new <strong>transnational public spheres</strong> — spaces (both physical and technologically mediated through the internet) where political opinion can be mobilised to hold leaders democratically accountable across national borders. Enables horizontal network-building among social movements, feminist solidarity networks, and global civil society. The concept articulates the potential of <em>"globalization from below"</em> as a counterweight to supra-national institutions that privilege Western/corporate interests.</div>
+    </div>
+  </div>
+
+  <!-- 19 -->
+  <div class="card theme-labor" data-cat="labor">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">19</span><span class="tag">Labor &amp; Gender</span></div>
+      <div class="concept">Global Care Chains</div>
+      <div class="author">Hochschild (2000/2002) · referenced in Parekh &amp; Wilcox</div>
+      <div class="definition">A series of personal links between people across the globe based on the <strong>paid or unpaid work of caring</strong>. Typically: a woman from the Global South migrates to care for the children or elderly of an affluent household in the Global North, while leaving her own children in the care of lower-paid women (or relatives) in her home country. The chain links women across borders through care work while reproducing hierarchies of race, class, and nationality.</div>
+    </div>
+  </div>
+
+  <!-- 20 -->
+  <div class="card theme-neoliberal" data-cat="neoliberal">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">20</span><span class="tag">Neoliberalism</span></div>
+      <div class="concept">The Globalization Debate: Proponents vs. Critics</div>
+      <div class="author">Parekh &amp; Wilcox (2020)</div>
+      <div class="definition"></div>
+      <table class="vs-table">
+        <tr><th>Proponents say</th><th>Critics say</th></tr>
+        <tr><td>Lifted millions out of poverty</td><td>Widest gap between rich and poor in history</td></tr>
+        <tr><td>Increased employment and productivity</td><td>Unprecedented wealth for rich; poverty for millions</td></tr>
+        <tr><td>Raised living standards (Diamandis, Friedman)</td><td>Women bear disproportionate negative effects (Jaggar)</td></tr>
+      </table>
+      <div class="formula">Jaggar: Globalization promised peace, prosperity, social justice, environmental protection, and increased status of women — but produced the <em>opposite</em> of each.</div>
+    </div>
+  </div>
+
+  <!-- 21 -->
+  <div class="card theme-theory" data-cat="theory">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">21</span><span class="tag">Theory</span></div>
+      <div class="concept">Microaggressions</div>
+      <div class="author">Video 2 · Intersectional Feminism</div>
+      <div class="definition">Small, everyday, often unintentional experiences of exclusion or denigration that accumulate over time to shape the lived experience of marginalised groups. Examples: a girl of colour speaks up and is told she is "too loud," while her white counterpart saying the same thing is "heralded." Microaggressions are distinguished from macro-aggressions (overt discrimination) by their subtlety and by the <strong>cumulative weight</strong> of repeated experiences — each individually deniable, but collectively shaping life outcomes and feminist struggles.</div>
+    </div>
+  </div>
+
+  <!-- 22 -->
+  <div class="card theme-feminism" data-cat="feminism">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">22</span><span class="tag">Feminisms</span></div>
+      <div class="concept">Khader's Critique: Enlightenment Liberal Values as Imperialism</div>
+      <div class="author">Serene Khader (2019)</div>
+      <div class="definition">Khader urges transnational feminists to <strong>reject</strong> values taken as central to Western feminism — <strong>individualism, autonomy, gender-role eliminativism</strong> — as cultural imperialism when universally imposed. These values can justify militarism, political domination, economic exploitation, and white supremacy when treated as universal prerequisites for women's liberation, rather than contextual goods.</div>
+    </div>
+  </div>
+
+  <!-- 23 -->
+  <div class="card theme-globalization" data-cat="globalization">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">23</span><span class="tag">Globalization</span></div>
+      <div class="concept">Privatisation of Public Assets</div>
+      <div class="author">Neoliberal policy taxonomy · Parekh &amp; Wilcox</div>
+      <div class="definition">One of the five core neoliberal policies: the sale of <strong>state-owned enterprises, goods, and services to private investors</strong>. Includes: banks, key industries, highways, railroads, power and electricity, education, healthcare, and publicly owned natural resources (water, minerals, forests, land). Feminist critique: privatisation of education and healthcare disproportionately harms women, who rely more heavily on public services and who bear the burden of care when public services are withdrawn.</div>
+    </div>
+  </div>
+
+  <!-- 24 -->
+  <div class="card theme-labor" data-cat="labor">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">24</span><span class="tag">Labor &amp; Gender</span></div>
+      <div class="concept">Sweatshops and Women's Labour</div>
+      <div class="author">Session 3 Slides · Parekh &amp; Wilcox</div>
+      <div class="definition">Low-wage, often dangerous manufacturing facilities in free trade zones in the Global South, staffed predominantly by women. Conditions: no union representation, minimal safety standards, below-living wages, long hours, sexual harassment. Key feminist argument: sweatshops are <strong>bad for Human Rights</strong> — they represent the direct interface between neoliberal trade liberalisation and women's bodies. Northern consumers' demand for cheap goods sustains the system (Young's social connection model).</div>
+    </div>
+  </div>
+
+  <!-- 25 -->
+  <div class="card theme-politics" data-cat="politics">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">25</span><span class="tag">Politics</span></div>
+      <div class="concept">Women's Rights as Human Rights</div>
+      <div class="author">Vienna Declaration (1993) · Transnational feminist campaign</div>
+      <div class="definition">The foundational slogan and political campaign of transnational feminist movements: women's rights are not separate from or secondary to universal human rights — they <em>are</em> human rights. Operationalises "globalization from below" by using international human rights frameworks to hold states and corporations accountable for gendered harms across borders. Feminist critique of mainstream international law: international frameworks historically treated violations of women's rights as private/domestic matters rather than matters of global justice.</div>
+    </div>
+  </div>
+
+  <!-- 26 -->
+  <div class="card theme-intersect" data-cat="intersect">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">26</span><span class="tag">Intersectionality</span></div>
+      <div class="concept">Race and the History of the Women's Rights Movement</div>
+      <div class="author">Video 2 · Session 3</div>
+      <div class="definition">The 1960s US women's rights movement was primarily championed by white women seeking the right to work outside the home and achieve equal pay. <strong>Critical gap:</strong> Black women and women of colour were <em>already</em> working — inside white women's homes, caring for their children. The movement did not consider them. When white women gained voting rights, Black Americans did <em>not</em> simultaneously. Conclusion: mainstream feminism was "not something created to include everyone else — it was like an elitist club."</div>
+    </div>
+  </div>
+
+  <!-- 27 -->
+  <div class="card theme-theory" data-cat="theory">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">27</span><span class="tag">Theory</span></div>
+      <div class="concept">Non-Ideal vs. Ideal Theory</div>
+      <div class="author">Parekh &amp; Wilcox (2020) · feminist philosophy</div>
+      <div class="definition">Feminist philosophical approaches to globalization adopt <strong>non-ideal theoretical perspectives</strong> — rather than building comprehensive abstract theories of global justice (ideal theory), they focus on <em>specific, concrete injustices</em> as they are actually experienced. View: outcomes of globalization are not disparate phenomena but results of <strong>systematic, structural injustices</strong>. Some contend "the global basic structure itself is implicitly biased against women" (Jaggar 2009a).</div>
+    </div>
+  </div>
+
+  <!-- 28 -->
+  <div class="card theme-concepts" data-cat="concepts">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">28</span><span class="tag">Key Concepts</span></div>
+      <div class="concept">Gender as Norm-Breaking</div>
+      <div class="author">Video 1 speaker · Session 3</div>
+      <div class="definition">Gender is not merely conformity with existing norms — it can also be the <strong>contestation</strong> of a norm and sometimes the <strong>breaking</strong> of societal expectations and conventions. This moves beyond gender as a fixed binary identity to gender as a site of political contestation. Implication: feminist politics must defend the right to live gendered lives without restraint, punishment, or coerced conformity to any norm — including feminist norms.</div>
+    </div>
+  </div>
+
+  <!-- 29 -->
+  <div class="card theme-concepts" data-cat="concepts">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">29</span><span class="tag">Key Concepts</span></div>
+      <div class="concept">Trans-Inclusive Feminism</div>
+      <div class="author">Video 1 · Session 3</div>
+      <div class="definition">The argument that feminism would be "very unwise to limit its solidarity to only those who identify as women or only those who were biologically born into a female body." Widening feminism's constituency — including trans women, non-binary people, and men — is strategically necessary and ethically required. Intersectional logic: if different women face different struggles, and if patriarchy harms everyone (including men), then restricting feminism to any single identity group contradicts its own principles.</div>
+    </div>
+  </div>
+
+  <!-- 30 -->
+  <div class="card theme-postcolonial" data-cat="postcolonial">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">30</span><span class="tag">Postcolonial</span></div>
+      <div class="concept">Narayan on Sati — Contextual Analysis</div>
+      <div class="author">Uma Narayan · Parekh &amp; Wilcox (2020)</div>
+      <div class="definition">Narayan critiques Western feminists (e.g., Mary Daly) for treating the Indian practice of <em>sati</em> (widow immolation) as self-evidently wrong in isolation from its colonial context. Narayan's argument: sati gained its symbolic power <em>during British colonial rule</em> as an emblem of Hindu and Indian culture — opposing and defending it was structured by colonial politics. Treating it as a simple "local tradition" fundamentally misrepresents it. Model: understand practices <em>in colonial context</em> before judging.</div>
+    </div>
+  </div>
+
+  <!-- 31 -->
+  <div class="card theme-globalization" data-cat="globalization">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">31</span><span class="tag">Globalization</span></div>
+      <div class="concept">Trade Liberalisation</div>
+      <div class="author">Neoliberal policy taxonomy · Parekh &amp; Wilcox</div>
+      <div class="definition">Free trade policies (e.g., USMCA/New NAFTA) that <strong>integrate regional and global markets by reducing trade barriers</strong>: tariffs (duties, surcharges), non-tariff obstacles (licensing regulations, import quotas, subsidies to domestic producers). Feminist critique: trade liberalisation eliminates well-paying manufacturing jobs in the Global North (replaced by contingent, part-time, poorly paid service-sector work) while creating exploitative assembly-line jobs for women in the Global South.</div>
+    </div>
+  </div>
+
+  <!-- 32 -->
+  <div class="card theme-concepts" data-cat="concepts">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">32</span><span class="tag">Key Concepts</span></div>
+      <div class="concept">Deregulation</div>
+      <div class="author">Neoliberal policy taxonomy</div>
+      <div class="definition">The easing of restrictions on capital flow and investment; elimination of government regulations viewed as unfair barriers to market competition — including <strong>legal protections for workers, consumers, and the environment</strong>. Part of the neoliberal package of economic globalisation. Feminist critique: deregulation removes protections that disproportionately benefit women (workplace safety, anti-discrimination laws, maternity protections) and enables exploitation in global supply chains.</div>
+    </div>
+  </div>
+
+  <!-- 33 -->
+  <div class="card theme-labor" data-cat="labor">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">33</span><span class="tag">Labor &amp; Gender</span></div>
+      <div class="concept">Feminization of Poverty</div>
+      <div class="author">Parekh &amp; Wilcox (2020) · Session 3 Slides</div>
+      <div class="definition">The disproportionate and increasing share of global poverty borne by women. Women make up a <strong>disproportionate percentage of the global poor</strong>. The effects of neoliberal globalisation on women have been primarily negative because: (1) women bear the burden of unpaid care work that expands when public services are cut; (2) women are concentrated in the most precarious sectors of global labour markets; (3) structural adjustment policies eliminate social safety nets that women rely on most.</div>
+    </div>
+  </div>
+
+  <!-- 34 -->
+  <div class="card theme-theory" data-cat="theory">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">34</span><span class="tag">Theory</span></div>
+      <div class="concept">Ethics of Care Feminism</div>
+      <div class="author">Held, Kittay, Robinson · Parekh &amp; Wilcox (2020)</div>
+      <div class="definition">A feminist theoretical approach developing <em>new feminist ideals</em> rather than drawing on mainstream liberal frameworks. Key concepts: <strong>relational understandings of power, collective responsibility, mutual dependence</strong>. Applied to globalization: care relationships (domestic work, child-rearing, elder care) are systematically undervalued and exploited by neoliberal economic structures. Global care chains expose how the global economy commodifies and transfers care across borders while leaving care workers — predominantly women of colour — unprotected.</div>
+    </div>
+  </div>
+
+  <!-- 35 -->
+  <div class="card theme-intersect" data-cat="intersect">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">35</span><span class="tag">Intersectionality</span></div>
+      <div class="concept">Intersectionality at the Global Level</div>
+      <div class="author">Parekh &amp; Wilcox (2020)</div>
+      <div class="definition">At the <em>global</em> level, intersectionality adds dimensions beyond race, class, gender, disability: <strong>nationality, geographical location, citizenship status, and socioeconomic position within the global economy</strong>. Gender injustices arise within specific transnational contexts shaped by historical relationships among nations and current global economic policies. A woman's experience of gender oppression in a sweatshop in Bangladesh is shaped not only by gender but by her nation's colonial history, its position in the global economy, and her citizenship status.</div>
+    </div>
+  </div>
+
+  <!-- 36 -->
+  <div class="card theme-feminism" data-cat="feminism">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">36</span><span class="tag">Feminisms</span></div>
+      <div class="concept">Transnational Feminism</div>
+      <div class="author">Parekh &amp; Wilcox (2020)</div>
+      <div class="definition">A feminist approach that builds solidarity and political cooperation <strong>across national borders</strong> while remaining sensitive to local contexts and differences. Distinguished from "international feminism" (which tends to impose a universal feminist framework) by its emphasis on power asymmetries between nations, the legacy of colonialism, and the diversity of women's struggles. Operationalises through transnational feminist solidarity networks, advocacy organisations, and "globalization from below."</div>
+    </div>
+  </div>
+
+  <!-- 37 -->
+  <div class="card theme-concepts" data-cat="concepts">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">37</span><span class="tag">Key Concepts</span></div>
+      <div class="concept">Standpoint Epistemology</div>
+      <div class="author">Feminist epistemology tradition · Schutte (2002)</div>
+      <div class="definition">The view that knowledge is always situated — produced from a particular social location. Those in marginalised positions possess epistemic insights not accessible from positions of privilege. <strong>Schutte's application:</strong> feminist scholars must decenter their habitual standpoints — recognise that ostensibly universal feminist values likely embody the values of dominant cultures. Voices from developing countries should be taken seriously <em>on their own terms</em>, not only when they conform to Western norms.</div>
+    </div>
+  </div>
+
+  <!-- 38 -->
+  <div class="card theme-politics" data-cat="politics">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">38</span><span class="tag">Politics</span></div>
+      <div class="concept">Globalization From Above vs. From Below</div>
+      <div class="author">So (2010) · Parekh &amp; Wilcox</div>
+      <div class="definition"><strong>From above:</strong> Supra-national institutions (UN, WTO, WHO, EU, NATO, ASEAN) create international rules constraining state sovereignty and setting agendas. Feminist critique: most global institutions privilege Western and corporate interests over marginalised people.<br/><br/><strong>From below:</strong> Transnational political movements, NGOs, social movements, and "global civil society" networks. The feminist hope: that transnational solidarity can use these spaces to challenge structural inequalities — "women's rights are human rights," combating sex trafficking, global care chains, labour exploitation.</div>
+    </div>
+  </div>
+
+  <!-- 39 -->
+  <div class="card theme-concepts" data-cat="concepts">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">39</span><span class="tag">Key Concepts</span></div>
+      <div class="concept">Role of Men in Intersectional Feminism</div>
+      <div class="author">Video 2 · Session 3</div>
+      <div class="definition">Men need to understand that <strong>patriarchy is also detrimental to them</strong> — aspects of mandatory masculinity and misogyny harm men's own development. Men should be allies, but must <em>start by listening</em> rather than speaking over women's experiences. The critique: "male feminist" men often speak about what they <em>think</em> the struggle is, rather than listening to women define it. Key distinction: intersectionality is not about "flipping the hierarchy" — it is about <strong>"levelling the playing field."</strong></div>
+    </div>
+  </div>
+
+  <!-- 40 -->
+  <div class="card theme-labor" data-cat="labor">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">40</span><span class="tag">Labor &amp; Gender</span></div>
+      <div class="concept">Precariousness and the Welfare State</div>
+      <div class="author">Session 3 Slides · Parekh &amp; Wilcox</div>
+      <div class="definition">One of the three structural injustices of neoliberal globalisation: outsourcing of jobs to cheaper-labour countries has <strong>eliminated well-paying manufacturing jobs</strong> in the Global North. These jobs are replaced by contingent and part-time service-sector jobs — poorly paid, lacking health and retirement benefits. The welfare state is eroded both by these job losses (reducing tax revenues) and by deliberate policy (SAPs, austerity). Women disproportionately bear the burden as both labour market participants and as carers when public services are cut.</div>
+    </div>
+  </div>
+
+  <!-- 41 -->
+  <div class="card theme-feminism" data-cat="feminism">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">41</span><span class="tag">Feminisms</span></div>
+      <div class="concept">African Context of Feminism</div>
+      <div class="author">Aisha Ado (Ghana) · Video 2</div>
+      <div class="definition">Feminism in Africa is <strong>categorically different</strong> from feminism in North America. Most African societies were matriarchal before colonisation. Colonisation imposed patriarchy. Today, raising feminism in Ghana "stops conversations" — people refuse to engage, especially on LGBTQ issues. The challenge: how to discuss patriarchy and gender challenges while honouring cultural roots and identity. The key insight: African feminism cannot simply adopt Western feminist frameworks without addressing how those frameworks themselves carry colonial assumptions.</div>
+    </div>
+  </div>
+
+  <!-- 42 -->
+  <div class="card theme-concepts" data-cat="concepts">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">42</span><span class="tag">Key Concepts</span></div>
+      <div class="concept">Reproductive Freedom</div>
+      <div class="author">Video 1 · Session 3</div>
+      <div class="definition">The right to make decisions about one's own reproductive life — including whether, when, and how to have children — free from coercion, surveillance, or punishment. A core feminist demand. In intersectional analysis: reproductive rights look radically different depending on social location. For affluent white women: the struggle may be contraception/abortion access. For women of colour and poor women: the struggle may equally be the <strong>right not to be forcibly sterilised</strong> or to have children taken away by the state.</div>
+    </div>
+  </div>
+
+  <!-- 43 -->
+  <div class="card theme-theory" data-cat="theory">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">43</span><span class="tag">Theory</span></div>
+      <div class="concept">Southern Debt and Moral Obligation</div>
+      <div class="author">Alison Jaggar (2002) · Parekh &amp; Wilcox</div>
+      <div class="definition">Jaggar uses <em>liberal democratic norms</em> to argue that many Southern debt obligations are <strong>not morally binding</strong> — because citizenries were "largely uninformed and/or their options were virtually non-existent" when debts were undertaken by governments acting on their behalf. The structural adjustment conditions attached to these debts (SAPs) therefore lack legitimacy. This grounds a claim for global redistribution without abandoning liberal democratic principles.</div>
+    </div>
+  </div>
+
+  <!-- 44 -->
+  <div class="card theme-globalization" data-cat="globalization">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">44</span><span class="tag">Globalization</span></div>
+      <div class="concept">WTO / IMF / World Bank</div>
+      <div class="author">Session 3 · neoliberal institutions</div>
+      <div class="definition">The three principal international institutions of neoliberal economic globalisation. Feminist critique: these institutions have had <strong>limited success protecting the world's most vulnerable</strong>. Most global institutions privilege Western and corporate interests over marginalised people. Few have challenged the structural inequalities giving rise to gendered harms — deprivation, discrimination, violence. The IMF and World Bank's SAPs have systematically transferred resources from the poor to service debt obligations, with devastating effects on women.</div>
+    </div>
+  </div>
+
+  <!-- 45 -->
+  <div class="card theme-intersect" data-cat="intersect">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">45</span><span class="tag">Intersectionality</span></div>
+      <div class="concept">Session 3: Central Intellectual Arc</div>
+      <div class="author">ESADE C8 — Synthesis</div>
+      <div class="definition">The intellectual architecture of Session 3:</div>
+      <div class="formula">
+        <strong>Neoliberal globalisation</strong> → three structural injustices (inequality, precariousness, sweatshops) affecting women disproportionately<br/>↓<br/>
+        <strong>Mainstream/bourgeois feminism</strong> addresses only privileged women → Glass Ceiling critique<br/>↓<br/>
+        <strong>Intersectionality</strong> (Crenshaw, 1989): race × gender × class × nationality interact to produce distinct oppressions<br/>↓<br/>
+        <strong>Postcolonial/decolonial feminisms</strong>: globalisation = neo-colonialism; Western feminist "universals" can be imperialist<br/>↓<br/>
+        <strong>Solution</strong>: Global feminisms (plural); social connection model; transnational solidarity; globalization from below; equity not equality
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>ESADE · Socio-Political Environment of Businesses · C8 · Session 3 · 45 flashcards</footer>
+
+<script>
+  function filterCards(cat, event) {
+    const cards = document.querySelectorAll('.card');
+    let count = 0;
+    cards.forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) { card.classList.remove('hidden'); count++; }
+      else { card.classList.add('hidden'); }
+    });
+    document.getElementById('count').textContent = count;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    if (event && event.target) event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 7 Flashcards – Economic & Financial Challenges: The Financial Crisis</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --eras:#1d4ed8;      --eras-l:#dbeafe;
+  --bw:#b45309;        --bw-l:#fef3c7;
+  --wash:#7c3aed;      --wash-l:#ede9fe;
+  --fin:#0e7490;       --fin-l:#cffafe;
+  --crash:#dc2626;     --crash-l:#fee2e2;
+  --rodrik:#15803d;    --rodrik-l:#dcfce7;
+  --bg:#f1f5f9;--white:#fff;--text:#1e293b;--muted:#64748b;
+  --radius:16px;--shadow:0 4px 20px rgba(0,0,0,.12);
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{background:linear-gradient(135deg,#1e293b,#334155);color:#fff;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header h1{font-size:1.3rem;font-weight:700}
+header p{font-size:.8rem;opacity:.65;margin-top:3px}
+.mode-btns{display:flex;gap:8px}
+.mode-btn{padding:8px 18px;border:2px solid rgba(255,255,255,.35);border-radius:40px;background:transparent;color:#fff;font-size:.85rem;font-weight:600;cursor:pointer;transition:.2s}
+.mode-btn:hover,.mode-btn.active{background:#fff;color:#1e293b;border-color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px;padding:10px 28px;background:#fff;border-bottom:1px solid #e2e8f0}
+.leg{display:flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:20px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+#fc-view,#pin-view{display:none}
+#fc-view.on,#pin-view.on{display:block}
+#fc-view{padding:28px 16px}
+.fc-wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:20px;align-items:center}
+.prog-row{width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.prog-text{font-size:.8rem;color:var(--muted)}
+.stats{display:flex;gap:14px}
+.stat{text-align:center}
+.stat-n{font-size:1.2rem;font-weight:700}
+.stat-l{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.s-know .stat-n{color:#15803d}.s-again .stat-n{color:#dc2626}.s-left .stat-n{color:#1d4ed8}
+.prog-bar{width:100%;height:6px;background:#e2e8f0;border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#1d4ed8,#7c3aed,#15803d);border-radius:4px;transition:width .4s}
+.card-box{width:100%;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;border-top:6px solid #e2e8f0;transition:box-shadow .2s}
+.card-box:hover{box-shadow:0 6px 28px rgba(0,0,0,.16)}
+.card-front{padding:40px 36px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;min-height:260px;justify-content:center}
+.c-emoji{font-size:3.5rem;line-height:1}
+.c-cat{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:3px 12px;border-radius:20px}
+.c-term{font-size:1.5rem;font-weight:700;line-height:1.25}
+.c-hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+.card-back{display:none;padding:32px 36px;gap:14px;flex-direction:column;border-top:1px solid #f1f5f9;background:#fafafa;min-height:260px}
+.card-back.show{display:flex}
+.b-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.b-emoji{font-size:1.8rem;line-height:1}
+.b-term{font-size:1.1rem;font-weight:700}
+.b-cat{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 10px;border-radius:12px}
+.divider{height:1px;background:#e2e8f0}
+.b-def{font-size:.93rem;line-height:1.65}
+.b-extra{font-size:.8rem;color:var(--muted);line-height:1.5;padding-top:10px;border-top:1px dashed #e2e8f0}
+.action-row{width:100%;display:none;gap:12px}
+.action-row.show{display:flex}
+.act-btn{flex:1;padding:15px;border:none;border-radius:14px;font-size:.95rem;font-weight:700;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.act-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-know{background:#dcfce7;color:#15803d}
+.btn-again{background:#fee2e2;color:#dc2626}
+.nav-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.nav-btn{padding:8px 16px;border:1px solid #e2e8f0;border-radius:40px;background:#fff;font-size:.82rem;cursor:pointer;transition:.15s;color:var(--text)}
+.nav-btn:hover{background:#f1f5f9}
+.nav-btn.pri{background:#1e293b;color:#fff;border-color:#1e293b}
+#done-screen{display:none;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:40px 20px}
+#done-screen.show{display:flex}
+#done-screen h2{font-size:1.8rem}
+#done-screen p{color:var(--muted);max-width:400px;line-height:1.55}
+#pin-view{padding:20px}
+.pin-title{text-align:center;margin-bottom:18px;color:var(--muted);font-size:1rem;font-weight:700}
+.masonry{columns:4 260px;column-gap:14px}
+.pin{break-inside:avoid;margin-bottom:14px;border-radius:14px;background:var(--white);box-shadow:var(--shadow);overflow:hidden;border-left:5px solid #e2e8f0;transition:.2s}
+.pin:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.15)}
+.pin-body{padding:18px}
+.p-cat{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 9px;border-radius:12px;display:inline-block;margin-bottom:9px}
+.p-emoji{display:block;margin-bottom:7px;line-height:1}
+.p-term{font-weight:700;margin-bottom:7px;line-height:1.25}
+.p-def{color:#475569;line-height:1.55}
+.p-extra{margin-top:9px;font-size:.76rem;color:var(--muted);line-height:1.45;padding-top:8px;border-top:1px solid #f1f5f9}
+.sz-lg .p-emoji{font-size:2.4rem}.sz-lg .p-term{font-size:1.1rem}.sz-lg .p-def{font-size:.88rem}
+.sz-md .p-emoji{font-size:1.9rem}.sz-md .p-term{font-size:1rem}.sz-md .p-def{font-size:.83rem}
+.sz-sm .p-emoji{font-size:1.4rem}.sz-sm .p-term{font-size:.88rem}.sz-sm .p-def{font-size:.78rem}
+.eras   {background:var(--eras-l);   color:var(--eras);   border-left-color:var(--eras)!important;   border-top-color:var(--eras)!important}
+.bw     {background:var(--bw-l);     color:var(--bw);     border-left-color:var(--bw)!important;     border-top-color:var(--bw)!important}
+.wash   {background:var(--wash-l);   color:var(--wash);   border-left-color:var(--wash)!important;   border-top-color:var(--wash)!important}
+.fin    {background:var(--fin-l);    color:var(--fin);    border-left-color:var(--fin)!important;    border-top-color:var(--fin)!important}
+.crash  {background:var(--crash-l);  color:var(--crash);  border-left-color:var(--crash)!important;  border-top-color:var(--crash)!important}
+.rodrik {background:var(--rodrik-l); color:var(--rodrik); border-left-color:var(--rodrik)!important; border-top-color:var(--rodrik)!important}
+.card-box.eras   {border-top-color:var(--eras)}
+.card-box.bw     {border-top-color:var(--bw)}
+.card-box.wash   {border-top-color:var(--wash)}
+.card-box.fin    {border-top-color:var(--fin)}
+.card-box.crash  {border-top-color:var(--crash)}
+.card-box.rodrik {border-top-color:var(--rodrik)}
+@media(max-width:580px){header h1{font-size:1.05rem}.c-term{font-size:1.2rem}.card-front{padding:28px 20px}.card-back{padding:24px 20px}.masonry{columns:1}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Session 7 — Economic &amp; Financial Challenges: The Financial Crisis</h1>
+    <p>30 concepts · 6 categories · 2 study modes</p>
+  </div>
+  <div class="mode-btns">
+    <button class="mode-btn active" id="btn-fc"  onclick="setMode('fc')">🃏 Flashcards</button>
+    <button class="mode-btn"        id="btn-pin" onclick="setMode('pin')">🔲 Pinterest</button>
+  </div>
+</header>
+<div class="legend">
+  <span class="leg eras">   <span class="dot" style="background:var(--eras)"></span>Eras of Globalization</span>
+  <span class="leg bw">     <span class="dot" style="background:var(--bw)"></span>Market Institutions &amp; Bretton Woods</span>
+  <span class="leg wash">   <span class="dot" style="background:var(--wash)"></span>Washington Consensus &amp; Neoliberalism</span>
+  <span class="leg fin">    <span class="dot" style="background:var(--fin)"></span>Financialization</span>
+  <span class="leg crash">  <span class="dot" style="background:var(--crash)"></span>2008 Crisis &amp; Inside Job</span>
+  <span class="leg rodrik"> <span class="dot" style="background:var(--rodrik)"></span>Rodrik's Trilemma &amp; Populist Correction</span>
+</div>
+<div id="fc-view" class="on">
+  <div class="fc-wrap">
+    <div class="prog-row" style="width:100%">
+      <span class="prog-text" id="prog-text">Card 1 of 30</span>
+      <div class="stats">
+        <div class="stat s-know"><div class="stat-n" id="s-know">0</div><div class="stat-l">✅ Know it</div></div>
+        <div class="stat s-again"><div class="stat-n" id="s-again">0</div><div class="stat-l">🔄 Studying</div></div>
+        <div class="stat s-left"><div class="stat-n" id="s-left">30</div><div class="stat-l">📌 Left</div></div>
+      </div>
+    </div>
+    <div style="width:100%"><div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div></div>
+    <div class="card-box" id="card-box" onclick="flipCard()">
+      <div class="card-front" id="card-front"></div>
+      <div class="card-back"  id="card-back"></div>
+    </div>
+    <div class="action-row" id="action-row">
+      <button class="act-btn btn-know"  onclick="event.stopPropagation();markKnow()">✅ I knew it!</button>
+      <button class="act-btn btn-again" onclick="event.stopPropagation();markAgain()">🔄 Study again</button>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="prevCard()">← Prev</button>
+      <button class="nav-btn" onclick="shuffle()">🔀 Shuffle</button>
+      <button class="nav-btn" onclick="restart()">↺ Restart</button>
+      <button class="nav-btn pri" onclick="nextCard()">Next →</button>
+    </div>
+    <div id="done-screen">
+      <div style="font-size:4.5rem">🎉</div>
+      <h2>Round complete!</h2>
+      <p id="done-msg"></p>
+      <div class="nav-row"><button class="nav-btn pri" onclick="restart()">↺ Start over</button></div>
+    </div>
+  </div>
+</div>
+<div id="pin-view">
+  <p class="pin-title">All 30 concepts · sorted by relevance · scroll to explore</p>
+  <div class="masonry" id="pin-grid"></div>
+</div>
+<script>
+const cards=[
+  // ERAS OF GLOBALIZATION
+  {id:1,emoji:'🌍',cat:'eras',sz:'lg',
+   term:'First Era of Globalization (1800–1914)',
+   def:'The 19th-century wave of economic integration enabled by three interlocking forces:\n→ Techno-economic: steamships, railroads, canals, telegraph\n→ Sociopolitical: gold standard, economic liberalism, imperialism\n→ Cultural: free-market ideology of liberalization\nWorld trade grew ~4% per year during the XIX century vs. only ~1% in the XVII–XVIII.',
+   extra:'Source: Rodrik, 2011. Collapsed with WWI. The 1914–1945 period (two world wars + Great Depression) saw trade fall by 50% in absolute terms (1929–37). This collapse framed the mindset that built Bretton Woods.'},
+  {id:2,emoji:'📅',cat:'eras',sz:'lg',
+   term:'Three Phases of Second-Era Globalization',
+   def:'The post-1945 wave unfolds in three distinct phases:\nA. 1945–1970: Bretton Woods consensus (moderate globalization)\nB. 1980–2000: Washington Consensus (hyperglobalization begins)\nC. XXIst Century: A "disoriented" globalization (US-China trade disputes, nationalism, anti-EU sentiment)',
+   extra:'Each phase reflects a different balance between domestic policy space and international rules. The 1948–1990 trade growth rate (7%) was the highest in history — but the rules of the game shifted dramatically between phases.'},
+  {id:3,emoji:'⚙️',cat:'eras',sz:'md',
+   term:'Three Dimensions of Social Change',
+   def:'Any major social transformation has three interlocking dimensions:\n→ Techno-economic (technical): what CAN be done? — area of survival\n→ Sociopolitical (institutional): what do norms and regulations say? — area of coexistence\n→ Cultural (values/ideas): what is good or accepted? — area of culture and meaning',
+   extra:'Applied to the 19th C.: steamships and the telegraph made global trade physically possible; the gold standard and imperialism made it institutionally possible; free-market liberalism made it morally legitimate. All three must align for change to "happen."'},
+  {id:4,emoji:'⛽',cat:'eras',sz:'md',
+   term:'1970s: A Decade of Turmoil',
+   def:'The crisis that ended the Bretton Woods consensus:\n→ Yom Kippur War (1973) and the oil crisis\n→ Vietnam War debts\n→ Economic crisis in the West\n→ Stagflation: simultaneous inflation AND unemployment\nThe question became: "Are there better ways to run our economies?"',
+   extra:'Stagflation broke the Keynesian consensus, because Keynesian theory said you should not see inflation and unemployment rising together. This opened the door for Hayek, Friedman, and the neoliberal counter-revolution.'},
+  {id:5,emoji:'🧱',cat:'eras',sz:'sm',
+   term:'October 1989 — Fall of the Berlin Wall',
+   def:'Symbolic end of the Cold War and the moment after which neoliberalism faced no systemic ideological rival. Western capitalism was widely declared the "only" viable model — Fukuyama\'s "end of history" thesis.',
+   extra:'In the slides, October 1989 sits between Thatcher/Reagan and the Washington Consensus phase. With the Soviet alternative gone, the WTO (1995) could be created without geopolitical pushback — the door to hyperglobalization opened.'},
+
+  // MARKET INSTITUTIONS & BRETTON WOODS
+  {id:6,emoji:'🏛️',cat:'bw',sz:'lg',
+   term:'Institutions Needed for Globalization to Work',
+   def:'Per Rodrik, more exposure to trade requires MORE institutions, not fewer. The state must both make the market run AND protect citizens from it:\n→ Property rules, courts, trading regulations, a police force\n→ Macro-policy frameworks (business cycle)\n→ Prudential supervision (financial stability)\n→ A lender of last resort\n→ Health, safety, labor, environmental standards\n→ Compensation schemes for the losers\n→ Social insurance against market risks\n→ Taxes to finance it all',
+   extra:'Core insight: free markets are not "natural" — they require an enormous institutional scaffold. State size as % of GDP rose with globalization: 11% (1870) → 20% (1920) → 28% (1960) → 40% (1970) → 35–60% (2000). The bigger the market exposure, the bigger the public sector.'},
+  {id:7,emoji:'🤝',cat:'bw',sz:'lg',
+   term:'Bretton Woods Framework (1944)',
+   def:'The post-WWII multilateral architecture for international economic cooperation. Created three institutions:\n→ International Monetary Fund (IMF) — manage currencies & balance of payments\n→ World Bank — finance reconstruction & development\n→ GATT (1947) — manage trade rules; replaced in 1995 by the WTO\nThe UN was born alongside it in 1945.',
+   extra:'Note: The ITO (International Trade Organization) was supposed to be the third pillar but governments failed to ratify it. GATT was the fallback — a treaty, not an organization. The legitimacy of Bretton Woods came from its multilateral origin.'},
+  {id:8,emoji:'⚖️',cat:'bw',sz:'lg',
+   term:'Bretton Woods Consensus — Moderate Globalization',
+   def:'A globalization model that combined trade liberalization with PLENTY of space for governments to respond to domestic social and economic needs.\n→ Domestic policies >> international agreements\n→ Rules enforced through IOs, endorsed with multilateral legitimacy\n→ Respected different types of capitalism: Anglo-Saxon (UK, US), Welfare state (Nordic), Indicative planning (France)',
+   extra:'Generated growth, equity, security and stability — not by maximizing trade, but by keeping it as a means to other ends. GATT rules were "limited, weak and unenforceable" — and that was a feature, not a bug. It allowed national diversity to flourish.'},
+  {id:9,emoji:'📜',cat:'bw',sz:'md',
+   term:'GATT (1947–1993)',
+   def:'General Agreement on Tariffs and Trade — the trade rule-book of the Bretton Woods era. Signed in 1947 as a fallback after the failed ITO negotiations; replaced by the WTO in 1995.\nMain components:\n→ Most-Favored-Nation (MFN) clause: no discrimination among trading partners\n→ Progress on most areas EXCEPT agriculture, banking, utilities',
+   extra:'The exclusions matter: agriculture, banking and utilities were politically sensitive in every country, so they were left to domestic policy. This is the institutional embodiment of "moderate globalization" — strategic carve-outs were allowed.'},
+  {id:10,emoji:'🏗️',cat:'bw',sz:'sm',
+   term:'Different Types of Capitalism Under Bretton Woods',
+   def:'GATT/Bretton Woods allowed multiple capitalist models to coexist:\n→ Anglo-Saxon (UK, US): market-led, lighter regulation\n→ Welfare state (Nordic): strong public sector, redistribution\n→ Indicative planning (France): state-coordinated industrial policy',
+   extra:'This pluralism is exactly what Washington Consensus globalization would later eliminate. Rodrik\'s argument: institutional diversity is a feature, not a bug — it lets societies match capitalism to their own political settlement.'},
+
+  // WASHINGTON CONSENSUS & NEOLIBERALISM
+  {id:11,emoji:'📋',cat:'wash',sz:'lg',
+   term:'The Washington Consensus — 10 Points',
+   def:'The neoliberal policy blueprint formalized by John Williamson, applied to developing countries by IMF/World Bank/US Treasury:\n1. Fiscal discipline\n2. Public spending priorities\n3. Tax reform\n4. Interest rates (market-determined)\n5. Exchange rates (competitive)\n6. Trade liberalization\n7. Foreign direct investment\n8. Privatization\n9. Deregulation\n10. Property rights',
+   extra:'"One recipe for all" — applied identically to Latin America, Eastern Europe, sub-Saharan Africa regardless of context. Cartoon in the slides: an IMF officer says "I structurally adjust this land in the name of economic growth" — paralleled with a colonial conquistador.'},
+  {id:12,emoji:'🇺🇸',cat:'wash',sz:'lg',
+   term:'Washington Consensus Worldview',
+   def:'A radical reversal of the Bretton Woods logic:\n→ Economic globalization becomes an END IN ITSELF, not a means\n→ Domestic economic management << international trade and finance\n→ One-size-fits-all recipe for every country\nCore tools: low corporate taxation, tight fiscal policy, deregulation, weakened trade unions.',
+   extra:'Signature quotes capture the worldview: Reagan: "Government is not the solution to our problem. Government IS the problem." Thatcher: "There is no such thing as society — there are individual men and women, and there are families."'},
+  {id:13,emoji:'🌐',cat:'wash',sz:'lg',
+   term:'WTO (1995) Opens the Door to Hyperglobalization',
+   def:'The World Trade Organization replaced GATT in 1995, going far beyond it:\n→ Covers agriculture, IP, patents, services, tax systems, food safety rules, environmental regulations, industrial promotion policies\n→ Dispute settlements become COMPULSORY and BINDING\n→ Drive towards harmonization demanded by MNCs',
+   extra:'Justification: avoid protectionism; avoid that domestic policies "fall prey to lobbies and interest groups." Rodrik\'s critique: this stripped governments of legitimate policy tools and tilted the playing field toward multinational corporations, investors, and financial institutions.'},
+  {id:14,emoji:'👥',cat:'wash',sz:'md',
+   term:'Neoliberalism — The Founding Figures',
+   def:'The intellectual architects of the post-1970s shift:\n→ Friedrich Hayek (Austrian economist) — The Road to Serfdom; Mont Pèlerin Society founder\n→ Milton Friedman (Chicago school) — monetarism, free-market evangelism\nPolitical executors: Margaret Thatcher (UK PM 1979) and Ronald Reagan (US President 1981).',
+   extra:'Book referenced in slides: Daniel Stedman Jones, "Masters of the Universe: Hayek, Friedman, and the Birth of Neoliberal Politics." The point: neoliberalism didn\'t emerge spontaneously — it was a deliberate, decades-long ideological project.'},
+  {id:15,emoji:'🛢️',cat:'wash',sz:'sm',
+   term:'"There is NO such thing as society"',
+   def:'Margaret Thatcher\'s famous formulation of the neoliberal worldview: "there are individual men and women, and there are families." A direct rejection of collective social obligations and the welfare-state ethic.',
+   extra:'The political effect was to delegitimize collective solutions — public housing, universal services, redistribution — and frame all problems as individual responsibility. Sets up the financialization era where households are expected to manage their own risk.'},
+
+  // FINANCIALIZATION
+  {id:16,emoji:'💰',cat:'fin',sz:'lg',
+   term:'What is Financialization?',
+   def:'A process whereby financial markets, financial institutions, and financial elites gain greater influence over economic policy and economic outcomes. It transforms the economic system at both macro and micro levels.\nThree principal impacts:\na) Elevates the financial sector relative to the real economy\nb) Transfers income from the real economy to the financial sector\nc) Increases income inequality and contributes to wage stagnation',
+   extra:'Central elements: de-regulation, privatization, tax havens, derivatives. Inside Job: "the growing share of national income captured by the financial sector, and the tendency of non-financial firms and households to generate returns through financial channels rather than productive activity."'},
+  {id:17,emoji:'⚡',cat:'fin',sz:'lg',
+   term:'Hot Money & Freely Moving Capital',
+   def:'After 1980s capital-account liberalization, capital became the driving force of the global economy — moving beyond government control. "Hot money" is capital NOT intended to buy or sell goods or services: it seeks short-term financial returns.\nInformation became the most valuable product. Power shifting from states to markets has huge destabilizing potential.',
+   extra:'Procyclical effect: countries are flooded with capital in boom periods and abandoned in bust periods. This explains the recurring emerging-market crises (Mexico 1994, Asia 1997, Argentina 2001) — and why hot money is fundamentally different from FDI or trade flows.'},
+  {id:18,emoji:'🏦',cat:'fin',sz:'md',
+   term:'What is the Financial Sector?',
+   def:'Per the slides: companies engaged in financial intermediation, including:\n→ Trade finance\n→ Savings and housing institutions\n→ Leasing companies\n→ Insurance companies\n→ Investment banks, hedge funds, rating agencies',
+   extra:'Inside Job shows how this sector consolidated in the 2000s: a handful of investment banks, two financial conglomerates, three insurance companies, and three rating agencies (Moody\'s, S&P, Fitch) sat at the centre of the system — tied together by opaque exposures.'},
+  {id:19,emoji:'📉',cat:'fin',sz:'md',
+   term:'Impacts of Financialization (Summary)',
+   def:'Per the slides, financialization produces:\n→ Strengthening of financial economy at the expense of the real economy\n→ Increase in speculation seeking income without generating wealth\n→ Greater opacity and systemic risk → deeper crises\n→ Vulnerability of public budgets, growth of public debt\n→ Procyclical capital flows (boom-bust amplification)\n→ Diminished state capacity\n→ Rising inequality, weakening of demand',
+   extra:'The final consequence: rising inequality weakens global demand, paving the way for FUTURE crises due to lack of growth — financialization is self-reinforcing and crisis-prone.'},
+  {id:20,emoji:'🎓',cat:'fin',sz:'sm',
+   term:'Household Financialization — Student Debt',
+   def:'Households are pulled into financial circuits: 58% of US college graduates report student debt; 57% of Americans view it as a major problem (across all political affiliations). 87% of community-college students say financial circumstances were important in choosing whether to pursue education.',
+   extra:'Financialization moves risk from institutions to individuals — households take on the debt that the welfare state or public finance used to carry. Education, housing, healthcare all become financial assets/liabilities for households to manage.'},
+
+  // 2008 CRISIS & INSIDE JOB
+  {id:21,emoji:'💥',cat:'crash',sz:'lg',
+   term:'The Inside Job Thesis',
+   def:'Charles Ferguson\'s 2010 documentary (narrated by Matt Damon, Best Documentary Oscar 2011) argues:\n→ The 2008 crisis was NOT an accident\n→ It was the predictable outcome of 30 years of systematic deregulation\n→ Plus political and academic capture of the institutions meant to police finance\n→ Plus an incentive structure that rewarded reckless risk-taking with private gains while socialising losses\nThe crisis was a problem of POLITICAL ECONOMY, not market mechanics.',
+   extra:'Five-part structure: I. How We Got Here (1980s–2000s); II. The Bubble (2001–07); III. The Crisis (2008); IV. Accountability; V. Where We Are Now. Ferguson\'s most pointed argument: zero senior Wall Street executives were criminally prosecuted in the US for conduct related to the crisis.'},
+  {id:22,emoji:'🔗',cat:'crash',sz:'lg',
+   term:'Securitisation Food Chain',
+   def:'The core mechanism of the bubble (2001–2007):\n1. Local lenders issued mortgages to borrowers who could not repay\n2. They immediately SOLD the loans to investment banks\n3. Banks bundled thousands of mortgages into CDOs (Collateralised Debt Obligations)\n4. Rating agencies (Moody\'s, S&P, Fitch) stamped them AAA\n5. CDOs sold to pension funds and investors worldwide\nNo one held the loan to maturity → no one had an incentive to verify repayment.',
+   extra:'Goldman Sachs went further: it sold CDOs to clients while simultaneously buying credit default swaps from AIG to BET that the same CDOs would fail. This is the structural conflict of interest Ferguson returns to repeatedly. Moral hazard became systemic, not occasional.'},
+  {id:23,emoji:'🏛️',cat:'crash',sz:'lg',
+   term:'The Three Pillars of Capture (Inside Job, Part V)',
+   def:'Ferguson\'s diagnosis of WHY the crisis can happen again:\n1. REGULATORY CAPTURE — SEC, OCC, Fed systematically failed to act; regulators came from / went back to the firms they supervised\n2. THE REVOLVING DOOR — Rubin & Paulson (Treasury) both ex-Goldman CEOs; Geithner moved from NY Fed to Treasury; Summers earned millions from finance before returning to government\n3. ACADEMIC CORRUPTION — Columbia (Hubbard), Harvard (Feldstein) economists wrote favourable papers about banks while privately paid as consultants — without disclosure',
+   extra:'The Obama administration — which campaigned on reform — staffed its economic team with the SAME people. Geithner at Treasury, Summers at NEC, Bernanke reappointed at the Fed. The captured system reproduced itself across the partisan transition.'},
+  {id:24,emoji:'🪦',cat:'crash',sz:'md',
+   term:'September 2008 — Lehman & AIG',
+   def:'The unwinding of the crisis:\n→ March 2008: Bear Stearns collapsed, sold to JPMorgan with Fed support\n→ September 15, 2008: Lehman Brothers filed for bankruptcy — the largest in US history\n→ September 16: AIG nationalised (had underwritten hundreds of billions in credit default swaps it could not honour)\n→ US Treasury/Fed response: $700 billion TARP + trillions in guarantees and liquidity',
+   extra:'The bailouts stabilised the financial system but left the underlying ownership and incentive structure intact: same institutions, same executives, same compensation. Glass-Steagall (1933, separated commercial/investment banking) had been repealed in 1999; the 2000 Commodity Futures Modernization Act banned derivatives regulation.'},
+  {id:25,emoji:'🎤',cat:'crash',sz:'sm',
+   term:'Greenspan\'s Confession',
+   def:'Alan Greenspan (former Fed Chairman) testifying to Congress after the crisis: "Yes, I\'ve found a flaw. I don\'t know how significant or permanent it is. But I\'ve been very distressed by that fact."\nThe flaw: his assumption that financial markets are self-regulating.',
+   extra:'The cartoon in the slides shows a "Former FED" cop next to a crashed pile of cars labeled WALL STREET and HOUSING saying: "We didn\'t need a stop sign because they were supposed to self-regulate..." — capturing the ideological failure that Greenspan finally admitted.'},
+
+  // RODRIK'S TRILEMMA & POPULIST CORRECTION
+  {id:26,emoji:'🔺',cat:'rodrik',sz:'lg',
+   term:'Rodrik\'s Political Trilemma',
+   def:'Dani Rodrik\'s central thesis: a society cannot simultaneously have all three of:\n→ Hyper-globalisation (deep economic integration)\n→ National sovereignty\n→ Democratic politics\nYou can have any TWO — never all three. Something must give.',
+   extra:'Inside Job is an empirical illustration: the US chose deep financial integration + formal sovereignty, but the price was a HOLLOWING OUT of democratic control over finance. The constituency that mattered for policy was global capital, not voters. EU austerity (2010–15) shows the same trilemma from the other side: sovereignty surrendered to creditors.'},
+  {id:27,emoji:'🌊',cat:'rodrik',sz:'lg',
+   term:'Hyperglobalization (Rodrik)',
+   def:'Rodrik\'s term for post-1990s globalization: a model that goes far beyond the limited globalization of earlier eras. Before 1990s: trade deals concerned barriers at the border (tariffs); capital accounts managed. After 1990s (WTO + financial liberalization): deep harmonization of domestic rules, free capital flows.\n"It\'s a more hyper-globalized world" and "it has created a lot of tensions."',
+   extra:'The tension: between winners (MNCs, investors, financial institutions who set the agenda) and losers (groups whose ties are local and communitarian rather than global, who feel excluded). This dynamic drives much of the populist backlash of the 2010s–2020s.'},
+  {id:28,emoji:'⚖️',cat:'rodrik',sz:'md',
+   term:'Two Types of Populism (Rodrik)',
+   def:'Rodrik distinguishes:\n→ POLITICAL POPULISM — harmful: corrodes norms of liberal democracy (independent judiciary, separation of powers, free media)\n→ ECONOMIC POPULISM — can be beneficial: tries to correct the playing field between labour and capital, between popular groups and corporations',
+   extra:'Rodrik\'s paradoxical conclusion: "Certain kinds of economic populism might be our best defense against the really harmful political kind of populism." Redistributing power is the way to prevent democratic erosion.'},
+  {id:29,emoji:'🛠️',cat:'rodrik',sz:'md',
+   term:'The Economic Populist Correction',
+   def:'Rodrik argues capitalism has historically needed periodic corrections to rebalance labour vs. capital:\n→ The New Deal (1930s US) under FDR\n→ The European welfare state (post-1945)\nWe may now be "due for another such correction" — redistributive policies, limits on big banks and big corporations, redress of the playing field.',
+   extra:'This is the policy translation of the trilemma: to preserve democracy + sovereignty, you must accept LESS hyperglobalization (more national policy space for redistribution). The current populist moment is an attempt — successful or not — to force that rebalancing.'},
+  {id:30,emoji:'🌀',cat:'rodrik',sz:'sm',
+   term:'Disoriented Globalization (XXIst C.)',
+   def:'The current phase: different forms and ideologies of globalization coexisting and clashing — including tendencies to REDUCE globalization:\n→ US–China trade disputes\n→ Nationalist movements\n→ Anti-EU sentiments (Brexit, etc.)\n→ Industrial policy and reshoring',
+   extra:'Unlike Bretton Woods (one model) or the Washington Consensus (one recipe), the current era has no settled paradigm. Rodrik\'s argument: this disorientation reflects the unresolved trilemma — societies are searching for a new equilibrium between markets, states and democracy.'},
+];
+
+const catName={
+  eras:'Eras of Globalization',bw:'Market Institutions & Bretton Woods',wash:'Washington Consensus & Neoliberalism',
+  fin:'Financialization',crash:'2008 Crisis & Inside Job',rodrik:"Rodrik's Trilemma & Populist Correction"
+};
+
+let deck=[...cards],idx=0,knownIds=new Set(),againIds=new Set(),revealed=false;
+
+function setMode(m){
+  document.getElementById('fc-view').classList.toggle('on',m==='fc');
+  document.getElementById('pin-view').classList.toggle('on',m==='pin');
+  document.getElementById('btn-fc').classList.toggle('active',m==='fc');
+  document.getElementById('btn-pin').classList.toggle('active',m==='pin');
+  if(m==='pin') buildPin();
+}
+function render(){
+  const done=document.getElementById('done-screen'),box=document.getElementById('card-box'),actRow=document.getElementById('action-row');
+  if(deck.length===0){box.style.display='none';actRow.classList.remove('show');done.classList.add('show');const k=knownIds.size,a=againIds.size;document.getElementById('done-msg').textContent=`You knew ${k} card${k!==1?'s':''} and are still studying ${a}. `+(a===0?'Perfect score! 🏆':'Keep reviewing the marked ones!');updateProgress();return;}
+  done.classList.remove('show');box.style.display='';actRow.classList.remove('show');revealed=false;
+  const c=deck[idx];
+  document.getElementById('card-front').innerHTML=`<div class="c-emoji">${c.emoji}</div><span class="c-cat ${c.cat}">${catName[c.cat]}</span><div class="c-term">${c.term}</div><div class="c-hint">👆 Click to reveal definition</div>`;
+  document.getElementById('card-back').className='card-back';
+  document.getElementById('card-back').innerHTML=`<div class="b-header"><span class="b-emoji">${c.emoji}</span><div><span class="b-cat ${c.cat}">${catName[c.cat]}</span><div class="b-term">${c.term}</div></div></div><div class="divider"></div><div class="b-def">${c.def.replace(/\n/g,'<br>')}</div>${c.extra?`<div class="b-extra">${c.extra}</div>`:''}`;
+  document.getElementById('card-box').className='card-box '+c.cat;
+  updateProgress();
+}
+function updateProgress(){
+  const total=cards.length,done=knownIds.size;
+  document.getElementById('prog-text').textContent=deck.length>0?`Card ${idx+1} of ${deck.length} remaining`:'Done!';
+  document.getElementById('prog-fill').style.width=(done/total*100)+'%';
+  document.getElementById('s-know').textContent=knownIds.size;document.getElementById('s-again').textContent=againIds.size;document.getElementById('s-left').textContent=deck.length;
+}
+function flipCard(){if(deck.length===0)return;if(!revealed){revealed=true;document.getElementById('card-back').classList.add('show');document.getElementById('action-row').classList.add('show');}else{revealed=false;document.getElementById('card-back').classList.remove('show');document.getElementById('action-row').classList.remove('show');}}
+function markKnow(){const c=deck[idx];knownIds.add(c.id);againIds.delete(c.id);deck.splice(idx,1);if(idx>=deck.length&&deck.length>0)idx=0;render();}
+function markAgain(){const c=deck[idx];againIds.add(c.id);deck.splice(idx,1);deck.push(c);if(idx>=deck.length)idx=0;render();}
+function nextCard(){if(deck.length===0)return;idx=(idx+1)%deck.length;render();}
+function prevCard(){if(deck.length===0)return;idx=(idx-1+deck.length)%deck.length;render();}
+function shuffle(){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}idx=0;render();}
+function restart(){deck=[...cards];knownIds.clear();againIds.clear();idx=0;document.getElementById('done-screen').classList.remove('show');document.getElementById('card-box').style.display='';render();}
+function buildPin(){
+  const grid=document.getElementById('pin-grid');grid.innerHTML='';
+  const order={lg:0,md:1,sm:2};
+  [...cards].sort((a,b)=>order[a.sz]-order[b.sz]).forEach(c=>{
+    const p=document.createElement('div');p.className=`pin sz-${c.sz} ${c.cat}`;
+    p.innerHTML=`<div class="pin-body"><span class="p-cat ${c.cat}">${catName[c.cat]}</span><span class="p-emoji">${c.emoji}</span><div class="p-term">${c.term}</div><div class="p-def">${c.def.replace(/\n/g,'<br>')}</div>${c.extra?`<div class="p-extra">${c.extra}</div>`:''}</div>`;
+    grid.appendChild(p);
+  });
+}
+render();
+</script>
+</body>
+</html>

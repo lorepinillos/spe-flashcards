@@ -1,0 +1,8 @@
+# Only publish HTML study materials + repo metadata.
+# Exclude course readings (PDFs, slides, audio) which are not mine to redistribute.
+*
+!*/
+!*.html
+!README.md
+!.gitignore
+!index.html

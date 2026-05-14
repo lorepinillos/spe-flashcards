@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session 1 — Socio-Political Environment · Flashcards</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f3ee;
+      --card-bg: #ffffff;
+      --shadow: 0 2px 16px rgba(80,60,40,0.09);
+      --shadow-hover: 0 8px 32px rgba(80,60,40,0.18);
+
+      --rose:       #f2cac5;
+      --rose-text:  #8b3a34;
+      --sage:       #c9dac5;
+      --sage-text:  #3a5c3a;
+      --sky:        #c5d8f2;
+      --sky-text:   #2a4c7a;
+      --lavender:   #d8c5f2;
+      --lav-text:   #4a2a7a;
+      --sand:       #f2e6c5;
+      --sand-text:  #7a5a1a;
+      --terracotta: #f2d5c5;
+      --terra-text: #7a3a1a;
+      --mint:       #c5f2e6;
+      --mint-text:  #1a6a4a;
+      --blush:      #f2c5e6;
+      --blush-text: #7a1a5a;
+      --slate:      #c5d0da;
+      --slate-text: #2a3a4a;
+      --gold:       #f2eac5;
+      --gold-text:  #7a6a1a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      font-family: 'Inter', sans-serif;
+      color: #2a2219;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      text-align: center;
+      padding: 52px 24px 36px;
+      background: linear-gradient(135deg, #f7f3ee 0%, #ede5da 100%);
+      border-bottom: 1px solid rgba(180,150,120,0.2);
+    }
+    header .eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #9c7a5a;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 700;
+      color: #2a1e12;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    header h1 em {
+      font-style: italic;
+      color: #7a5a3a;
+    }
+    header p {
+      font-size: 14px;
+      color: #7a6a5a;
+      max-width: 520px;
+      margin: 0 auto 22px;
+      line-height: 1.6;
+    }
+
+    /* ── FILTER CHIPS ── */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 24px 10px;
+    }
+    .chip {
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: all 0.2s;
+      background: white;
+      color: #5a4a3a;
+      border-color: rgba(150,120,90,0.25);
+    }
+    .chip:hover, .chip.active {
+      background: #2a1e12;
+      color: white;
+      border-color: #2a1e12;
+    }
+
+    /* ── STATS BAR ── */
+    .stats {
+      text-align: center;
+      font-size: 12px;
+      color: #9c8a7a;
+      padding: 8px 24px 28px;
+      letter-spacing: 0.04em;
+    }
+    .stats span { color: #5a4a3a; font-weight: 600; }
+
+    /* ── MASONRY GRID ── */
+    .board {
+      column-count: 4;
+      column-gap: 18px;
+      padding: 0 24px 60px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    @media (max-width: 1200px) { .board { column-count: 3; } }
+    @media (max-width: 860px)  { .board { column-count: 2; } }
+    @media (max-width: 540px)  { .board { column-count: 1; } }
+
+    /* ── CARD ── */
+    .card {
+      break-inside: avoid;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+      cursor: default;
+      position: relative;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+    .card.hidden { display: none; }
+
+    /* colour band at top */
+    .card-band {
+      height: 6px;
+      width: 100%;
+    }
+
+    .card-body {
+      padding: 18px 20px 20px;
+    }
+
+    /* rank badge */
+    .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* category tag */
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-bottom: 12px;
+      margin-left: 6px;
+    }
+
+    /* concept title */
+    .concept {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      color: #1a1209;
+    }
+
+    /* author attribution */
+    .author {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #9c8a7a;
+      margin-bottom: 10px;
+      font-style: italic;
+    }
+
+    /* definition */
+    .definition {
+      font-size: 13px;
+      line-height: 1.65;
+      color: #3a2e22;
+    }
+
+    /* formula / quote block */
+    .formula {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(0,0,0,0.035);
+      font-size: 12.5px;
+      font-style: italic;
+      line-height: 1.55;
+      color: #4a3a2a;
+      border-left: 3px solid rgba(0,0,0,0.12);
+    }
+
+    /* key distinction table */
+    .vs-table {
+      margin-top: 12px;
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+    .vs-table th {
+      padding: 5px 8px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #7a6a5a;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+    .vs-table td {
+      padding: 5px 8px;
+      vertical-align: top;
+      color: #3a2e22;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .vs-table tr:last-child td { border-bottom: none; }
+
+    /* pill list */
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .pill {
+      padding: 4px 10px;
+      border-radius: 100px;
+      font-size: 11.5px;
+      font-weight: 500;
+      background: rgba(0,0,0,0.05);
+      color: #3a2e22;
+    }
+
+    /* exam likelihood stars */
+    .likelihood {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-size: 10px;
+      color: #c8a96a;
+      letter-spacing: 1px;
+    }
+
+    /* ── COLOUR THEMES per category ── */
+    /* Risk & Uncertainty */
+    .theme-risk .card-band    { background: linear-gradient(90deg, #e8a090, #f2c5bb); }
+    .theme-risk .rank         { background: var(--rose); color: var(--rose-text); }
+    .theme-risk .tag          { background: var(--rose); color: var(--rose-text); }
+
+    /* Frameworks */
+    .theme-framework .card-band { background: linear-gradient(90deg, #7eacd0, #b0d0ee); }
+    .theme-framework .rank      { background: var(--sky); color: var(--sky-text); }
+    .theme-framework .tag       { background: var(--sky); color: var(--sky-text); }
+
+    /* Ethics */
+    .theme-ethics .card-band  { background: linear-gradient(90deg, #a88ad0, #d0bdf2); }
+    .theme-ethics .rank       { background: var(--lavender); color: var(--lav-text); }
+    .theme-ethics .tag        { background: var(--lavender); color: var(--lav-text); }
+
+    /* Systems */
+    .theme-systems .card-band { background: linear-gradient(90deg, #6cb88a, #b0d8c0); }
+    .theme-systems .rank      { background: var(--sage); color: var(--sage-text); }
+    .theme-systems .tag       { background: var(--sage); color: var(--sage-text); }
+
+    /* Thinkers */
+    .theme-thinker .card-band { background: linear-gradient(90deg, #d4a870, #f2ddb0); }
+    .theme-thinker .rank      { background: var(--sand); color: var(--sand-text); }
+    .theme-thinker .tag       { background: var(--sand); color: var(--sand-text); }
+
+    /* Environment */
+    .theme-planet .card-band  { background: linear-gradient(90deg, #5ab8a0, #a8e0d0); }
+    .theme-planet .rank       { background: var(--mint); color: var(--mint-text); }
+    .theme-planet .tag        { background: var(--mint); color: var(--mint-text); }
+
+    /* Politics */
+    .theme-politics .card-band { background: linear-gradient(90deg, #c080a8, #e0b8d8); }
+    .theme-politics .rank      { background: var(--blush); color: var(--blush-text); }
+    .theme-politics .tag       { background: var(--blush); color: var(--blush-text); }
+
+    /* Strategy */
+    .theme-strategy .card-band { background: linear-gradient(90deg, #8898b0, #b8c8dc); }
+    .theme-strategy .rank      { background: var(--slate); color: var(--slate-text); }
+    .theme-strategy .tag       { background: var(--slate); color: var(--slate-text); }
+
+    /* Epistemology */
+    .theme-episteme .card-band { background: linear-gradient(90deg, #c8a840, #f0d888); }
+    .theme-episteme .rank      { background: var(--gold); color: var(--gold-text); }
+    .theme-episteme .tag       { background: var(--gold); color: var(--gold-text); }
+
+    /* Terra */
+    .theme-terra .card-band   { background: linear-gradient(90deg, #c07858, #e0b8a0); }
+    .theme-terra .rank        { background: var(--terracotta); color: var(--terra-text); }
+    .theme-terra .tag         { background: var(--terracotta); color: var(--terra-text); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 28px;
+      font-size: 12px;
+      color: #b0a090;
+      border-top: 1px solid rgba(180,150,120,0.15);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">ESADE · C8 · Session 1</div>
+  <h1>Socio-Political Environment<br/><em>of Businesses</em></h1>
+  <p>Flashcards ordered by exam likelihood — most critical concepts first. Tap a filter to narrow by category.</p>
+</header>
+
+<div class="filters">
+  <button class="chip active" onclick="filterCards('all')">All (45)</button>
+  <button class="chip" onclick="filterCards('risk')">Risk & Uncertainty</button>
+  <button class="chip" onclick="filterCards('framework')">Frameworks</button>
+  <button class="chip" onclick="filterCards('ethics')">Ethics</button>
+  <button class="chip" onclick="filterCards('systems')">Systems</button>
+  <button class="chip" onclick="filterCards('planet')">Environment</button>
+  <button class="chip" onclick="filterCards('politics')">Politics</button>
+  <button class="chip" onclick="filterCards('strategy')">Strategy</button>
+  <button class="chip" onclick="filterCards('episteme')">Epistemology</button>
+  <button class="chip" onclick="filterCards('thinker')">Thinkers</button>
+</div>
+<div class="stats">Showing <span id="count">45</span> of 45 cards · ordered by exam relevance</div>
+
+<main class="board" id="board">
+
+  <!-- ═══════════════════════════════════════════════════
+       TIER 1 — ALMOST CERTAIN TO APPEAR
+       ═══════════════════════════════════════════════════ -->
+
+  <!-- 1. POLYCRISIS -->
+  <div class="card theme-risk" data-cat="risk">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">1</span><span class="tag">Risk & Uncertainty</span></div>
+      <div class="concept">Polycrisis</div>
+      <div class="author">Adam Tooze, FT (2022) · orig. Edgar Morin (1990s)</div>
+      <div class="definition">A condition in which multiple, <em>disparate</em> shocks from different domains interact simultaneously such that <strong>the whole is even more overwhelming than the sum of its parts</strong>. Distinguished from ordinary multi-crises because the interactions between shocks amplify harm non-linearly, overwhelming existing coping mechanisms and threatening the subject's sense of reality.</div>
+      <div class="formula">"The shocks are disparate, they interact so that the whole is even more overwhelming than the sum of the parts." — Tooze</div>
+    </div>
+  </div>
+
+  <!-- 2. RISK vs UNCERTAINTY -->
+  <div class="card theme-risk" data-cat="risk">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">2</span><span class="tag">Risk & Uncertainty</span></div>
+      <div class="concept">Risk vs. Uncertainty</div>
+      <div class="author">Frank Knight · Castiñeira, ESADE (2022)</div>
+      <div class="definition"><strong>Risk:</strong> a measurable unknown — situations where a probability distribution can be objectively assigned to possible outcomes. Formula: <em>Risk = P(event) × Magnitude of harm</em>.<br/><br/><strong>Uncertainty:</strong> an unmeasurable unknown — events for which insufficient information exists to establish objective probabilities. Under true uncertainty, it is impossible even to identify the range of potential outcomes.</div>
+      <div class="formula">Knight: "Uncertainty is an unknown risk, whereas risk is a measurable uncertainty."</div>
+      <div class="vs-table-wrap">
+        <table class="vs-table">
+          <tr><th>Dimension</th><th>Risk</th><th>Uncertainty</th></tr>
+          <tr><td>Measurability</td><td>Quantifiable</td><td>Non-quantifiable</td></tr>
+          <tr><td>Emotional register</td><td>Fear (specific)</td><td>Anxiety (diffuse)</td></tr>
+          <tr><td>Policy response</td><td>Risk management</td><td>Uncertainty management</td></tr>
+          <tr><td>Identification</td><td><em>Ex ante</em></td><td>Often <em>ex post</em></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. BLACK SWAN -->
+  <div class="card theme-risk" data-cat="risk">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">3</span><span class="tag">Risk & Uncertainty</span></div>
+      <div class="concept">Black Swan</div>
+      <div class="author">Nassim Nicholas Taleb</div>
+      <div class="definition">A high-impact, low-probability event characterised by three properties: (1) it lies outside the realm of regular expectations because nothing in the past pointed convincingly to its possibility; (2) it carries an extreme impact; (3) human nature causes us to concoct explanations for its occurrence <em>after the fact</em>, making it appear explicable and predictable in retrospect. Identified <em>ex post</em>.</div>
+      <div class="formula">Taleb's methodology: instead of estimating (unknown) probabilities, estimate the <em>consequences</em> — "We will never know the unknown since, by definition, it is unknown. However, we can always guess how it might affect us."</div>
+    </div>
+  </div>
+
+  <!-- 4. GREY RHINO -->
+  <div class="card theme-risk" data-cat="risk">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">4</span><span class="tag">Risk & Uncertainty</span></div>
+      <div class="concept">Grey Rhino</div>
+      <div class="author">Michelle Wucker</div>
+      <div class="definition">A highly probable, high-impact threat that is clearly visible and advancing directly toward us, yet systematically ignored or under-weighted in decision-making. Unlike Black Swans (unforeseeable), Grey Rhinos are <em>known</em> — the failure is one of response, not perception. The paradox: awareness of the risk exists, but political/cognitive mechanisms cause actors to "not look up."</div>
+      <div class="formula">"Not coming to terms with a risk may be more risky than the risk in itself." — Wucker</div>
+      <div class="pill-list">
+        <span class="pill">1. Admit danger</span>
+        <span class="pill">2. Assess scope</span>
+        <span class="pill">3. Don't freeze</span>
+        <span class="pill">4. Learn lessons</span>
+        <span class="pill">5. Long-term view</span>
+        <span class="pill">6. Strategy + execution</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. VUCA -->
+  <div class="card theme-framework" data-cat="framework">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">5</span><span class="tag">Framework</span></div>
+      <div class="concept">VUCA</div>
+      <div class="author">US Army War College → Strategic Management</div>
+      <div class="definition">An acronym describing the operational character of post-Cold War and 21st-century environments.</div>
+      <table class="vs-table">
+        <tr><th>Letter</th><th>Concept</th><th>Core idea</th></tr>
+        <tr><td><strong>V</strong></td><td>Volatile</td><td>Rapid, unstable, unpredictable change dynamics; Bauman's "liquid society"</td></tr>
+        <tr><td><strong>U</strong></td><td>Uncertain</td><td>Inability to confidently predict or foresee the future</td></tr>
+        <tr><td><strong>C</strong></td><td>Complex</td><td>High quantity, variety, and <em>interconnectivity</em> of conditioning factors</td></tr>
+        <tr><td><strong>A</strong></td><td>Ambiguous</td><td>Vagueness about how to interpret a situation; incomplete, contradictory data</td></tr>
+      </table>
+      <div class="formula">WEF 2022: 41.8% of experts said the world will be "consistently volatile with multiple surprises" over the next 3 years.</div>
+    </div>
+  </div>
+
+  <!-- 6. BANI -->
+  <div class="card theme-framework" data-cat="framework">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">6</span><span class="tag">Framework</span></div>
+      <div class="concept">BANI</div>
+      <div class="author">Jamais Cascio (futurist, San Francisco)</div>
+      <div class="definition">A successor framework to VUCA, proposed when VUCA was deemed insufficient to capture the chaos of the current decade.</div>
+      <table class="vs-table">
+        <tr><th>Letter</th><th>Concept</th><th>Core idea</th></tr>
+        <tr><td><strong>B</strong></td><td>Brittle</td><td>Systems appear strong but shatter catastrophically under stress</td></tr>
+        <tr><td><strong>A</strong></td><td>Anxious</td><td>Pervasive dread — uncertainty triggers not fear (specific) but anxiety (diffuse)</td></tr>
+        <tr><td><strong>N</strong></td><td>Non-linear</td><td>Causes and effects are disproportionate and unpredictably connected</td></tr>
+        <tr><td><strong>I</strong></td><td>Incomprehensible</td><td>Outcomes are not merely hard to foresee — they defy rational interpretation</td></tr>
+      </table>
+      <div class="formula">"Conditions aren't simply unstable, they're chaotic. Outcomes aren't simply hard to foresee, they're completely unpredictable."</div>
+    </div>
+  </div>
+
+  <!-- 7. ANTI-FRAGILITY -->
+  <div class="card theme-systems" data-cat="systems">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">7</span><span class="tag">Systems</span></div>
+      <div class="concept">Anti-Fragility</div>
+      <div class="author">Nassim Nicholas Taleb · Castiñeira</div>
+      <div class="definition">A systemic property beyond resilience: the capacity of a system not merely to withstand or recover from shocks, but to <strong>improve, strengthen, or gain from disorder, volatility, and stressors</strong>. Metaphor: the Hydra — when one head is cut off, two grow back. Operates in the domain of <em>unknown unknowns</em>.</div>
+      <table class="vs-table">
+        <tr><th>System Type</th><th>Response to Shock</th></tr>
+        <tr><td>Fragile</td><td>Collapses (brittle glass)</td></tr>
+        <tr><td>Robust</td><td>Resists (<em>ex ante</em>)</td></tr>
+        <tr><td>Resilient</td><td>Recovers to prior state (<em>ex post</em>)</td></tr>
+        <tr><td><strong>Anti-fragile</strong></td><td><strong>Improves after shock</strong></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 8. IMPERATIVE OF RESPONSIBILITY -->
+  <div class="card theme-ethics" data-cat="ethics">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">8</span><span class="tag">Ethics</span></div>
+      <div class="concept">Imperative of Responsibility</div>
+      <div class="author">Hans Jonas, <em>The Imperative of Responsibility</em> (1979)</div>
+      <div class="definition">Jonas's new ethical principle for the technological age, replacing Kant's categorical imperative. Formulations:</div>
+      <div class="formula">"Act so that the effects of your action are compatible with the <strong>permanence of genuine human life</strong>."<br/><br/>(Negative): "Act so that the effects of your action are <strong>not destructive of the future possibility</strong> of such life."<br/><br/>(Simple): "Do not compromise the conditions for an indefinite continuation of humanity on earth."</div>
+      <div class="definition" style="margin-top:10px;">Key asymmetry: we may risk our own lives, but <em>not that of humanity</em>. Addressed to collective action, not individuals. Consequences are central.</div>
+    </div>
+  </div>
+
+  <!-- 9. CATEGORICAL IMPERATIVE vs NEW IMPERATIVE -->
+  <div class="card theme-ethics" data-cat="ethics">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">9</span><span class="tag">Ethics</span></div>
+      <div class="concept">Categorical Imperative (Kant) vs. Jonas</div>
+      <div class="author">Kant vs. Hans Jonas</div>
+      <div class="definition">Jonas critiques Kant's categorical imperative as insufficient for the technological age:</div>
+      <table class="vs-table">
+        <tr><th>Feature</th><th>Kant (Old)</th><th>Jonas (New)</th></tr>
+        <tr><td>Addressed to</td><td>Individual</td><td>Collective / public policy</td></tr>
+        <tr><td>Time horizon</td><td>Present moment</td><td>Open-ended future</td></tr>
+        <tr><td>Universalisation</td><td>Hypothetical logical test</td><td>Actual causal scope</td></tr>
+        <tr><td>Consequences</td><td>Not considered</td><td>Central criterion</td></tr>
+        <tr><td>Criterion</td><td>Logical consistency</td><td>Compatibility with human survival</td></tr>
+      </table>
+      <div class="formula">Kant: "Act so that you <em>can</em> will that the maxim of your action be made the principle of a universal law." — The "can" is logical, not moral.</div>
+    </div>
+  </div>
+
+  <!-- 10. RISK SOCIETY -->
+  <div class="card theme-risk" data-cat="risk">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">10</span><span class="tag">Risk & Uncertainty</span></div>
+      <div class="concept">Risk Society</div>
+      <div class="author">Ulrich Beck, <em>Risikogesellschaft</em> (1986)</div>
+      <div class="definition">A phase of development of modern society in which <strong>social, political, economic, and industrial risks increasingly tend to elude the control and protective institutions of industrial society</strong>. People's concerns shift from natural disasters to "self-manufactured hazards" — unintended consequences of technological and economic modernization that are global and widespread.</div>
+      <div class="formula">"Do we live in a global risk society with 'self-manufactured hazards'?"</div>
+      <div class="pill-list">
+        <span class="pill">Nuclear power</span>
+        <span class="pill">Climate change</span>
+        <span class="pill">Pollution</span>
+        <span class="pill">Ozone depletion</span>
+        <span class="pill">Resource depletion</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. REFLEXIVE MODERNISATION -->
+  <div class="card theme-thinker" data-cat="thinker">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">11</span><span class="tag">Thinkers</span></div>
+      <div class="concept">Reflexive Modernisation</div>
+      <div class="author">Ulrich Beck (2000)</div>
+      <div class="definition">The process by which modernity <strong>turns back on itself</strong> — the unintended and unpredictable impacts of modern technological and economic life upon the very foundations and institutions of modernity. Risk is not external to modernity but is its own by-product. Risk is the "flip side" of the increased opportunities created through science and technology.</div>
+    </div>
+  </div>
+
+  <!-- 12. DISRUPTION -->
+  <div class="card theme-risk" data-cat="risk">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">12</span><span class="tag">Risk & Uncertainty</span></div>
+      <div class="concept">Disruption</div>
+      <div class="author">Àngel Castiñeira, ESADE (2022)</div>
+      <div class="definition">A <strong>radical, drastic, brusque, profound, or traumatic change</strong> capable of producing an unforeseen, unexpected, unconventional, and accelerated break from a given environment or situation. Disruption alters the order and rhythm of events, establishing a new state that renders the previous one obsolete. May be destructive OR creative. Identified <em>ex post</em> — unlike risk, which is identified <em>ex ante</em>.</div>
+      <div class="formula">Four main dimensions of contemporary disruption: Economy · Technology · Geopolitics · Environment</div>
+    </div>
+  </div>
+
+  <!-- 13. FOUR LEVELS OF UNCERTAINTY -->
+  <div class="card theme-framework" data-cat="framework">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">13</span><span class="tag">Framework</span></div>
+      <div class="concept">Four Levels of Uncertainty</div>
+      <div class="author">McKinsey & Company (adapted)</div>
+      <div class="definition">A taxonomy distinguishing the degree to which outcomes can be predicted:</div>
+      <table class="vs-table">
+        <tr><th>Level</th><th>Name</th><th>Description</th><th>Type</th></tr>
+        <tr><td>1</td><td>Clear enough future</td><td>Residual uncertainty is irrelevant</td><td>Risk</td></tr>
+        <tr><td>2</td><td>Alternative futures</td><td>Finite set of possible outcomes, one will occur</td><td>Risk</td></tr>
+        <tr><td>3</td><td>Range of futures</td><td>A range of potential outcomes identifiable</td><td>Uncertainty</td></tr>
+        <tr><td>4</td><td>True uncertainty</td><td>Impossible to identify range; environment unpredictable</td><td>Uncertainty</td></tr>
+      </table>
+      <div class="formula">Critical: treating Level 3–4 uncertainty as Level 1–2 risk is "wholly inappropriate and potentially destructive."</div>
+    </div>
+  </div>
+
+  <!-- 14. THREE PRINCIPLES OF ANTI-FRAGILITY -->
+  <div class="card theme-strategy" data-cat="strategy">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">14</span><span class="tag">Strategy</span></div>
+      <div class="concept">Three Principles of Anti-Fragile Strategy</div>
+      <div class="author">Castiñeira / Taleb</div>
+      <div class="definition">The operational framework for designing organisations that improve under uncertainty:</div>
+      <div class="pill-list">
+        <span class="pill">1. Diversification</span>
+        <span class="pill">2. Smallness</span>
+        <span class="pill">3. Value of error</span>
+      </div>
+      <div class="formula"><strong>Diversification:</strong> Invest in many initiatives knowing most will fail; rewards from winners compensate losses. Keep additional capacities active.<br/><br/><strong>Smallness:</strong> "Less is more" — smaller units are more adaptable and flexible in volatile conditions.<br/><br/><strong>Value of error:</strong> Operate on negative feedback loops — commit, detect, correct. Non-stigmatisation of failure. Embrace provisionality.</div>
+    </div>
+  </div>
+
+  <!-- 15. GREAT ACCELERATION -->
+  <div class="card theme-planet" data-cat="planet">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">15</span><span class="tag">Environment</span></div>
+      <div class="concept">The Great Acceleration</div>
+      <div class="author">Will Steffen · IGBP · Stockholm Resilience Centre</div>
+      <div class="definition">The unprecedented acceleration of human activity since the mid-20th century that is fundamentally altering Earth's planetary-scale systems. Steffen: <em>"In a single lifetime humanity has become a planetary-scale geological force."</em> Measured through 24 global indicators (IGBP Planetary Dashboard). The mechanism: Earth functions as a holistic system — a change in one boundary directly affects others, creating escalating cascades.</div>
+    </div>
+  </div>
+
+  <!-- 16. ANTHROPOCENE -->
+  <div class="card theme-planet" data-cat="planet">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">16</span><span class="tag">Environment</span></div>
+      <div class="concept">Anthropocene</div>
+      <div class="author">Earth System Science</div>
+      <div class="definition">A proposed geological epoch in which <strong>human activity has become the primary driver of Earth's climate and environment</strong> — surpassing natural geological forces. Marks the moment humanity became a "planetary-scale geological force." Distinguished from the Holocene (the stable ~12,000-year epoch that enabled human civilisation) by the rate and scale of human-induced change.</div>
+    </div>
+  </div>
+
+  <!-- 17. PLANETARY BOUNDARIES -->
+  <div class="card theme-planet" data-cat="planet">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">17</span><span class="tag">Environment</span></div>
+      <div class="concept">Planetary Boundaries</div>
+      <div class="author">Stockholm Resilience Centre · Will Steffen</div>
+      <div class="definition">Nine biophysical thresholds within which humanity can operate safely without triggering abrupt or irreversible environmental changes.</div>
+      <div class="pill-list">
+        <span class="pill">Climate change ⚠</span>
+        <span class="pill">Biodiversity ⚠</span>
+        <span class="pill">Deforestation ⚠</span>
+        <span class="pill">Biogeochemical flows ⚠</span>
+        <span class="pill">Novel entities ⚠</span>
+        <span class="pill">Ocean acidification</span>
+        <span class="pill">Freshwater</span>
+        <span class="pill">Ozone</span>
+        <span class="pill">Aerosols</span>
+      </div>
+      <div class="formula">As of 2022, <strong>five of nine boundaries have been breached</strong>. Earth's holistic nature means each breach cascades into others.</div>
+    </div>
+  </div>
+
+  <!-- 18. EXPONENTIALITY -->
+  <div class="card theme-risk" data-cat="risk">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">18</span><span class="tag">Risk & Uncertainty</span></div>
+      <div class="concept">Exponential Change</div>
+      <div class="author">Castiñeira (Moore, Steffen)</div>
+      <div class="definition">A rate of change where each period's increment is <strong>multiplicative</strong> (proportional to the current value), not linear (constant). In techno-economic systems, this means small initial changes rapidly escalate to transformative, hard-to-reverse disruptions. Contrasts with incremental/linear change characteristic of pre-industrial society.</div>
+      <div class="formula"><strong>Moore's Law:</strong> transistors in a microprocessor doubled every ~2 years.<br/><strong>COVID-19 (R₀ ≈ 2.5):</strong> March 20, 2020: 16,000 US cases → next day: 32,520 — doubling every 2 days.</div>
+    </div>
+  </div>
+
+  <!-- 19. PRECAUTIONARY PRINCIPLE -->
+  <div class="card theme-ethics" data-cat="ethics">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">19</span><span class="tag">Ethics</span></div>
+      <div class="concept">Precautionary Principle</div>
+      <div class="author">Session 1 synthesis · derived from Jonas</div>
+      <div class="definition">An ethical and policy principle prescribing that when an action or policy has a <strong>suspected risk of causing harm</strong>, precautionary measures should be taken even in the absence of complete scientific evidence of harm. Extends Jonas's ethics of responsibility into operational policy: act preemptively, before full scientific proof of hazard is established. Addresses the lag between observable consequences and scientific consensus.</div>
+    </div>
+  </div>
+
+  <!-- 20. RETURN TO POLITICS — GIDDENS -->
+  <div class="card theme-politics" data-cat="politics">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">20</span><span class="tag">Politics</span></div>
+      <div class="concept">Return to Politics</div>
+      <div class="author">Anthony Giddens, <em>Beyond Left and Right</em> (1994)</div>
+      <div class="definition">Giddens's argument that systemic risks and global disruptions cannot be solved by technical or market mechanisms alone — they require <strong>deliberate, democratic, political intervention</strong>. Systemic problems require systemic solutions. Giddens frames this as a "democratic utopia" — a realistic utopia of universal cooperation recognizing unity in human diversity.</div>
+      <div class="formula">"The difficulties of a scientific and technological civilization cannot be solved only by introducing more science and technology. It is necessary to deliberate, publicly and openly." — Giddens</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       TIER 2 — HIGHLY LIKELY
+       ═══════════════════════════════════════════════════ -->
+
+  <!-- 21. SECOND NATURE (Jonas) -->
+  <div class="card theme-ethics" data-cat="ethics">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">21</span><span class="tag">Ethics</span></div>
+      <div class="concept">Second Nature</div>
+      <div class="author">Hans Jonas</div>
+      <div class="definition">The totality of the human-made, artificial world — technology, infrastructure, institutions — which now spreads over all of terrestrial nature and <strong>operates with the necessity of natural law</strong>. The distinction between the natural and the artificial has been erased: the "city" (civilisation) no longer exists as an enclave within nature, but nature has been swallowed by the artificial. The artificial now generates its own "nature" — a new necessity that constrains human freedom.</div>
+    </div>
+  </div>
+
+  <!-- 22. LIQUID SOCIETY -->
+  <div class="card theme-thinker" data-cat="thinker">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">22</span><span class="tag">Thinkers</span></div>
+      <div class="concept">Liquid Society / Liquid Modernity</div>
+      <div class="author">Zygmunt Bauman</div>
+      <div class="definition">A metaphor for contemporary social conditions characterised by the <strong>absence of solid, durable values and structures</strong>, where human ties are weak, provisional, and fragile. "Everything that was solid is vanishing into the air." Corresponds to the V (Volatile) dimension of VUCA: rapid change without stable reference points, generating endemic social insecurity and the inability to form long-term plans.</div>
+    </div>
+  </div>
+
+  <!-- 23. FOX vs HEDGEHOG -->
+  <div class="card theme-strategy" data-cat="strategy">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">23</span><span class="tag">Strategy</span></div>
+      <div class="concept">Fox vs. Hedgehog Strategy</div>
+      <div class="author">Castiñeira (after Archilochus / Isaiah Berlin)</div>
+      <div class="definition">A strategic metaphor for two approaches to environmental uncertainty:</div>
+      <table class="vs-table">
+        <tr><th></th><th>Hedgehog</th><th>Fox</th></tr>
+        <tr><td>Approach</td><td>Specialisation</td><td>Diversification</td></tr>
+        <tr><td>Environment</td><td>Stable, predictable</td><td>Turbulent, uncertain</td></tr>
+        <tr><td>Character</td><td>Efficient, fully adapted</td><td>Generalist, adaptive</td></tr>
+        <tr><td>Resilience</td><td>Fragile to disruption</td><td>Anti-fragile</td></tr>
+      </table>
+      <div class="formula">"Not adapted to an environment, but able to adapt to almost any environment." — The fox strategy in disruptive conditions.</div>
+    </div>
+  </div>
+
+  <!-- 24. KNOWN/UNKNOWN MATRIX -->
+  <div class="card theme-episteme" data-cat="episteme">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">24</span><span class="tag">Epistemology</span></div>
+      <div class="concept">Knowledge Matrix</div>
+      <div class="author">Donald Rumsfeld (2002) · epistemological tradition</div>
+      <div class="definition">A 2×2 taxonomy of knowledge states relevant to decision-making under uncertainty:</div>
+      <table class="vs-table">
+        <tr><th>Category</th><th>Definition</th></tr>
+        <tr><td><strong>Known knowns</strong></td><td>Things we know we know — explicit knowledge</td></tr>
+        <tr><td><strong>Known unknowns</strong></td><td>Things we know we don't know — acknowledged ignorance; manageable via research</td></tr>
+        <tr><td><strong>Unknown knowns</strong></td><td>Things we don't know we know — tacit knowledge, intuitions, prejudices</td></tr>
+        <tr><td><strong>Unknown unknowns</strong></td><td>Things we don't know we don't know — the domain of Black Swans and anti-fragility</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 25. ADAPTIVE CHALLENGE -->
+  <div class="card theme-strategy" data-cat="strategy">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">25</span><span class="tag">Strategy</span></div>
+      <div class="concept">Adaptive Challenge</div>
+      <div class="author">Ronald Heifetz (Harvard)</div>
+      <div class="definition">A challenge in which <strong>the habits, routines, and expertise accumulated in the past are no longer a guarantee of success</strong>. Distinguished from "technical challenges" (solved by existing know-how), adaptive challenges require changes in values, beliefs, roles, and behaviours — demanding "creative imbalance and high stress." Central to the third principle of anti-fragility (value of error).</div>
+    </div>
+  </div>
+
+  <!-- 26. EX ANTE vs EX POST -->
+  <div class="card theme-framework" data-cat="framework">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">26</span><span class="tag">Framework</span></div>
+      <div class="concept">Ex Ante vs. Ex Post</div>
+      <div class="author">Policy / risk management literature</div>
+      <div class="definition">A fundamental temporal distinction in risk and uncertainty management:<br/><br/><strong>Ex ante</strong> (before the fact): preventive strategies taken before a risk materialises. Aim: convert <em>fragile</em> systems into <em>robust</em> ones. Applied when risks are identifiable and measurable.<br/><br/><strong>Ex post</strong> (after the fact): responsive strategies taken after a shock. Aim: convert resistant systems into <em>resilient</em> ones. Disruption is identified ex post because it cannot be anticipated.</div>
+    </div>
+  </div>
+
+  <!-- 27. GESINNUNGSETHIK -->
+  <div class="card theme-ethics" data-cat="ethics">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">27</span><span class="tag">Ethics</span></div>
+      <div class="concept">Gesinnungsethik</div>
+      <div class="author">Max Weber / Kant tradition</div>
+      <div class="definition">German: <em>"ethics of conviction"</em> or "ethics of subjective intention." An approach to moral evaluation that focuses on the purity of the <em>will</em> or <em>intention</em> behind an action, rather than its real-world consequences. Jonas uses this term to characterise Kant's categorical imperative: concerned with the subjective quality of self-determination, not with the objective effects of action on the world. Jonas's ethics of responsibility explicitly rejects Gesinnungsethik in favour of consequence-centred responsibility.</div>
+    </div>
+  </div>
+
+  <!-- 28. THE COURSE'S FRAMING QUESTION -->
+  <div class="card theme-politics" data-cat="politics">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">28</span><span class="tag">Politics</span></div>
+      <div class="concept">The Core Premise of the Course</div>
+      <div class="author">ESADE C8 · Session 1</div>
+      <div class="definition">The structuring question: <strong>"What is the condition of possibility for you being able to do business in the future?"</strong> Answer: a <em>favourable socio-political environment.</em><br/><br/>This establishes the course's central argument: business cannot be understood in isolation from the political and social conditions that enable or destroy it. Contemporary examples — AI companies placed on government blacklists, geopolitical restrictions on technology — illustrate how political decisions directly determine business viability.</div>
+    </div>
+  </div>
+
+  <!-- 29. FRAGILE → ROBUST → RESILIENT → ANTIFRAGILE SPECTRUM -->
+  <div class="card theme-systems" data-cat="systems">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">29</span><span class="tag">Systems</span></div>
+      <div class="concept">System Resilience Spectrum</div>
+      <div class="author">Taleb · Castiñeira</div>
+      <div class="definition">A four-stage taxonomy of system responses to adversity, used to frame the evolution from traditional risk management to anti-fragile uncertainty management:</div>
+      <div class="formula">
+        <strong>Fragile</strong> → collapses (brittle glass)<br/>
+        <strong>Robust</strong> → resists, withstands (<em>ex ante</em> design)<br/>
+        <strong>Resilient</strong> → recovers to prior state (<em>ex post</em> recovery, Phoenix)<br/>
+        <strong>Anti-fragile</strong> → improves from shock (Hydra)
+      </div>
+      <div class="definition" style="margin-top:8px;">Traditional security policy moved from fragile → robust (<em>ex ante</em>) to robust → resilient (<em>ex post</em>). The disruptive society demands a further shift to anti-fragility.</div>
+    </div>
+  </div>
+
+  <!-- 30. RISK FORMULA -->
+  <div class="card theme-risk" data-cat="risk">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">30</span><span class="tag">Risk & Uncertainty</span></div>
+      <div class="concept">Classical Risk Formula</div>
+      <div class="author">Risk Management tradition</div>
+      <div class="definition">The foundational formula of pre-disruptive risk management:</div>
+      <div class="formula" style="font-size:15px; text-align:center; padding: 14px;">
+        <strong>Risk = P(event) × Magnitude of harm</strong>
+      </div>
+      <div class="definition">Allows <em>ex ante</em> strategies to reduce either the probability (degree of danger) or the magnitude (degree of vulnerability). Session 1 challenges whether this formula remains valid in the 21st century: under true uncertainty, neither probability nor magnitude can be objectively estimated, rendering the formula inapplicable.</div>
+    </div>
+  </div>
+
+  <!-- 31. MANUFACTURED / SELF-MANUFACTURED RISKS -->
+  <div class="card theme-risk" data-cat="risk">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">31</span><span class="tag">Risk & Uncertainty</span></div>
+      <div class="concept">Self-Manufactured Risks</div>
+      <div class="author">Ulrich Beck</div>
+      <div class="definition">Risks that do not originate from natural events or "vagaries of fortune" but are <strong>generated by human technological and economic activity itself</strong> — the unintended by-products of the modernisation process. Unlike pre-modern natural risks (floods, disease), manufactured risks are global in scope, affect unborn generations, and cannot be contained within national borders or managed by traditional institutions.</div>
+    </div>
+  </div>
+
+  <!-- 32. R0 (BASIC REPRODUCTION NUMBER) -->
+  <div class="card theme-framework" data-cat="framework">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">32</span><span class="tag">Framework</span></div>
+      <div class="concept">Basic Reproduction Number (R₀)</div>
+      <div class="author">Epidemiology · used in Session 1</div>
+      <div class="definition">The average number of secondary infections produced by one infected individual in a fully susceptible population. The key parameter determining whether an epidemic is exponential or linear in its spread. COVID-19 had an R₀ ≈ 2.5, producing exponential doubling approximately every 2 days — used in Session 1 to illustrate exponential change and the difference between linear and multiplicative disruption dynamics.</div>
+    </div>
+  </div>
+
+  <!-- 33. MOORE'S LAW -->
+  <div class="card theme-thinker" data-cat="thinker">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">33</span><span class="tag">Thinkers</span></div>
+      <div class="concept">Moore's Law</div>
+      <div class="author">Gordon Moore (Intel, 1965)</div>
+      <div class="definition">The empirical observation that the number of transistors in a microprocessor <strong>doubles approximately every two years</strong>, resulting in exponentially increasing computing power at decreasing cost. Used in Session 1 as the canonical example of exponential (non-linear) change in technology, distinguishing technological progress from the linear, incremental dynamics of previous eras.</div>
+    </div>
+  </div>
+
+  <!-- 34. CLIMATE RESPONSES: MITIGATION, ADAPTATION, SUFFERING -->
+  <div class="card theme-planet" data-cat="planet">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">34</span><span class="tag">Environment</span></div>
+      <div class="concept">Mitigation · Adaptation · Suffering</div>
+      <div class="author">John Holdren & Lonnie G. Thompson</div>
+      <div class="definition">Three responses to the climate emergency, corresponding to the temporal logic of risk/uncertainty policy:</div>
+      <div class="formula">
+        <strong>Mitigation</strong> (<em>ex ante</em>): reducing the rhythm and magnitude of climate changes caused by human action.<br/><br/>
+        <strong>Adaptation</strong> (<em>ex post</em>): measures taken after-the-fact to reduce damage from unavoidable climate change.<br/><br/>
+        <strong>Suffering</strong> (during): adverse impacts that cannot be prevented or adapted to — the residual.
+      </div>
+      <div class="formula">"The more mitigation we do beforehand, the less adaptation will be required afterwards and the less suffering there will be."</div>
+    </div>
+  </div>
+
+  <!-- 35. DEMOCRATIC UTOPIA -->
+  <div class="card theme-politics" data-cat="politics">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">35</span><span class="tag">Politics</span></div>
+      <div class="concept">Democratic Utopia</div>
+      <div class="author">Anthony Giddens, <em>Beyond Left and Right</em> (1994)</div>
+      <div class="definition">A "realistic utopia" — a normative political project grounded in the recognition that global risks make universal cooperation not merely desirable but necessary. Characterised by: (1) unity in the diversity of human beings; (2) deliberation on social and environmental restoration; (3) pursuit of autonomy, solidarity, and collective happiness. Distinguished from naïve utopianism by its acknowledgement of negative risks as the driving imperative ("negative utopias show us what to avoid").</div>
+    </div>
+  </div>
+
+  <!-- 36. PEARSON'S GAP -->
+  <div class="card theme-thinker" data-cat="thinker">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">36</span><span class="tag">Thinkers</span></div>
+      <div class="concept">Pearson's Gap: Material vs. Moral Progress</div>
+      <div class="author">Lester B. Pearson, Nobel Lecture (1957)</div>
+      <div class="definition">The structural disjunction between humanity's rapid material and technological advance and the much slower pace of social, moral, and ethical progress. <em>"Man has conquered outer space. He has not conquered himself... moral sense and physical power are out of proportion."</em> Used in Session 1 to question whether the Western equation of development with technological/economic progress is adequate or sustainable.</div>
+    </div>
+  </div>
+
+  <!-- 37. ADAM TOOZE ON MODERN HISTORY -->
+  <div class="card theme-thinker" data-cat="thinker">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">37</span><span class="tag">Thinkers</span></div>
+      <div class="concept">Tooze's Prognosis</div>
+      <div class="author">Adam Tooze, Financial Times (2022)</div>
+      <div class="definition">Modern history is a tale of progress through improvisation, innovation, reform, and crisis management. Humanity has dodged great depressions, devised vaccines, avoided nuclear war. Yet <strong>"crisis-fighting and technological fixes all too rarely address underlying trends — the more successful we are at coping, the more the tension builds."</strong><br/><br/>Final assessment: <em>"Our tightrope walk with no end is only going to become more precarious and nerve-racking."</em></div>
+    </div>
+  </div>
+
+  <!-- 38. LAWRENCE SUMMERS QUOTE -->
+  <div class="card theme-thinker" data-cat="thinker">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">38</span><span class="tag">Thinkers</span></div>
+      <div class="concept">The Complexity of the Current Moment</div>
+      <div class="author">Lawrence Summers (former US Treasury Secretary)</div>
+      <div class="definition">A key framing statement for the polycrisis concept:</div>
+      <div class="formula">"This is the most complex, disparate and cross-cutting set of challenges that I can remember in the 40 years that I have been paying attention to such things."</div>
+      <div class="definition" style="margin-top:8px;">Illustrates the qualitative distinctiveness of the current conjuncture — not merely more problems, but problems of a different structural kind that resist reduction to a single cause or solution.</div>
+    </div>
+  </div>
+
+  <!-- 39. EDGAR MORIN — POLYCRISIS ORIGIN -->
+  <div class="card theme-thinker" data-cat="thinker">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">39</span><span class="tag">Thinkers</span></div>
+      <div class="concept">Edgar Morin & Complexity Theory</div>
+      <div class="author">Edgar Morin (1990s)</div>
+      <div class="definition">French theorist of complexity who <strong>coined the term "polycrisis"</strong> in the 1990s, associating its origin with the ecological alerts of the early 1970s when a new sense of overarching global risk entered public consciousness. Morin's broader framework of "complex thinking" (pensée complexe) argues that modern problems cannot be understood through reductionist, single-discipline lenses — they require systemic, trans-disciplinary analysis. The polycrisis concept was later popularised in political discourse by Jean-Claude Juncker (2016) and Adam Tooze (2022).</div>
+    </div>
+  </div>
+
+  <!-- 40. BLACK SWAN vs GREY RHINO comparison -->
+  <div class="card theme-framework" data-cat="framework">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">40</span><span class="tag">Framework</span></div>
+      <div class="concept">Black Swan vs. Grey Rhino: Comparison</div>
+      <div class="author">Taleb vs. Wucker</div>
+      <div class="definition">Two complementary concepts describing different failure modes of risk governance:</div>
+      <table class="vs-table">
+        <tr><th>Dimension</th><th>Black Swan</th><th>Grey Rhino</th></tr>
+        <tr><td>Visibility</td><td>Invisible (ex ante)</td><td>Highly visible</td></tr>
+        <tr><td>Probability</td><td>Very low</td><td>Very high</td></tr>
+        <tr><td>Failure mode</td><td>Failure to foresee</td><td>Failure to respond</td></tr>
+        <tr><td>Identification</td><td>Ex post only</td><td>Ex ante possible</td></tr>
+        <tr><td>Strategy</td><td>Anti-fragility</td><td>Act on known danger</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 41. JUNCKER ON POLYCRISIS -->
+  <div class="card theme-thinker" data-cat="thinker">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">41</span><span class="tag">Thinkers</span></div>
+      <div class="concept">Jean-Claude Juncker & Polycrisis</div>
+      <div class="author">Jean-Claude Juncker, European Commission President (2016)</div>
+      <div class="definition">Juncker borrowed the term "polycrisis" from Edgar Morin in 2016 to describe the convergence of multiple simultaneous crises challenging the European Union (migration crisis, Brexit, eurozone instability, terrorism). His use introduced the term into mainstream political discourse and demonstrated that the concept was applicable to contemporary governance, not merely academic theory.</div>
+    </div>
+  </div>
+
+  <!-- 42. JONAS: MAN'S PRESENCE AS IMPERATIVE -->
+  <div class="card theme-ethics" data-cat="ethics">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">42</span><span class="tag">Ethics</span></div>
+      <div class="concept">Man's Presence as Moral Obligation</div>
+      <div class="author">Hans Jonas</div>
+      <div class="definition">A key innovation in Jonas's ethics: the very <strong>existence of humanity on Earth</strong> — which prior ethical traditions took as an unquestionable given — has become itself an object of moral obligation in the technological age.<br/><br/>Three sub-duties: (1) Preserve the physical world's conditions for human presence; (2) Protect the world's vulnerability from what could imperil those conditions; (3) Ensure the existence of "mere candidates for a moral order" — i.e., that future humans exist to have an ethical life at all.</div>
+    </div>
+  </div>
+
+  <!-- 43. IMF WORLD UNCERTAINTY INDEX -->
+  <div class="card theme-framework" data-cat="framework">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">43</span><span class="tag">Framework</span></div>
+      <div class="concept">Disruption Data: Key Indices</div>
+      <div class="author">McKinsey · IMF · Federal Reserve Board</div>
+      <div class="definition">Empirical evidence that disruption has become more frequent and severe:</div>
+      <div class="pill-list">
+        <span class="pill">IMF World Uncertainty Index: grown manifold since 2000</span>
+        <span class="pill">Fed Geopolitical Risk Index: highest since 2003</span>
+        <span class="pill">Cyber breaches: +24% since 2013</span>
+        <span class="pill">Natural disasters: rising frequency 1980–2020</span>
+      </div>
+      <div class="formula">Geopolitical risk peaks: USSR Collapse (1991) → 9/11 (2002) → Iraq (2003) → Ukraine invasion (2022, highest ever)</div>
+    </div>
+  </div>
+
+  <!-- 44. ASYMMETRY PRINCIPLE (JONAS) -->
+  <div class="card theme-ethics" data-cat="ethics">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">44</span><span class="tag">Ethics</span></div>
+      <div class="concept">Jonas's Asymmetry Principle</div>
+      <div class="author">Hans Jonas</div>
+      <div class="definition">A core axiom of the new ethics of responsibility: while an individual may risk their own life (as Achilles chose a short, glorious life), <strong>no individual or generation has the right to risk or choose non-existence for future generations</strong> in exchange for present benefit.<br/><br/>This asymmetry grounds the obligation toward future generations who do not yet exist and have made no contractual claims. Jonas admits this obligation is extraordinarily difficult to ground theoretically — "without religion perhaps impossible" — and posits it as an axiom.</div>
+    </div>
+  </div>
+
+  <!-- 45. BECK-CASTIÑEIRA-TOOZE INTELLECTUAL ARC -->
+  <div class="card theme-framework" data-cat="framework">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">45</span><span class="tag">Framework</span></div>
+      <div class="concept">Session 1: Central Intellectual Arc</div>
+      <div class="author">ESADE C8 — Synthesis</div>
+      <div class="definition">The intellectual architecture connecting all Session 1 readings:</div>
+      <div class="formula">
+        <strong>Beck (1986):</strong> Risk Society — risks begin to "spill over"<br/>↓<br/>
+        <strong>Disruptive Society:</strong> Black Swans + Grey Rhinos + Exponentiality + Great Acceleration → VUCA → BANI<br/>↓<br/>
+        <strong>Tooze (2022):</strong> Polycrisis — interactions make the whole worse than the sum<br/>↓<br/>
+        <strong>What to do?</strong><br/>
+        (1) Anti-fragility (Taleb) — diversify, embrace error<br/>
+        (2) Ethics of Responsibility (Jonas) — act for future generations<br/>
+        (3) Return to Politics (Giddens) — systemic problems need systemic solutions
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  ESADE · Socio-Political Environment of Businesses · C8 · Session 1 · 45 flashcards
+</footer>
+
+<script>
+  function filterCards(cat) {
+    const cards = document.querySelectorAll('.card');
+    let count = 0;
+    cards.forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.classList.remove('hidden');
+        count++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+    document.getElementById('count').textContent = count;
+
+    document.querySelectorAll('.chip').forEach(chip => chip.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 3 Flashcards – Feminism & Globalization</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --found:#7c3aed;   --found-l:#ede9fe;
+  --inter:#db2777;   --inter-l:#fce7f3;
+  --glob:#1d4ed8;    --glob-l:#dbeafe;
+  --power:#dc2626;   --power-l:#fee2e2;
+  --approach:#0e7490;--approach-l:#cffafe;
+  --sol:#15803d;     --sol-l:#dcfce7;
+  --bg:#f1f5f9;--white:#fff;--text:#1e293b;--muted:#64748b;
+  --radius:16px;--shadow:0 4px 20px rgba(0,0,0,.12);
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{background:linear-gradient(135deg,#1e293b,#334155);color:#fff;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header h1{font-size:1.3rem;font-weight:700}
+header p{font-size:.8rem;opacity:.65;margin-top:3px}
+.mode-btns{display:flex;gap:8px}
+.mode-btn{padding:8px 18px;border:2px solid rgba(255,255,255,.35);border-radius:40px;background:transparent;color:#fff;font-size:.85rem;font-weight:600;cursor:pointer;transition:.2s}
+.mode-btn:hover,.mode-btn.active{background:#fff;color:#1e293b;border-color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px;padding:10px 28px;background:#fff;border-bottom:1px solid #e2e8f0}
+.leg{display:flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:20px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+#fc-view,#pin-view{display:none}
+#fc-view.on{display:block}
+#pin-view.on{display:block}
+#fc-view{padding:28px 16px}
+.fc-wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:20px;align-items:center}
+.prog-row{width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.prog-text{font-size:.8rem;color:var(--muted)}
+.stats{display:flex;gap:14px}
+.stat{text-align:center}
+.stat-n{font-size:1.2rem;font-weight:700}
+.stat-l{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.s-know .stat-n{color:#15803d}.s-again .stat-n{color:#dc2626}.s-left .stat-n{color:#1d4ed8}
+.prog-bar{width:100%;height:6px;background:#e2e8f0;border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#db2777,#7c3aed);border-radius:4px;transition:width .4s}
+.card-box{width:100%;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;border-top:6px solid #e2e8f0;transition:box-shadow .2s}
+.card-box:hover{box-shadow:0 6px 28px rgba(0,0,0,.16)}
+.card-front{padding:40px 36px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;min-height:260px;justify-content:center}
+.c-emoji{font-size:3.5rem;line-height:1}
+.c-cat{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:3px 12px;border-radius:20px}
+.c-term{font-size:1.5rem;font-weight:700;line-height:1.25}
+.c-hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+.card-back{display:none;padding:32px 36px;gap:14px;flex-direction:column;border-top:1px solid #f1f5f9;background:#fafafa;min-height:260px}
+.card-back.show{display:flex}
+.b-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.b-emoji{font-size:1.8rem;line-height:1}
+.b-term{font-size:1.1rem;font-weight:700}
+.b-cat{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 10px;border-radius:12px}
+.divider{height:1px;background:#e2e8f0}
+.b-def{font-size:.93rem;line-height:1.65}
+.b-extra{font-size:.8rem;color:var(--muted);line-height:1.5;padding-top:10px;border-top:1px dashed #e2e8f0}
+.action-row{width:100%;display:none;gap:12px}
+.action-row.show{display:flex}
+.act-btn{flex:1;padding:15px;border:none;border-radius:14px;font-size:.95rem;font-weight:700;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.act-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-know{background:#dcfce7;color:#15803d}
+.btn-again{background:#fee2e2;color:#dc2626}
+.nav-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.nav-btn{padding:8px 16px;border:1px solid #e2e8f0;border-radius:40px;background:#fff;font-size:.82rem;cursor:pointer;transition:.15s;color:var(--text)}
+.nav-btn:hover{background:#f1f5f9}
+.nav-btn.pri{background:#1e293b;color:#fff;border-color:#1e293b}
+#done-screen{display:none;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:40px 20px}
+#done-screen.show{display:flex}
+#done-screen h2{font-size:1.8rem}
+#done-screen p{color:var(--muted);max-width:400px;line-height:1.55}
+#pin-view{padding:20px}
+.pin-title{text-align:center;margin-bottom:18px;color:var(--muted);font-size:1rem;font-weight:700}
+.masonry{columns:4 260px;column-gap:14px}
+.pin{break-inside:avoid;margin-bottom:14px;border-radius:14px;background:var(--white);box-shadow:var(--shadow);overflow:hidden;border-left:5px solid #e2e8f0;transition:.2s}
+.pin:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.15)}
+.pin-body{padding:18px}
+.p-cat{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 9px;border-radius:12px;display:inline-block;margin-bottom:9px}
+.p-emoji{display:block;margin-bottom:7px;line-height:1}
+.p-term{font-weight:700;margin-bottom:7px;line-height:1.25}
+.p-def{color:#475569;line-height:1.55}
+.p-extra{margin-top:9px;font-size:.76rem;color:var(--muted);line-height:1.45;padding-top:8px;border-top:1px solid #f1f5f9}
+.sz-lg .p-emoji{font-size:2.4rem}.sz-lg .p-term{font-size:1.1rem}.sz-lg .p-def{font-size:.88rem}
+.sz-md .p-emoji{font-size:1.9rem}.sz-md .p-term{font-size:1rem}.sz-md .p-def{font-size:.83rem}
+.sz-sm .p-emoji{font-size:1.4rem}.sz-sm .p-term{font-size:.88rem}.sz-sm .p-def{font-size:.78rem}
+.found  {background:var(--found-l);  color:var(--found);  border-left-color:var(--found)!important;  border-top-color:var(--found)!important}
+.inter  {background:var(--inter-l);  color:var(--inter);  border-left-color:var(--inter)!important;  border-top-color:var(--inter)!important}
+.glob   {background:var(--glob-l);   color:var(--glob);   border-left-color:var(--glob)!important;   border-top-color:var(--glob)!important}
+.power  {background:var(--power-l);  color:var(--power);  border-left-color:var(--power)!important;  border-top-color:var(--power)!important}
+.approach{background:var(--approach-l);color:var(--approach);border-left-color:var(--approach)!important;border-top-color:var(--approach)!important}
+.sol    {background:var(--sol-l);    color:var(--sol);    border-left-color:var(--sol)!important;    border-top-color:var(--sol)!important}
+.card-box.found  {border-top-color:var(--found)}
+.card-box.inter  {border-top-color:var(--inter)}
+.card-box.glob   {border-top-color:var(--glob)}
+.card-box.power  {border-top-color:var(--power)}
+.card-box.approach{border-top-color:var(--approach)}
+.card-box.sol    {border-top-color:var(--sol)}
+@media(max-width:580px){header h1{font-size:1.05rem}.c-term{font-size:1.2rem}.card-front{padding:28px 20px}.card-back{padding:24px 20px}.masonry{columns:1}}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>📚 Session 3 — Feminism &amp; Globalization</h1>
+    <p>30 concepts · 6 categories · 2 study modes</p>
+  </div>
+  <div class="mode-btns">
+    <button class="mode-btn active" id="btn-fc"  onclick="setMode('fc')">🃏 Flashcards</button>
+    <button class="mode-btn"        id="btn-pin" onclick="setMode('pin')">🔲 Pinterest</button>
+  </div>
+</header>
+
+<div class="legend">
+  <span class="leg found">  <span class="dot" style="background:var(--found)"></span>Feminism Foundations</span>
+  <span class="leg inter">  <span class="dot" style="background:var(--inter)"></span>Intersectionality</span>
+  <span class="leg glob">   <span class="dot" style="background:var(--glob)"></span>Globalization &amp; Economics</span>
+  <span class="leg power">  <span class="dot" style="background:var(--power)"></span>Power &amp; Oppression</span>
+  <span class="leg approach"><span class="dot" style="background:var(--approach)"></span>Feminist Approaches</span>
+  <span class="leg sol">    <span class="dot" style="background:var(--sol)"></span>Solutions &amp; Solidarity</span>
+</div>
+
+<div id="fc-view" class="on">
+  <div class="fc-wrap">
+    <div class="prog-row" style="width:100%">
+      <span class="prog-text" id="prog-text">Card 1 of 30</span>
+      <div class="stats">
+        <div class="stat s-know"><div class="stat-n" id="s-know">0</div><div class="stat-l">✅ Know it</div></div>
+        <div class="stat s-again"><div class="stat-n" id="s-again">0</div><div class="stat-l">🔄 Studying</div></div>
+        <div class="stat s-left"><div class="stat-n" id="s-left">30</div><div class="stat-l">📌 Left</div></div>
+      </div>
+    </div>
+    <div style="width:100%"><div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div></div>
+    <div class="card-box" id="card-box" onclick="flipCard()">
+      <div class="card-front" id="card-front"></div>
+      <div class="card-back"  id="card-back"></div>
+    </div>
+    <div class="action-row" id="action-row">
+      <button class="act-btn btn-know"  onclick="event.stopPropagation();markKnow()">✅ I knew it!</button>
+      <button class="act-btn btn-again" onclick="event.stopPropagation();markAgain()">🔄 Study again</button>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="prevCard()">← Prev</button>
+      <button class="nav-btn" onclick="shuffle()">🔀 Shuffle</button>
+      <button class="nav-btn" onclick="restart()">↺ Restart</button>
+      <button class="nav-btn pri" onclick="nextCard()">Next →</button>
+    </div>
+    <div id="done-screen">
+      <div style="font-size:4.5rem">🎉</div>
+      <h2>Round complete!</h2>
+      <p id="done-msg"></p>
+      <div class="nav-row">
+        <button class="nav-btn pri" onclick="restart()">↺ Start over</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pin-view">
+  <p class="pin-title">All 30 concepts · sorted by relevance · scroll to explore</p>
+  <div class="masonry" id="pin-grid"></div>
+</div>
+
+<script>
+const cards=[
+  // FEMINISM FOUNDATIONS
+  {id:1,emoji:'🔮',cat:'found',sz:'lg',
+   term:'Glass Ceiling Feminism',
+   def:'A metaphorical approach that assumes women who are "high enough to reach the ceiling" only need to push through it to achieve equality. Fundamentally flawed — it ignores structural inequalities and only serves already-privileged women.',
+   extra:'⚠️ Excludes: poor women, working-class women, women of color, trans women. Perpetuates hierarchies rather than dismantling them.'},
+  {id:2,emoji:'♀️',cat:'found',sz:'lg',
+   term:'Inclusive Feminism (Universal Definition)',
+   def:'The belief in equality of ALL genders; reproductive freedom; the right to live gendered lives without restraint or punishment. Accessible to anyone regardless of gender identity — not limited to those assigned female at birth.',
+   extra:'Key: feminism should not limit solidarity only to women; men and non-binary people are also part of feminist struggle.'},
+  {id:3,emoji:'🏢',cat:'found',sz:'md',
+   term:'Mainstream / Bourgeois Feminism',
+   def:'A form of feminism focused on leadership, wage equality, and corporate advancement — primarily centered on white, Western, affluent women\'s concerns. Excludes and erases the experiences of most women.',
+   extra:'Critique: prioritises those already privileged; ignores poor, working-class, women of color, and trans women.'},
+  {id:4,emoji:'🌈',cat:'found',sz:'md',
+   term:'Gender (Beyond the Binary)',
+   def:'Gender is not just conformity with existing norms — it is also contestation and breaking of norms. Gender can be performed, resisted, and transformed. Early socialization teaches girls their bodies are sources of shame.',
+   extra:'Key insight: gender oppression is always linked to other forms of oppression (race, class, sexuality).'},
+  {id:5,emoji:'🌍',cat:'found',sz:'sm',
+   term:'Pre-Colonial African Feminism',
+   def:'Before colonialism and Christianity, women in West Africa had agency, power, and complex gender roles. Colonialism imported Victorian ideas of women\'s subjugation — patriarchy existed pre-colonially but was different.',
+   extra:'Implication: feminism is NOT alien to Africa or the Global South; Western records ignored global feminist movements.'},
+  {id:6,emoji:'🏛️',cat:'found',sz:'md',
+   term:'NGO-ization of Feminism',
+   def:'The process by which feminist movements become incorporated into NGOs, depoliticizing grassroots action. NGOs position women as recipients of care rather than political subjects, and come and go based on funding priorities.',
+   extra:'Example: Indian feminist movements vs. indigenous women\'s movements against mining — NGOs can undermine political mobilisation.'},
+
+  // INTERSECTIONALITY
+  {id:7,emoji:'🔗',cat:'inter',sz:'lg',
+   term:'Intersectionality',
+   def:'A framework coined by Dr. Kimberlé Crenshaw (1989). Shows how different identities (race, gender, class, sexuality, disability, nationality, etc.) create OVERLAPPING and INTERDEPENDENT systems of discrimination. "We\'re all women" erases real differences.',
+   extra:'Oxford definition: "The interconnected nature of social categorizations such as race, class, and gender, regarded as creating overlapping and interdependent systems of discrimination or disadvantage."'},
+  {id:8,emoji:'🎭',cat:'inter',sz:'md',
+   term:'Mistake of Categorical Representation',
+   def:'The error of assuming all women can be categorically represented as a unified group. Any attempt to do so masks racialization and perpetuates hidden discrimination. Women do not all share the same stakes.',
+   extra:'Example: suffrage movement excluded Black women who were already working — white feminism\'s workplace equality was never theirs to gain.'},
+  {id:9,emoji:'💎',cat:'inter',sz:'md',
+   term:'Women at the Bottom (Revolutionary Change)',
+   def:'The most marginalized women — those at the very bottom of economic and social hierarchies — whose liberation will lift the whole world. NOT about women who only need to break a glass ceiling.',
+   extra:'"When people who have suffered the most rise, the whole world rises with them." Revolutionary hope resides with those abandoned by history.'},
+  {id:10,emoji:'🚪',cat:'inter',sz:'sm',
+   term:'Social Exclusion',
+   def:'The state of being excluded from full participation in society — economically, socially, politically. Not just poverty, but active removal from systems of inclusion.',
+   extra:'Example: Spain 2021 data — 15.9% to 29.1% social exclusion rates across autonomous communities.'},
+
+  // GLOBALIZATION & ECONOMICS
+  {id:11,emoji:'💰',cat:'glob',sz:'lg',
+   term:'Economic Globalization',
+   def:'Processes of global economic integration emerging in the late 20th century, fueled by neoliberal ideals. Emphasises free trade, deregulation, privatisation, and unrestricted capital flow. Promised peace and prosperity — delivered inequality.',
+   extra:'Feminist critique: has primarily NEGATIVE effects on women; creates dramatic economic inequalities; reproduces gendered and racial hierarchies.'},
+  {id:12,emoji:'📈',cat:'glob',sz:'lg',
+   term:'Neoliberalism',
+   def:'Economic ideology claiming unrestricted capitalist markets maximise individual choice, efficiency, and distributive justice. In practice: increased inequality, war, militarism, privatisation, and destruction of environmental protections.',
+   extra:'Feminist label: "a system hostile or antagonistic to women." Created the opposite of what it promised: gulf between rich and poor grew dramatically.'},
+  {id:13,emoji:'🌐',cat:'glob',sz:'md',
+   term:'Trade Liberalization',
+   def:'Reduction of trade barriers among nations — eliminating tariffs, duties, and other obstacles. Moving manufacturing to low-wage zones in the Global South. Female farmers displaced by subsidised agricultural imports.',
+   extra:'Gendered effect: women comprise the "international industrial proletariat" — lower wages than male counterparts; insecure, dangerous work conditions.'},
+  {id:14,emoji:'📋',cat:'glob',sz:'lg',
+   term:'Structural Adjustment Policies (SAPs)',
+   def:'Conditions required by the IMF/World Bank for loans to debtor nations — mandating deregulation, elimination of social welfare, privatisation, and market competition. Disproportionately harm women.',
+   extra:'Impacts: cuts to health services → higher maternal mortality · school fees → reduced girls\' education · increased burden of unpaid care work on women.'},
+  {id:15,emoji:'🏭',cat:'glob',sz:'md',
+   term:'Global Assembly Line',
+   def:'International manufacturing system where foreign-owned facilities operate in free trade zones, primarily employing women. Employers perceive women (especially Asian women) as "tractable, hard-working, dexterous" — paying them less than men.',
+   extra:'Result: gendered and racialised division of labour; difficult, insecure, dangerous work conditions; women bear the cost of global production.'},
+  {id:16,emoji:'🧳',cat:'glob',sz:'md',
+   term:'Feminization of Global Migration',
+   def:'The increasing proportion of migrants who are women, especially in paid domestic labour. Women now comprise a higher percentage of immigrants, asylum seekers, and refugees than ever before.',
+   extra:'Issues: Immigration legislation criminalises undocumented immigrants · gender-based persecution often unrecognised in refugee law · IMFA increases vulnerability to domestic violence.'},
+
+  // POWER & OPPRESSION
+  {id:17,emoji:'🔒',cat:'power',sz:'md',
+   term:'Hetero Patriarchy',
+   def:'A system combining heterosexuality and patriarchal power structures that marginalises non-heterosexual identities and gender non-conforming people. Rejection of hetero patriarchy is fundamental to inclusive feminist movements.',
+   extra:'Cannot be separated from broader capitalist and systemic oppression — all systems of domination are interconnected.'},
+  {id:18,emoji:'🗺️',cat:'power',sz:'md',
+   term:'Political Globalization',
+   def:'Changes in the exercise of political power resulting from increased transnational engagement. Non-state institutions (UN, World Bank, NATO, EU) exercise power "above" and "below" the state.',
+   extra:'Feminist critique: global institutions privilege Western and corporate interests; women are virtually absent from formal decision-making at all levels.'},
+  {id:19,emoji:'💨',cat:'power',sz:'md',
+   term:'Expulsions (Saskia Sassen)',
+   def:'A framework capturing the "radicalness" of contemporary injustice — not just inequality but active EXPULSION from economic systems, legal structures, and social inclusion. Goes beyond traditional discussions of disparity.',
+   extra:'Examples: displaced people, refugees, undocumented migrants, imprisoned people, those in severe poverty — removed from meaningful participation in society.'},
+  {id:20,emoji:'🗳️',cat:'power',sz:'sm',
+   term:'Democracy & Global Governance (Feminist Critique)',
+   def:'Globalization concentrates political power in wealthy nations and corporations while excluding women and the poor from democratic processes. National sovereignty is undermined by SAPs despite local opposition.',
+   extra:'Possibilities: transnational public spheres through digital communication; feminist activism across borders; civil society holding power accountable.'},
+
+  // FEMINIST APPROACHES
+  {id:21,emoji:'📚',cat:'approach',sz:'lg',
+   term:'Postcolonial / Decolonial Feminism',
+   def:'Critical frameworks analysing globalization within the context of Western colonialism and imperialism. Highlight enduring effects of colonialism on global relations. Reject Eurocentric perspectives and foreground non-European standpoints.',
+   extra:'Key: "Enlightenment liberal" values were used to justify imperialism. Neo-colonialism now operates through multinational corporations rather than direct occupation.'},
+  {id:22,emoji:'✈️',cat:'approach',sz:'lg',
+   term:'Transnational Feminism',
+   def:'Feminist solidarity across national borders based on SHARED POLITICAL COMMITMENTS — not common identity. Sensitive to differences among women. Emphasises intersectionality, concrete specificity, and self-reflexivity.',
+   extra:'Examples: worker-owned cooperatives, labour unions, fair trade organisations, land reform movements as transnational feminist models.'},
+  {id:23,emoji:'💕',cat:'approach',sz:'lg',
+   term:'Ethics of Care Feminism',
+   def:'Centres care work (caring for young, old, sick, disabled) and moral ideals of care in analyses of globalization. Human beings are fundamentally relational and interdependent — not atomistic individuals.',
+   extra:'Proposals: global economy meeting universal human needs · increase state support for care work · fair distribution of care across genders · critique neoliberal individualism.'},
+  {id:24,emoji:'⚖️',cat:'approach',sz:'md',
+   term:'Human Rights Feminism',
+   def:'Uses human rights language to identify gendered harms of globalization while critiquing traditional human rights frameworks as male-biased.',
+   extra:'Additions: recognise sexual violence as a war crime · include economic and social rights · address cultural practices (e.g. FGC) through rights · challenge Western frameworks that marginalise Global South concerns.'},
+
+  // SOLUTIONS & SOLIDARITY
+  {id:25,emoji:'🔗',cat:'sol',sz:'lg',
+   term:'Global Care Chains',
+   def:'Transnational exchange of domestic services linking women across the world. Well-off northern women hire poorer southern women to care for their children, who in turn leave their own children with even poorer carers.',
+   extra:'Intersectional dimensions: links gender, race, class, nationality, citizenship. Creates a "global care drain" — perpetuates cycles of exploitation while threatening core human relationships.'},
+  {id:26,emoji:'💸',cat:'sol',sz:'md',
+   term:'Economic Justice (Feminist Perspective)',
+   def:'Feminist analysis of gendered economic inequality created by globalization. Identifies how neoliberal policies reinforce gender, class, race, and nationality-based inequalities.',
+   extra:'Solutions: reform international tax systems · fair corporate taxation · recognise and value unpaid care work · redirect profits toward human needs and equality.'},
+  {id:27,emoji:'🌏',cat:'sol',sz:'md',
+   term:'Feminist Approaches to Globalization',
+   def:'Umbrella term for multiple feminist frameworks (postcolonial, transnational, ethics of care) analysing globalization\'s gendered dimensions. Even gender-neutral issues (war, migration, climate) have gendered dimensions.',
+   extra:'Core insight: the global basic structure itself is implicitly biased against women — outcomes are systematic structural injustices, not accidents.'},
+  {id:28,emoji:'🚫',cat:'sol',sz:'md',
+   term:'Limitations of Western Feminism',
+   def:'Western feminism is narrowly documented and represented despite global feminist movements. It focuses on white, affluent women\'s concerns and is often complicit in imperialism and colonialism — creating divisions rather than solidarity.',
+   extra:'Women of color need not wait for white women to "unlearn" to build effective feminism. Revolutionary feminism already exists in women\'s lived resistance globally.'},
+  {id:29,emoji:'🌀',cat:'sol',sz:'sm',
+   term:'Interlocking Oppressions',
+   def:'Gender + race + class oppressions do not simply add up — they TRANSFORM each other, creating unique experiences. Different women have radically different stakes and experiences within feminism.',
+   extra:'Example: Black women were already working; suffrage\'s "workplace equality" was not their fight — they faced racism AND sexism as a unique, fused experience.'},
+  {id:30,emoji:'⚡',cat:'sol',sz:'sm',
+   term:'Global South / Global North Power Dynamics',
+   def:'Wealthy nations and corporations exploit the Global South through trade, labour, and environmental policies. Women in the Global South bear disproportionate burdens of neoliberal globalization.',
+   extra:'Neo-colonialism: SAPs imposed on developing countries despite local opposition; multinational corporations replace colonial administrations as mechanisms of extraction.'},
+];
+
+const catName={
+  found:'Feminism Foundations',inter:'Intersectionality',glob:'Globalization & Economics',
+  power:'Power & Oppression',approach:'Feminist Approaches',sol:'Solutions & Solidarity'
+};
+
+let deck=[...cards],idx=0,knownIds=new Set(),againIds=new Set(),revealed=false;
+
+function setMode(m){
+  document.getElementById('fc-view').classList.toggle('on',m==='fc');
+  document.getElementById('pin-view').classList.toggle('on',m==='pin');
+  document.getElementById('btn-fc').classList.toggle('active',m==='fc');
+  document.getElementById('btn-pin').classList.toggle('active',m==='pin');
+  if(m==='pin') buildPin();
+}
+
+function render(){
+  const done=document.getElementById('done-screen');
+  const box=document.getElementById('card-box');
+  const actRow=document.getElementById('action-row');
+  if(deck.length===0){
+    box.style.display='none';actRow.classList.remove('show');done.classList.add('show');
+    const k=knownIds.size,a=againIds.size;
+    document.getElementById('done-msg').textContent=`You knew ${k} card${k!==1?'s':''} and are still studying ${a}. `+(a===0?'Perfect score! 🏆':'Keep reviewing the marked ones!');
+    updateProgress();return;
+  }
+  done.classList.remove('show');box.style.display='';actRow.classList.remove('show');revealed=false;
+  const c=deck[idx];
+  document.getElementById('card-front').innerHTML=`
+    <div class="c-emoji">${c.emoji}</div>
+    <span class="c-cat ${c.cat}">${catName[c.cat]}</span>
+    <div class="c-term">${c.term}</div>
+    <div class="c-hint">👆 Click to reveal definition</div>`;
+  document.getElementById('card-back').className='card-back';
+  document.getElementById('card-back').innerHTML=`
+    <div class="b-header">
+      <span class="b-emoji">${c.emoji}</span>
+      <div><span class="b-cat ${c.cat}">${catName[c.cat]}</span><div class="b-term">${c.term}</div></div>
+    </div>
+    <div class="divider"></div>
+    <div class="b-def">${c.def.replace(/\n/g,'<br>')}</div>
+    ${c.extra?`<div class="b-extra">${c.extra}</div>`:''}`;
+  document.getElementById('card-box').className='card-box '+c.cat;
+  updateProgress();
+}
+
+function updateProgress(){
+  const total=cards.length,done=knownIds.size;
+  document.getElementById('prog-text').textContent=deck.length>0?`Card ${idx+1} of ${deck.length} remaining`:'Done!';
+  document.getElementById('prog-fill').style.width=(done/total*100)+'%';
+  document.getElementById('s-know').textContent=knownIds.size;
+  document.getElementById('s-again').textContent=againIds.size;
+  document.getElementById('s-left').textContent=deck.length;
+}
+
+function flipCard(){
+  if(deck.length===0)return;
+  if(!revealed){revealed=true;document.getElementById('card-back').classList.add('show');document.getElementById('action-row').classList.add('show');}
+  else{revealed=false;document.getElementById('card-back').classList.remove('show');document.getElementById('action-row').classList.remove('show');}
+}
+
+function markKnow(){const c=deck[idx];knownIds.add(c.id);againIds.delete(c.id);deck.splice(idx,1);if(idx>=deck.length&&deck.length>0)idx=0;render();}
+function markAgain(){const c=deck[idx];againIds.add(c.id);deck.splice(idx,1);deck.push(c);if(idx>=deck.length)idx=0;render();}
+function nextCard(){if(deck.length===0)return;idx=(idx+1)%deck.length;render();}
+function prevCard(){if(deck.length===0)return;idx=(idx-1+deck.length)%deck.length;render();}
+function shuffle(){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}idx=0;render();}
+function restart(){deck=[...cards];knownIds.clear();againIds.clear();idx=0;document.getElementById('done-screen').classList.remove('show');document.getElementById('card-box').style.display='';render();}
+
+function buildPin(){
+  const grid=document.getElementById('pin-grid');grid.innerHTML='';
+  const order={lg:0,md:1,sm:2};
+  [...cards].sort((a,b)=>order[a.sz]-order[b.sz]).forEach(c=>{
+    const p=document.createElement('div');p.className=`pin sz-${c.sz} ${c.cat}`;
+    p.innerHTML=`<div class="pin-body"><span class="p-cat ${c.cat}">${catName[c.cat]}</span><span class="p-emoji">${c.emoji}</span><div class="p-term">${c.term}</div><div class="p-def">${c.def.replace(/\n/g,'<br>')}</div>${c.extra?`<div class="p-extra">${c.extra}</div>`:''}</div>`;
+    grid.appendChild(p);
+  });
+}
+
+render();
+</script>
+</body>
+</html>

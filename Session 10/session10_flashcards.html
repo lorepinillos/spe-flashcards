@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 10 Flashcards – Private & Social Actors, Populism</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --backlash:#1d4ed8;   --backlash-l:#dbeafe;
+  --populism:#dc2626;   --populism-l:#fee2e2;
+  --bcorp:#7c3aed;      --bcorp-l:#ede9fe;
+  --regen:#0e7490;      --regen-l:#cffafe;
+  --movement:#b45309;   --movement-l:#fef3c7;
+  --theory:#15803d;     --theory-l:#dcfce7;
+  --bg:#f1f5f9;--white:#fff;--text:#1e293b;--muted:#64748b;
+  --radius:16px;--shadow:0 4px 20px rgba(0,0,0,.12);
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{background:linear-gradient(135deg,#1e293b,#334155);color:#fff;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header h1{font-size:1.3rem;font-weight:700}
+header p{font-size:.8rem;opacity:.65;margin-top:3px}
+.mode-btns{display:flex;gap:8px}
+.mode-btn{padding:8px 18px;border:2px solid rgba(255,255,255,.35);border-radius:40px;background:transparent;color:#fff;font-size:.85rem;font-weight:600;cursor:pointer;transition:.2s}
+.mode-btn:hover,.mode-btn.active{background:#fff;color:#1e293b;border-color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px;padding:10px 28px;background:#fff;border-bottom:1px solid #e2e8f0}
+.leg{display:flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:20px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+#fc-view,#pin-view{display:none}
+#fc-view.on,#pin-view.on{display:block}
+#fc-view{padding:28px 16px}
+.fc-wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:20px;align-items:center}
+.prog-row{width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.prog-text{font-size:.8rem;color:var(--muted)}
+.stats{display:flex;gap:14px}
+.stat{text-align:center}
+.stat-n{font-size:1.2rem;font-weight:700}
+.stat-l{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.s-know .stat-n{color:#15803d}.s-again .stat-n{color:#dc2626}.s-left .stat-n{color:#1d4ed8}
+.prog-bar{width:100%;height:6px;background:#e2e8f0;border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#1d4ed8,#7c3aed,#15803d);border-radius:4px;transition:width .4s}
+.card-box{width:100%;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;border-top:6px solid #e2e8f0;transition:box-shadow .2s}
+.card-box:hover{box-shadow:0 6px 28px rgba(0,0,0,.16)}
+.card-front{padding:40px 36px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;min-height:260px;justify-content:center}
+.c-emoji{font-size:3.5rem;line-height:1}
+.c-cat{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:3px 12px;border-radius:20px}
+.c-term{font-size:1.5rem;font-weight:700;line-height:1.25}
+.c-hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+.card-back{display:none;padding:32px 36px;gap:14px;flex-direction:column;border-top:1px solid #f1f5f9;background:#fafafa;min-height:260px}
+.card-back.show{display:flex}
+.b-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.b-emoji{font-size:1.8rem;line-height:1}
+.b-term{font-size:1.1rem;font-weight:700}
+.b-cat{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 10px;border-radius:12px}
+.divider{height:1px;background:#e2e8f0}
+.b-def{font-size:.93rem;line-height:1.65}
+.b-extra{font-size:.8rem;color:var(--muted);line-height:1.5;padding-top:10px;border-top:1px dashed #e2e8f0}
+.action-row{width:100%;display:none;gap:12px}
+.action-row.show{display:flex}
+.act-btn{flex:1;padding:15px;border:none;border-radius:14px;font-size:.95rem;font-weight:700;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.act-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-know{background:#dcfce7;color:#15803d}
+.btn-again{background:#fee2e2;color:#dc2626}
+.nav-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.nav-btn{padding:8px 16px;border:1px solid #e2e8f0;border-radius:40px;background:#fff;font-size:.82rem;cursor:pointer;transition:.15s;color:var(--text)}
+.nav-btn:hover{background:#f1f5f9}
+.nav-btn.pri{background:#1e293b;color:#fff;border-color:#1e293b}
+#done-screen{display:none;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:40px 20px}
+#done-screen.show{display:flex}
+#done-screen h2{font-size:1.8rem}
+#done-screen p{color:var(--muted);max-width:400px;line-height:1.55}
+#pin-view{padding:20px}
+.pin-title{text-align:center;margin-bottom:18px;color:var(--muted);font-size:1rem;font-weight:700}
+.masonry{columns:4 260px;column-gap:14px}
+.pin{break-inside:avoid;margin-bottom:14px;border-radius:14px;background:var(--white);box-shadow:var(--shadow);overflow:hidden;border-left:5px solid #e2e8f0;transition:.2s}
+.pin:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.15)}
+.pin-body{padding:18px}
+.p-cat{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 9px;border-radius:12px;display:inline-block;margin-bottom:9px}
+.p-emoji{display:block;margin-bottom:7px;line-height:1}
+.p-term{font-weight:700;margin-bottom:7px;line-height:1.25}
+.p-def{color:#475569;line-height:1.55}
+.p-extra{margin-top:9px;font-size:.76rem;color:var(--muted);line-height:1.45;padding-top:8px;border-top:1px solid #f1f5f9}
+.sz-lg .p-emoji{font-size:2.4rem}.sz-lg .p-term{font-size:1.1rem}.sz-lg .p-def{font-size:.88rem}
+.sz-md .p-emoji{font-size:1.9rem}.sz-md .p-term{font-size:1rem}.sz-md .p-def{font-size:.83rem}
+.sz-sm .p-emoji{font-size:1.4rem}.sz-sm .p-term{font-size:.88rem}.sz-sm .p-def{font-size:.78rem}
+.backlash  {background:var(--backlash-l);  color:var(--backlash);  border-left-color:var(--backlash)!important;  border-top-color:var(--backlash)!important}
+.populism  {background:var(--populism-l);  color:var(--populism);  border-left-color:var(--populism)!important;  border-top-color:var(--populism)!important}
+.bcorp     {background:var(--bcorp-l);     color:var(--bcorp);     border-left-color:var(--bcorp)!important;     border-top-color:var(--bcorp)!important}
+.regen     {background:var(--regen-l);     color:var(--regen);     border-left-color:var(--regen)!important;     border-top-color:var(--regen)!important}
+.movement  {background:var(--movement-l);  color:var(--movement);  border-left-color:var(--movement)!important;  border-top-color:var(--movement)!important}
+.theory    {background:var(--theory-l);    color:var(--theory);    border-left-color:var(--theory)!important;    border-top-color:var(--theory)!important}
+.card-box.backlash {border-top-color:var(--backlash)}
+.card-box.populism {border-top-color:var(--populism)}
+.card-box.bcorp    {border-top-color:var(--bcorp)}
+.card-box.regen    {border-top-color:var(--regen)}
+.card-box.movement {border-top-color:var(--movement)}
+.card-box.theory   {border-top-color:var(--theory)}
+@media(max-width:580px){header h1{font-size:1.05rem}.c-term{font-size:1.2rem}.card-front{padding:28px 20px}.card-back{padding:24px 20px}.masonry{columns:1}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Session 10 — Private &amp; Social Actors; Populism</h1>
+    <p>30 concepts · 6 categories · 2 study modes</p>
+  </div>
+  <div class="mode-btns">
+    <button class="mode-btn active" id="btn-fc"  onclick="setMode('fc')">🃏 Flashcards</button>
+    <button class="mode-btn"        id="btn-pin" onclick="setMode('pin')">🔲 Pinterest</button>
+  </div>
+</header>
+<div class="legend">
+  <span class="leg backlash"> <span class="dot" style="background:var(--backlash)"></span>Backlash to Neoliberal Globalization</span>
+  <span class="leg populism"> <span class="dot" style="background:var(--populism)"></span>Populism &amp; Post-Democratic Authoritarianism</span>
+  <span class="leg bcorp">    <span class="dot" style="background:var(--bcorp)"></span>B Corp &amp; Private-Sector Response</span>
+  <span class="leg regen">    <span class="dot" style="background:var(--regen)"></span>Regenerative Business</span>
+  <span class="leg movement"> <span class="dot" style="background:var(--movement)"></span>Social Movements</span>
+  <span class="leg theory">   <span class="dot" style="background:var(--theory)"></span>Theories of Mobilization</span>
+</div>
+<div id="fc-view" class="on">
+  <div class="fc-wrap">
+    <div class="prog-row" style="width:100%">
+      <span class="prog-text" id="prog-text">Card 1 of 30</span>
+      <div class="stats">
+        <div class="stat s-know"><div class="stat-n" id="s-know">0</div><div class="stat-l">✅ Know it</div></div>
+        <div class="stat s-again"><div class="stat-n" id="s-again">0</div><div class="stat-l">🔄 Studying</div></div>
+        <div class="stat s-left"><div class="stat-n" id="s-left">30</div><div class="stat-l">📌 Left</div></div>
+      </div>
+    </div>
+    <div style="width:100%"><div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div></div>
+    <div class="card-box" id="card-box" onclick="flipCard()">
+      <div class="card-front" id="card-front"></div>
+      <div class="card-back"  id="card-back"></div>
+    </div>
+    <div class="action-row" id="action-row">
+      <button class="act-btn btn-know"  onclick="event.stopPropagation();markKnow()">✅ I knew it!</button>
+      <button class="act-btn btn-again" onclick="event.stopPropagation();markAgain()">🔄 Study again</button>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="prevCard()">← Prev</button>
+      <button class="nav-btn" onclick="shuffle()">🔀 Shuffle</button>
+      <button class="nav-btn" onclick="restart()">↺ Restart</button>
+      <button class="nav-btn pri" onclick="nextCard()">Next →</button>
+    </div>
+    <div id="done-screen">
+      <div style="font-size:4.5rem">🎉</div>
+      <h2>Round complete!</h2>
+      <p id="done-msg"></p>
+      <div class="nav-row"><button class="nav-btn pri" onclick="restart()">↺ Start over</button></div>
+    </div>
+  </div>
+</div>
+<div id="pin-view">
+  <p class="pin-title">All 30 concepts · sorted by relevance · scroll to explore</p>
+  <div class="masonry" id="pin-grid"></div>
+</div>
+<script>
+const cards=[
+  // BACKLASH TO NEOLIBERAL GLOBALIZATION
+  {id:1,emoji:'🌍',cat:'backlash',sz:'lg',
+   term:'The Backlash to Globalization',
+   def:'Not everyone is happy about globalization. Many people dislike it because it allows rich and powerful outside business interests to intrude into local cultures, override local traditions, and threaten ways of life. In traditional societies, globalization threatens cultural and religious underpinnings.',
+   extra:'Session 10 frames neoliberal globalization as producing two reactions: (1) private-sector movements (social enterprises, B Corps) and (2) social movements (from reactionary to reform). Both attempt to respond to the same root cause.'},
+  {id:2,emoji:'⚠️',cat:'backlash',sz:'lg',
+   term:'Sandel: Four Decades of Market-Driven Globalization',
+   def:'"Four decades of market-driven globalization have hollowed out public discourse, disempowered ordinary citizens, and prompted a populist backlash that seeks to clothe the naked public square with an intolerant, vengeful nationalism." — Michael Sandel, The Tyranny of Merit.',
+   extra:'Sandel\'s diagnosis: when moral and political judgement is outsourced to markets, experts and technocrats, democratic argument is emptied of meaning. These "vacuums of public meaning" get filled by religious fundamentalism or stringent nationalism.'},
+  {id:3,emoji:'😡',cat:'backlash',sz:'md',
+   term:'Anger Against the Elites',
+   def:'"At a time when anger against elites has brought democracy to the brink…" (Sandel). "Mistrust and anger against the so-called \'elites\' is driving hundreds of thousands onto the streets." (Philipp Blom)',
+   extra:'Common diagnosis across Sandel and Blom: ordinary citizens feel disempowered, betrayed by technocratic governance, and find traditional democratic channels unresponsive — fueling the rise of anti-establishment leaders.'},
+  {id:4,emoji:'🧱',cat:'backlash',sz:'md',
+   term:'Threats to Local Cultures, Environment & Jobs',
+   def:'A globalized economy presents a myriad of challenges: protecting local cultures, the environment, and local jobs — alongside the faster-than-ever spread of viruses (of different sorts). Each becomes a grievance that mobilizes private and social actors.',
+   extra:'Session 10 framing: these grievances feed BOTH the constructive private response (B Corps, social enterprises) and the destructive social response (right-wing populism, xenophobia).'},
+  {id:5,emoji:'🔀',cat:'backlash',sz:'sm',
+   term:'Two Moves Reacting to Neoliberal Globalization',
+   def:'(1) Private-sector movements — from social enterprises (e.g. La Fageda) to the B Corp Movement. (2) Social movements — from reactionary (KKK, Capitol riot) to reform (Civil Rights, Fridays for Future, MeToo, BLM).',
+   extra:'Both moves emerge as responses to the same condition: a neoliberal globalization that has produced economic dislocation and cultural anxiety. The two paths diverge sharply in their methods and effects.'},
+
+  // POPULISM & POST-DEMOCRATIC AUTHORITARIANISM
+  {id:6,emoji:'🗣️',cat:'populism',sz:'lg',
+   term:'Populism (de la Torre)',
+   def:'Populism: a political logic that divides society into two antagonistic camps — "the pure people" versus "the corrupt elite" — and claims that politics should express the general will of the people. Carlos de la Torre studies it as an enduring Latin American phenomenon now reshaping global politics.',
+   extra:'Session 10 final question: "Based on the text of Carlos de la Torre, how do you understand the term populism?" De la Torre distinguishes inclusionary (Latin American left) from exclusionary (European right) variants — both share anti-elite rhetoric.'},
+  {id:7,emoji:'⚠️',cat:'populism',sz:'lg',
+   term:'Dangerous Times for Democracy (Sandel)',
+   def:'"These are dangerous times for democracy. The danger can be seen in rising xenophobia and growing public support for autocratic figures who test the limits of democratic norms." — Michael Sandel, The Tyranny of Merit.',
+   extra:'Sandel ties this danger directly to meritocratic hubris: the belief that "winners" deserve their winnings has humiliated the "losers" and broken the social contract that holds democracies together.'},
+  {id:8,emoji:'🏛️',cat:'populism',sz:'lg',
+   term:'Post-Democratic Authoritarianism (Blom)',
+   def:'"Right-wing populists of the wildest variety are winning parliamentary elections in countries such as Brazil, Argentina, the Netherlands and India and being tasked with forming governments. In other former democracies such as Hungary and Turkey, the democratic process only serves to maintain a semblance of the rule of law." — Philipp Blom, The Collapse of the Liberal Project?',
+   extra:'Blom\'s warning: democracy is being hollowed out from within, not overthrown. Elections continue, but institutions, press freedom, and judicial independence are systematically eroded. Hungary (Orbán) and Turkey (Erdoğan) are the textbook cases.'},
+  {id:9,emoji:'📉',cat:'populism',sz:'md',
+   term:'Declining Faith in Democracy',
+   def:'"The number of people who believe that democracy is the best form of society is decreasing, especially among younger people." — Philipp Blom. The legitimacy crisis of liberal democracy is not just a problem of leaders but of citizens losing belief in the system itself.',
+   extra:'A key generational shift: surveys (e.g. Foa & Mounk) show millennials and Gen Z across Western democracies are markedly more open to authoritarian alternatives than their parents and grandparents were at the same age.'},
+  {id:10,emoji:'🎭',cat:'populism',sz:'md',
+   term:'Arendt: Totalitarian Propaganda & the Fictitious World',
+   def:'"What distinguishes the totalitarian leaders and dictators (populists) is the simple-minded, single-minded purposefulness with which they choose those elements from existing ideologies which are best fitted to become the fundaments of another, entirely fictitious world." — Hannah Arendt, The Origins of Totalitarianism.',
+   extra:'Their art: using and transcending elements of reality in a chosen fiction, generalizing them beyond control by individual experience. The consistency of the fiction allows generalizations to survive "the explosion of more specific lies."'},
+  {id:11,emoji:'📢',cat:'populism',sz:'md',
+   term:'Arendt: Propaganda that Isolates & Generalizes',
+   def:'"What is at issue here is propaganda that isolates elements of experience and generalizes them — removes them from the realm of judgment, which had assigned them their place in the world — in order then to drive the experience, now rendered independent of common sense and torn from its general context, to the extreme logically inherent in it." — Arendt (2003, S. 762 f.)',
+   extra:'Key Arendt insight: populist/totalitarian propaganda doesn\'t lie about facts — it strips facts from context and pushes them to their "logical extreme." This is why fact-checking alone fails against it.'},
+
+  // B CORP & PRIVATE-SECTOR RESPONSE
+  {id:12,emoji:'🅱️',cat:'bcorp',sz:'lg',
+   term:'Certified B Corporation',
+   def:'B Corps meet the highest verified standards of social and environmental performance, transparency, and accountability. Their bylaws state that the company must be accountable not only to its owners or shareholders, but to ALL its stakeholders.',
+   extra:'"We\'re using business as a force for good." Certification by B Lab via the B Impact Assessment. Session 10 presents B Corps as the leading example of the private sector reacting to neoliberal globalization.'},
+  {id:13,emoji:'🤝',cat:'bcorp',sz:'lg',
+   term:'Stakeholder Accountability vs Shareholder Primacy',
+   def:'Traditional corporate law mandates shareholder primacy (Friedman doctrine: "the business of business is business"). B Corp legal structures mandate stakeholder consideration: workers, community, customers, environment, and shareholders all count.',
+   extra:'Session 10 trajectory of capitalism: Shareholder Primacy (Past) → Stakeholder Capitalism (Present Transition) → B Corps (Legal structures mandating stakeholder consideration) → Regenerative Business (giving back more than is extracted).'},
+  {id:14,emoji:'🍦',cat:'bcorp',sz:'md',
+   term:'La Fageda (Cristóbal Colón)',
+   def:'Catalan dairy/yogurt cooperative founded by Cristóbal Colón that employs people with intellectual disabilities and mental illness. A flagship Spanish social enterprise: it competes commercially in supermarkets while delivering radical social inclusion as its core purpose.',
+   extra:'Used in Session 10 as the opening example of how private-sector actors can build businesses whose mission is social, not extractive. Colón\'s argument: dignified work is therapeutic and produces excellent commercial products.'},
+  {id:15,emoji:'🌐',cat:'bcorp',sz:'md',
+   term:'Social Enterprise',
+   def:'A business that applies commercial strategies to maximize improvements in human and environmental well-being, rather than to maximize profit for shareholders. Sits between the for-profit and non-profit sectors. La Fageda is a paradigmatic example.',
+   extra:'Continuum in Session 10: traditional corporation → CSR-active corporation → social enterprise → B Corp → regenerative business. Each step embeds purpose more deeply into the legal and operational DNA of the firm.'},
+  {id:16,emoji:'🔍',cat:'bcorp',sz:'sm',
+   term:'B Impact Assessment',
+   def:'The verified tool used by B Lab to certify B Corps. Measures performance across five impact areas: Governance, Workers, Community, Environment, and Customers. Minimum score of 80/200 required to certify; re-certification every three years.',
+   extra:'Functions as the closest equivalent to a "GAAP for purpose": a standardized, auditable measure of social and environmental performance that allows comparison across companies and over time.'},
+
+  // REGENERATIVE BUSINESS
+  {id:17,emoji:'♾️',cat:'regen',sz:'lg',
+   term:'Regenerative Business',
+   def:'"Giving back more to the system than you take." Regenerative business moves beyond "do no harm" to actively restoring and renewing the socio-environmental network. It is the next step beyond sustainability and beyond stakeholder capitalism.',
+   extra:'Session 10 slide: the trajectory of capitalism leans toward regenerative business models, defined as "giving back more to the socio-technical system than is extracted." The infinity-loop visual signals continuous renewal, not linear extraction.'},
+  {id:18,emoji:'📈',cat:'regen',sz:'lg',
+   term:'Trajectory of Capitalism',
+   def:'Session 10\'s evolutionary arc: (1) Shareholder Primacy (Past) → (2) Stakeholder Capitalism (Present Transition) → (3) B Corps (Legal structures mandating stakeholder consideration) → (4) Regenerative Business (Future: giving back more than is extracted).',
+   extra:'The trajectory is presented as both descriptive (where leading firms are heading) and normative (where business must go to remain legitimate and ecologically viable in the 21st century).'},
+  {id:19,emoji:'🌱',cat:'regen',sz:'md',
+   term:'Beyond "Do No Harm"',
+   def:'Sustainability\'s goal is "do no harm" — operate at net-zero environmental and social cost. Regenerative business rejects this as insufficient: at this point, restoring depleted ecosystems and communities requires actively net-positive contribution.',
+   extra:'Conceptual shift: from extractive (degenerative) → neutral (sustainable) → positive (regenerative). Examples cited: regenerative agriculture, circular economy, biomimetic design, community-wealth-building enterprises.'},
+  {id:20,emoji:'🏗️',cat:'regen',sz:'sm',
+   term:'Socio-Technical System',
+   def:'The interconnected web of social relationships, ecological systems, and technical infrastructure that a business operates within. Regenerative business treats this entire system as its boundary of responsibility — not just its legal entity.',
+   extra:'Implication: a firm cannot be "regenerative" in isolation. It must contribute to soil health, watershed function, community well-being, supplier resilience, and democratic life — all simultaneously.'},
+
+  // SOCIAL MOVEMENTS
+  {id:21,emoji:'✊',cat:'movement',sz:'lg',
+   term:'Social Movement (Definition)',
+   def:'A persistent and organized effort involving the mobilization of large numbers of people to work together to either bring about what they believe to be beneficial social change OR resist or reverse what they believe to be harmful social change.',
+   extra:'Per Jasper & Polleta: a movement is collective (multiple people), organized (coordinated), sustained (lasts a while), and at least partly non-institutional (outside "normal" structures or routines of society). The pursuit of social change is the sine qua non.'},
+  {id:22,emoji:'🌈',cat:'movement',sz:'lg',
+   term:'Types of Social Movements',
+   def:'(1) Innovative/Liberal — introduce new (legalize marijuana). (2) Conservative — maintain status quo. (3) Reactionary — bring back the past (oppose same-sex marriage). (4) Reform — change behaviors/policy (Civil Rights). (5) Revolutionary — replace institutions (French Revolution). (6) Identity, (7) New Social, (8) Alternative, (9) Redemptive, (10) Transnational.',
+   extra:'From Ch. 2 (Sociology of Social Movements). Movements often combine types: the feminist movement is innovative, reform, identity, new social, AND transnational simultaneously.'},
+  {id:23,emoji:'#️⃣',cat:'movement',sz:'md',
+   term:'Recent Movements (Session 10 Visual)',
+   def:'Session 10 displays four contemporary reform movements as visual anchors: MeToo (sexual violence/harassment), Black Lives Matter (racial justice/police brutality), Fridays for Future / Greta Thunberg (climate emergency), and anti-austerity / "Le llaman democracia y no lo es" (Spanish 15-M legacy).',
+   extra:'These contrast with the reactionary examples shown alongside: the KKK and the January 6, 2021 Capitol riot — illustrating that mobilization tools (social media, mass protest) can serve either reform or reaction.'},
+  {id:24,emoji:'📅',cat:'movement',sz:'md',
+   term:'Stages of Social Movements (Mauss)',
+   def:'(1) Incipiency — distress spreads. (2) Coalescence — organization + resources develop. (3) Institutionalization — government takes notice; SMOs form (e.g. SCLC, NAACP). (4) Fragmentation — internal disagreement after partial success. (5) Demise — goal achieved, support lost, or repression. (+ optional Revival.)',
+   extra:'Example: Women\'s suffrage achieved demise in 1920 then revived as 1960s feminism. Some view Black Lives Matter as a revival of the 1950s–60s Civil Rights movement.'},
+  {id:25,emoji:'🛠️',cat:'movement',sz:'sm',
+   term:'Tactics: Non-Institutional + Institutional',
+   def:'Social movements combine NON-institutional forms (street protests, marches, letter-writing campaigns, civil disobedience — sit-ins, smoke-ins, kiss-ins) AND institutional forms (lobbying, voting, creation of political interest groups).',
+   extra:'Example: Greensboro Sit-In (Feb 1, 1960) — four NC A&T students refused to leave a whites-only Woolworth counter. Hundreds joined; Woolworth desegregated nationally by July 1960. A textbook fusion of non-institutional action producing institutional change.'},
+
+  // THEORIES OF MOBILIZATION
+  {id:26,emoji:'😞',cat:'theory',sz:'lg',
+   term:'Relative Deprivation Theory (Gurr)',
+   def:'Movements arise not from absolute poverty but from the GAP between expectations and reality. Three forms (Gurr 1970): (1) Decremental — sudden drop in living standards (1930s labor movement after the Crash). (2) Progressive — long rise followed by sharp decline (Russian Revolution 1917). (3) Aspirational — new information reveals conditions are unjust and changeable.',
+   extra:'Moral relative deprivation also explains why people mobilize for causes they don\'t personally suffer from — e.g. students supporting anti-apartheid divestment in the 1980s, or anti-sweatshop campaigns today.'},
+  {id:27,emoji:'💰',cat:'theory',sz:'lg',
+   term:'Resource Mobilization Theory',
+   def:'Movements need access to RESOURCES to succeed: funding, effective leaders, social networks for recruitment, support of powerful allies, established SMOs, and moral figures who bestow legitimacy. Grievances alone are insufficient.',
+   extra:'Example (Jenkins 1983; Morris 1986): the Civil Rights Movement leveraged African American churches — pre-existing meeting places, congregations, finance, intercity networks. MLK\'s SCLC built directly on this resource base.'},
+  {id:28,emoji:'🎯',cat:'theory',sz:'md',
+   term:'Political Opportunities Theory',
+   def:'Movements emerge when political context is favorable — when elites are divided, allies are available, or repression eases. Also called political process theory. McAdam, McCarthy & Zald: movements both exploit and reshape their political environment.',
+   extra:'Cognitive liberation (Nepstad 1997) — a 3-phase shift: (1) the situation is unjust, (2) it can be changed, (3) WE collectively have the power to change it. Without this shift, opportunities go unused.'},
+  {id:29,emoji:'🖼️',cat:'theory',sz:'md',
+   term:'Framing Theory (Snow & Benford)',
+   def:'Movements succeed by "framing" their cause in line with deeply held cultural values. Three framing tasks: (1) DIAGNOSTIC — what\'s wrong and who\'s to blame; (2) PROGNOSTIC — proposed solution + strategy; (3) MOTIVATIONAL — why people must act NOW.',
+   extra:'Example: US abolitionists and suffragists both framed their cause via the Declaration of Independence — "life, liberty and the pursuit of happiness" — to make radical demands sound like fulfillments of American values.'},
+  {id:30,emoji:'⭐',cat:'theory',sz:'sm',
+   term:'Leadership Theory: 3 Leader Types',
+   def:'(1) CHARISMATIC — emotionally inspires, presents the cause as moral struggle (Gandhi, MLK, Mandela, Susan B. Anthony). (2) INTELLECTUAL — provides ideology and frames the problem (Elizabeth Cady Stanton, "Declaration of Sentiments"). (3) MANAGERIAL — turns ideals into organization (Carrie Chapman Catt\'s state-by-state "Winning Strategy").',
+   extra:'A single leader may perform multiple roles. Strategy = general approach (e.g. non-violence). Tactics = specific actions (bus boycotts, sit-ins, freedom rides). Mandela shifted from non-violence to armed resistance and back as conditions changed.'},
+];
+
+const catName={
+  backlash:'Backlash to Globalization',populism:'Populism & Authoritarianism',bcorp:'B Corp & Private Sector',
+  regen:'Regenerative Business',movement:'Social Movements',theory:'Theories of Mobilization'
+};
+
+let deck=[...cards],idx=0,knownIds=new Set(),againIds=new Set(),revealed=false;
+
+function setMode(m){
+  document.getElementById('fc-view').classList.toggle('on',m==='fc');
+  document.getElementById('pin-view').classList.toggle('on',m==='pin');
+  document.getElementById('btn-fc').classList.toggle('active',m==='fc');
+  document.getElementById('btn-pin').classList.toggle('active',m==='pin');
+  if(m==='pin') buildPin();
+}
+function render(){
+  const done=document.getElementById('done-screen'),box=document.getElementById('card-box'),actRow=document.getElementById('action-row');
+  if(deck.length===0){box.style.display='none';actRow.classList.remove('show');done.classList.add('show');const k=knownIds.size,a=againIds.size;document.getElementById('done-msg').textContent=`You knew ${k} card${k!==1?'s':''} and are still studying ${a}. `+(a===0?'Perfect score! 🏆':'Keep reviewing the marked ones!');updateProgress();return;}
+  done.classList.remove('show');box.style.display='';actRow.classList.remove('show');revealed=false;
+  const c=deck[idx];
+  document.getElementById('card-front').innerHTML=`<div class="c-emoji">${c.emoji}</div><span class="c-cat ${c.cat}">${catName[c.cat]}</span><div class="c-term">${c.term}</div><div class="c-hint">👆 Click to reveal definition</div>`;
+  document.getElementById('card-back').className='card-back';
+  document.getElementById('card-back').innerHTML=`<div class="b-header"><span class="b-emoji">${c.emoji}</span><div><span class="b-cat ${c.cat}">${catName[c.cat]}</span><div class="b-term">${c.term}</div></div></div><div class="divider"></div><div class="b-def">${c.def.replace(/\n/g,'<br>')}</div>${c.extra?`<div class="b-extra">${c.extra}</div>`:''}`;
+  document.getElementById('card-box').className='card-box '+c.cat;
+  updateProgress();
+}
+function updateProgress(){
+  const total=cards.length,done=knownIds.size;
+  document.getElementById('prog-text').textContent=deck.length>0?`Card ${idx+1} of ${deck.length} remaining`:'Done!';
+  document.getElementById('prog-fill').style.width=(done/total*100)+'%';
+  document.getElementById('s-know').textContent=knownIds.size;document.getElementById('s-again').textContent=againIds.size;document.getElementById('s-left').textContent=deck.length;
+}
+function flipCard(){if(deck.length===0)return;if(!revealed){revealed=true;document.getElementById('card-back').classList.add('show');document.getElementById('action-row').classList.add('show');}else{revealed=false;document.getElementById('card-back').classList.remove('show');document.getElementById('action-row').classList.remove('show');}}
+function markKnow(){const c=deck[idx];knownIds.add(c.id);againIds.delete(c.id);deck.splice(idx,1);if(idx>=deck.length&&deck.length>0)idx=0;render();}
+function markAgain(){const c=deck[idx];againIds.add(c.id);deck.splice(idx,1);deck.push(c);if(idx>=deck.length)idx=0;render();}
+function nextCard(){if(deck.length===0)return;idx=(idx+1)%deck.length;render();}
+function prevCard(){if(deck.length===0)return;idx=(idx-1+deck.length)%deck.length;render();}
+function shuffle(){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}idx=0;render();}
+function restart(){deck=[...cards];knownIds.clear();againIds.clear();idx=0;document.getElementById('done-screen').classList.remove('show');document.getElementById('card-box').style.display='';render();}
+function buildPin(){
+  const grid=document.getElementById('pin-grid');grid.innerHTML='';
+  const order={lg:0,md:1,sm:2};
+  [...cards].sort((a,b)=>order[a.sz]-order[b.sz]).forEach(c=>{
+    const p=document.createElement('div');p.className=`pin sz-${c.sz} ${c.cat}`;
+    p.innerHTML=`<div class="pin-body"><span class="p-cat ${c.cat}">${catName[c.cat]}</span><span class="p-emoji">${c.emoji}</span><div class="p-term">${c.term}</div><div class="p-def">${c.def.replace(/\n/g,'<br>')}</div>${c.extra?`<div class="p-extra">${c.extra}</div>`:''}</div>`;
+    grid.appendChild(p);
+  });
+}
+render();
+</script>
+</body>
+</html>

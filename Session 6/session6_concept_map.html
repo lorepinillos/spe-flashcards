@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 6 — Concept Map: Housing & Political Economy</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#ffffff;font-family:'Segoe UI',system-ui,sans-serif;color:#1e293b}
+
+.page-header{padding:28px 40px 20px;border-bottom:1px solid #e2e8f0}
+.page-header h1{font-size:1.1rem;font-weight:800;color:#1e293b}
+.page-header p{font-size:.75rem;color:#64748b;margin-top:4px}
+.legend-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:.68rem;font-weight:700}
+.leg-dot{width:10px;height:10px;border-radius:50%}
+
+.map-wrap{padding:40px 20px;overflow-x:auto;min-height:700px}
+
+/* SVG is the base; all interaction is visual */
+svg{display:block;margin:0 auto;max-width:100%}
+
+/* Node base styles — applied via foreignObject for text, rect for shape */
+.n-root text{font-weight:800;font-size:13px;fill:#ffffff}
+.n-main text{font-weight:700;font-size:11px}
+.n-sub  text{font-weight:600;font-size:9.5px;fill:#334155}
+.n-data text{font-size:8.5px;fill:#64748b}
+
+/* Connector lines */
+.line-main{stroke:#cbd5e1;stroke-width:1.5;fill:none}
+.line-sub {stroke:#e2e8f0;stroke-width:1;fill:none}
+.line-data{stroke:#f1f5f9;stroke-width:1;fill:none;stroke-dasharray:3,3}
+
+/* Node rectangles */
+.rect-root{fill:#1e293b;rx:12}
+
+/* Branch colors */
+.c1-fill{fill:#dbeafe} .c1-stroke{stroke:#1d4ed8} .c1-text{fill:#1d4ed8}
+.c2-fill{fill:#fee2e2} .c2-stroke{stroke:#dc2626} .c2-text{fill:#dc2626}
+.c3-fill{fill:#ede9fe} .c3-stroke{stroke:#7c3aed} .c3-text{fill:#7c3aed}
+.c4-fill{fill:#cffafe} .c4-stroke{stroke:#0e7490} .c4-text{fill:#0e7490}
+.c5-fill{fill:#dcfce7} .c5-stroke{stroke:#15803d} .c5-text{fill:#15803d}
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>Session 6 — Concept Map: Housing &amp; Political Economy</h1>
+  <p>Five interconnected themes · radial structure · read from centre outward</p>
+  <div class="legend-row">
+    <span class="leg-item"><span class="leg-dot" style="background:#1d4ed8"></span>Housing as a Right</span>
+    <span class="leg-item"><span class="leg-dot" style="background:#dc2626"></span>The Housing Crisis</span>
+    <span class="leg-item"><span class="leg-dot" style="background:#7c3aed"></span>Economics &amp; Neoliberalism</span>
+    <span class="leg-item"><span class="leg-dot" style="background:#0e7490"></span>Housing Models</span>
+    <span class="leg-item"><span class="leg-dot" style="background:#15803d"></span>Policy Responses</span>
+  </div>
+</div>
+
+<div class="map-wrap">
+<svg viewBox="0 0 1200 820" xmlns="http://www.w3.org/2000/svg" width="1200" height="820">
+
+<!-- ============================================================ -->
+<!-- CONNECTOR LINES — drawn first so nodes appear on top         -->
+<!-- ============================================================ -->
+
+<!-- Root → Branch 1 (top, blue) -->
+<line x1="600" y1="380" x2="600" y2="205" class="line-main" stroke="#1d4ed8" stroke-opacity=".4"/>
+
+<!-- Root → Branch 2 (top-right, red) -->
+<line x1="600" y1="380" x2="870" y2="290" class="line-main" stroke="#dc2626" stroke-opacity=".4"/>
+
+<!-- Root → Branch 3 (bottom-right, purple) -->
+<line x1="600" y1="420" x2="870" y2="530" class="line-main" stroke="#7c3aed" stroke-opacity=".4"/>
+
+<!-- Root → Branch 4 (bottom-left, teal) -->
+<line x1="600" y1="420" x2="330" y2="530" class="line-main" stroke="#0e7490" stroke-opacity=".4"/>
+
+<!-- Root → Branch 5 (top-left, green) -->
+<line x1="600" y1="380" x2="330" y2="290" class="line-main" stroke="#15803d" stroke-opacity=".4"/>
+
+<!-- Branch 1 → Sub-nodes (blue) -->
+<line x1="600" y1="195" x2="460" y2="90"  class="line-sub" stroke="#1d4ed8" stroke-opacity=".3"/>
+<line x1="600" y1="195" x2="600" y2="75"  class="line-sub" stroke="#1d4ed8" stroke-opacity=".3"/>
+<line x1="600" y1="195" x2="740" y2="90"  class="line-sub" stroke="#1d4ed8" stroke-opacity=".3"/>
+
+<!-- Branch 2 → Sub-nodes (red) -->
+<line x1="875" y1="285" x2="1000" y2="175" class="line-sub" stroke="#dc2626" stroke-opacity=".3"/>
+<line x1="875" y1="285" x2="1020" y2="285" class="line-sub" stroke="#dc2626" stroke-opacity=".3"/>
+<line x1="875" y1="285" x2="990"  y2="390" class="line-sub" stroke="#dc2626" stroke-opacity=".3"/>
+
+<!-- Branch 3 → Sub-nodes (purple) -->
+<line x1="875" y1="535" x2="990"  y2="440" class="line-sub" stroke="#7c3aed" stroke-opacity=".3"/>
+<line x1="875" y1="535" x2="1020" y2="535" class="line-sub" stroke="#7c3aed" stroke-opacity=".3"/>
+<line x1="875" y1="535" x2="990"  y2="640" class="line-sub" stroke="#7c3aed" stroke-opacity=".3"/>
+
+<!-- Branch 4 → Sub-nodes (teal) -->
+<line x1="325" y1="535" x2="180"  y2="440" class="line-sub" stroke="#0e7490" stroke-opacity=".3"/>
+<line x1="325" y1="535" x2="155"  y2="535" class="line-sub" stroke="#0e7490" stroke-opacity=".3"/>
+<line x1="325" y1="535" x2="185"  y2="640" class="line-sub" stroke="#0e7490" stroke-opacity=".3"/>
+
+<!-- Branch 5 → Sub-nodes (green) -->
+<line x1="325" y1="285" x2="180"  y2="175" class="line-sub" stroke="#15803d" stroke-opacity=".3"/>
+<line x1="325" y1="285" x2="155"  y2="285" class="line-sub" stroke="#15803d" stroke-opacity=".3"/>
+<line x1="325" y1="285" x2="185"  y2="390" class="line-sub" stroke="#15803d" stroke-opacity=".3"/>
+
+
+<!-- ============================================================ -->
+<!-- ROOT NODE                                                     -->
+<!-- ============================================================ -->
+<rect x="492" y="370" width="216" height="60" rx="14" fill="#1e293b"/>
+<text x="600" y="393" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="800" font-size="12" fill="#ffffff">Session 6</text>
+<text x="600" y="411" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="600" font-size="10" fill="#94a3b8">Housing &amp; Political Economy</text>
+<text x="600" y="425" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" fill="#64748b">Social Right ↔ Market Commodity</text>
+
+
+<!-- ============================================================ -->
+<!-- BRANCH 1 — Housing as a Right (top, BLUE)                   -->
+<!-- ============================================================ -->
+<rect x="518" y="162" width="164" height="50" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="600" y="182" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="11" fill="#1d4ed8">Housing as a Right</text>
+<text x="600" y="198" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" fill="#1e40af">UN: 7 criteria for adequate housing</text>
+
+<!-- Sub 1.1 -->
+<rect x="364" y="55" width="192" height="55" rx="8" fill="#f0f7ff" stroke="#93c5fd" stroke-width="1"/>
+<text x="460" y="73" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="10" fill="#1d4ed8">Ontological Security</text>
+<text x="460" y="87" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">Home as refuge, identity &amp;</text>
+<text x="460" y="99" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">continuity (Esquirol / Martí)</text>
+
+<!-- Sub 1.2 -->
+<rect x="514" y="30" width="172" height="55" rx="8" fill="#f0f7ff" stroke="#93c5fd" stroke-width="1"/>
+<text x="600" y="48" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="10" fill="#1d4ed8">Housing Dignity</text>
+<text x="600" y="62" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">Triple capital: human,</text>
+<text x="600" y="74" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">social &amp; cultural</text>
+
+<!-- Sub 1.3 -->
+<rect x="646" y="55" width="192" height="55" rx="8" fill="#f0f7ff" stroke="#93c5fd" stroke-width="1"/>
+<text x="742" y="73" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="10" fill="#1d4ed8">Right vs. Commodity</text>
+<text x="742" y="87" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">Social value must be</text>
+<text x="742" y="99" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">recentred in policy</text>
+
+
+<!-- ============================================================ -->
+<!-- BRANCH 2 — The Housing Crisis (top-right, RED)              -->
+<!-- ============================================================ -->
+<rect x="793" y="258" width="164" height="50" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="875" y="278" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="11" fill="#dc2626">The Housing Crisis</text>
+<text x="875" y="294" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" fill="#b91c1c">Structural, not cyclical</text>
+
+<!-- Sub 2.1 -->
+<rect x="908" y="145" width="192" height="55" rx="8" fill="#fff5f5" stroke="#fca5a5" stroke-width="1"/>
+<text x="1004" y="163" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="10" fill="#dc2626">Financialisation</text>
+<text x="1004" y="177" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">Housing as investment asset</text>
+<text x="1004" y="189" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">↑ prices, ↑ vacant units</text>
+
+<!-- Sub 2.2 -->
+<rect x="928" y="258" width="192" height="55" rx="8" fill="#fff5f5" stroke="#fca5a5" stroke-width="1"/>
+<text x="1024" y="276" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="10" fill="#dc2626">Cost Overburden</text>
+<text x="1024" y="290" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">10.6% EU urban · 1 in 4</text>
+<text x="1024" y="302" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">young adults overburdened</text>
+
+<!-- Sub 2.3 -->
+<rect x="900" y="365" width="192" height="55" rx="8" fill="#fff5f5" stroke="#fca5a5" stroke-width="1"/>
+<text x="996" y="383" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="10" fill="#dc2626">Short-Term Rentals</text>
+<text x="996" y="397" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">Florence: 1 in 5 flats</text>
+<text x="996" y="409" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">Barcelona ban by 2028</text>
+
+
+<!-- ============================================================ -->
+<!-- BRANCH 3 — Economics & Neoliberalism (bottom-right, PURPLE) -->
+<!-- ============================================================ -->
+<rect x="793" y="508" width="164" height="50" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="875" y="528" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="11" fill="#7c3aed">Economics &amp; Policy</text>
+<text x="875" y="544" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" fill="#6d28d9">Rodrik: markets ≠ neoliberalism</text>
+
+<!-- Sub 3.1 -->
+<rect x="900" y="413" width="192" height="55" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1"/>
+<text x="996" y="431" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="10" fill="#7c3aed">Neoliberalism</text>
+<text x="996" y="445" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">Free markets · deregulation</text>
+<text x="996" y="457" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">Washington Consensus failed</text>
+
+<!-- Sub 3.2 -->
+<rect x="928" y="508" width="192" height="55" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1"/>
+<text x="1024" y="526" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="10" fill="#7c3aed">Market Failures</text>
+<text x="1024" y="540" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">Externalities · info asymmetry</text>
+<text x="1024" y="552" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">justify state intervention</text>
+
+<!-- Sub 3.3 -->
+<rect x="908" y="615" width="192" height="55" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1"/>
+<text x="1004" y="633" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="10" fill="#7c3aed">Policy Space</text>
+<text x="1004" y="647" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">Right to use heterodox tools</text>
+<text x="1004" y="659" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">industrial policy · subsidies</text>
+
+
+<!-- ============================================================ -->
+<!-- BRANCH 4 — Housing Models (bottom-left, TEAL)               -->
+<!-- ============================================================ -->
+<rect x="243" y="508" width="164" height="50" rx="10" fill="#cffafe" stroke="#0e7490" stroke-width="1.5"/>
+<text x="325" y="528" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="11" fill="#0e7490">Housing Models</text>
+<text x="325" y="544" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" fill="#0c4a6e">Vienna 42% → Barcelona 2%</text>
+
+<!-- Sub 4.1 -->
+<rect x="100" y="413" width="192" height="55" rx="8" fill="#f0fdfe" stroke="#67e8f9" stroke-width="1"/>
+<text x="196" y="431" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="10" fill="#0e7490">Vienna Model</text>
+<text x="196" y="445" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">42% social/regulated housing</text>
+<text x="196" y="457" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">Cost-rent · public ownership</text>
+
+<!-- Sub 4.2 -->
+<rect x="72" y="508" width="192" height="55" rx="8" fill="#f0fdfe" stroke="#67e8f9" stroke-width="1"/>
+<text x="168" y="526" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="10" fill="#0e7490">Housing First</text>
+<text x="168" y="540" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">Permanent housing immediately</text>
+<text x="168" y="552" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">No preconditions · EU goal 2030</text>
+
+<!-- Sub 4.3 -->
+<rect x="100" y="615" width="192" height="55" rx="8" fill="#f0fdfe" stroke="#67e8f9" stroke-width="1"/>
+<text x="196" y="633" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="10" fill="#0e7490">Cooperatives &amp; CLTs</text>
+<text x="196" y="647" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">Public land leased long-term</text>
+<text x="196" y="659" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">Barcelona ESAL: 1,000 homes</text>
+
+
+<!-- ============================================================ -->
+<!-- BRANCH 5 — Policy Responses (top-left, GREEN)               -->
+<!-- ============================================================ -->
+<rect x="243" y="258" width="164" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="325" y="278" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="11" fill="#15803d">Policy Responses</text>
+<text x="325" y="294" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" fill="#14532d">Multi-level: EU · national · local</text>
+
+<!-- Sub 5.1 -->
+<rect x="100" y="145" width="192" height="55" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+<text x="196" y="163" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="10" fill="#15803d">EU Housing Plan</text>
+<text x="196" y="177" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">First EU Commissioner (Jørgensen)</text>
+<text x="196" y="189" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">Affordable Housing Plan 2024</text>
+
+<!-- Sub 5.2 -->
+<rect x="72" y="258" width="192" height="55" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+<text x="168" y="276" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="10" fill="#15803d">SGEI Reform</text>
+<text x="168" y="290" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">Expand state aid rules</text>
+<text x="168" y="302" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">for social housing investment</text>
+
+<!-- Sub 5.3 -->
+<rect x="100" y="365" width="192" height="55" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+<text x="196" y="383" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="10" fill="#15803d">Integrated Regeneration</text>
+<text x="196" y="397" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">Housing + mobility + services</text>
+<text x="196" y="409" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="8.5" fill="#475569">+ climate action together</text>
+
+
+<!-- ============================================================ -->
+<!-- BOTTOM LABEL BAR                                             -->
+<!-- ============================================================ -->
+<line x1="40" y1="760" x2="1160" y2="760" stroke="#e2e8f0" stroke-width="1"/>
+<text x="600" y="780" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" fill="#94a3b8">Key argument: housing has been captured by financialisation — reclaiming its social value requires active political will and heterodox economic tools</text>
+<text x="600" y="795" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" fill="#94a3b8">ESADE Session 6 · Socio-Political Environment of Business · April 2026</text>
+
+</svg>
+</div>
+
+</body>
+</html>

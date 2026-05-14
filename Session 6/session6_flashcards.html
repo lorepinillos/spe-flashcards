@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 6 Flashcards – Housing, Economics & Society</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --right:#1d4ed8;     --right-l:#dbeafe;
+  --crisis:#dc2626;    --crisis-l:#fee2e2;
+  --neo:#7c3aed;       --neo-l:#ede9fe;
+  --models:#0e7490;    --models-l:#cffafe;
+  --city:#b45309;      --city-l:#fef3c7;
+  --policy:#15803d;    --policy-l:#dcfce7;
+  --bg:#f1f5f9;--white:#fff;--text:#1e293b;--muted:#64748b;
+  --radius:16px;--shadow:0 4px 20px rgba(0,0,0,.12);
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{background:linear-gradient(135deg,#1e293b,#334155);color:#fff;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header h1{font-size:1.3rem;font-weight:700}
+header p{font-size:.8rem;opacity:.65;margin-top:3px}
+.mode-btns{display:flex;gap:8px}
+.mode-btn{padding:8px 18px;border:2px solid rgba(255,255,255,.35);border-radius:40px;background:transparent;color:#fff;font-size:.85rem;font-weight:600;cursor:pointer;transition:.2s}
+.mode-btn:hover,.mode-btn.active{background:#fff;color:#1e293b;border-color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px;padding:10px 28px;background:#fff;border-bottom:1px solid #e2e8f0}
+.leg{display:flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:20px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+#fc-view,#pin-view{display:none}
+#fc-view.on,#pin-view.on{display:block}
+#fc-view{padding:28px 16px}
+.fc-wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:20px;align-items:center}
+.prog-row{width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.prog-text{font-size:.8rem;color:var(--muted)}
+.stats{display:flex;gap:14px}
+.stat{text-align:center}
+.stat-n{font-size:1.2rem;font-weight:700}
+.stat-l{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.s-know .stat-n{color:#15803d}.s-again .stat-n{color:#dc2626}.s-left .stat-n{color:#1d4ed8}
+.prog-bar{width:100%;height:6px;background:#e2e8f0;border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#1d4ed8,#7c3aed,#15803d);border-radius:4px;transition:width .4s}
+.card-box{width:100%;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;border-top:6px solid #e2e8f0;transition:box-shadow .2s}
+.card-box:hover{box-shadow:0 6px 28px rgba(0,0,0,.16)}
+.card-front{padding:40px 36px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;min-height:260px;justify-content:center}
+.c-emoji{font-size:3.5rem;line-height:1}
+.c-cat{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:3px 12px;border-radius:20px}
+.c-term{font-size:1.5rem;font-weight:700;line-height:1.25}
+.c-hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+.card-back{display:none;padding:32px 36px;gap:14px;flex-direction:column;border-top:1px solid #f1f5f9;background:#fafafa;min-height:260px}
+.card-back.show{display:flex}
+.b-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.b-emoji{font-size:1.8rem;line-height:1}
+.b-term{font-size:1.1rem;font-weight:700}
+.b-cat{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 10px;border-radius:12px}
+.divider{height:1px;background:#e2e8f0}
+.b-def{font-size:.93rem;line-height:1.65}
+.b-extra{font-size:.8rem;color:var(--muted);line-height:1.5;padding-top:10px;border-top:1px dashed #e2e8f0}
+.action-row{width:100%;display:none;gap:12px}
+.action-row.show{display:flex}
+.act-btn{flex:1;padding:15px;border:none;border-radius:14px;font-size:.95rem;font-weight:700;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.act-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-know{background:#dcfce7;color:#15803d}
+.btn-again{background:#fee2e2;color:#dc2626}
+.nav-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.nav-btn{padding:8px 16px;border:1px solid #e2e8f0;border-radius:40px;background:#fff;font-size:.82rem;cursor:pointer;transition:.15s;color:var(--text)}
+.nav-btn:hover{background:#f1f5f9}
+.nav-btn.pri{background:#1e293b;color:#fff;border-color:#1e293b}
+#done-screen{display:none;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:40px 20px}
+#done-screen.show{display:flex}
+#done-screen h2{font-size:1.8rem}
+#done-screen p{color:var(--muted);max-width:400px;line-height:1.55}
+#pin-view{padding:20px}
+.pin-title{text-align:center;margin-bottom:18px;color:var(--muted);font-size:1rem;font-weight:700}
+.masonry{columns:4 260px;column-gap:14px}
+.pin{break-inside:avoid;margin-bottom:14px;border-radius:14px;background:var(--white);box-shadow:var(--shadow);overflow:hidden;border-left:5px solid #e2e8f0;transition:.2s}
+.pin:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.15)}
+.pin-body{padding:18px}
+.p-cat{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 9px;border-radius:12px;display:inline-block;margin-bottom:9px}
+.p-emoji{display:block;margin-bottom:7px;line-height:1}
+.p-term{font-weight:700;margin-bottom:7px;line-height:1.25}
+.p-def{color:#475569;line-height:1.55}
+.p-extra{margin-top:9px;font-size:.76rem;color:var(--muted);line-height:1.45;padding-top:8px;border-top:1px solid #f1f5f9}
+.sz-lg .p-emoji{font-size:2.4rem}.sz-lg .p-term{font-size:1.1rem}.sz-lg .p-def{font-size:.88rem}
+.sz-md .p-emoji{font-size:1.9rem}.sz-md .p-term{font-size:1rem}.sz-md .p-def{font-size:.83rem}
+.sz-sm .p-emoji{font-size:1.4rem}.sz-sm .p-term{font-size:.88rem}.sz-sm .p-def{font-size:.78rem}
+.right  {background:var(--right-l);  color:var(--right);  border-left-color:var(--right)!important;  border-top-color:var(--right)!important}
+.crisis {background:var(--crisis-l); color:var(--crisis); border-left-color:var(--crisis)!important; border-top-color:var(--crisis)!important}
+.neo    {background:var(--neo-l);    color:var(--neo);    border-left-color:var(--neo)!important;    border-top-color:var(--neo)!important}
+.models {background:var(--models-l); color:var(--models); border-left-color:var(--models)!important; border-top-color:var(--models)!important}
+.city   {background:var(--city-l);   color:var(--city);   border-left-color:var(--city)!important;   border-top-color:var(--city)!important}
+.policy {background:var(--policy-l); color:var(--policy); border-left-color:var(--policy)!important; border-top-color:var(--policy)!important}
+.card-box.right  {border-top-color:var(--right)}
+.card-box.crisis {border-top-color:var(--crisis)}
+.card-box.neo    {border-top-color:var(--neo)}
+.card-box.models {border-top-color:var(--models)}
+.card-box.city   {border-top-color:var(--city)}
+.card-box.policy {border-top-color:var(--policy)}
+@media(max-width:580px){header h1{font-size:1.05rem}.c-term{font-size:1.2rem}.card-front{padding:28px 20px}.card-back{padding:24px 20px}.masonry{columns:1}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Session 6 — Housing, Economics &amp; Society</h1>
+    <p>30 concepts · 6 categories · 2 study modes</p>
+  </div>
+  <div class="mode-btns">
+    <button class="mode-btn active" id="btn-fc"  onclick="setMode('fc')">🃏 Flashcards</button>
+    <button class="mode-btn"        id="btn-pin" onclick="setMode('pin')">🔲 Pinterest</button>
+  </div>
+</header>
+<div class="legend">
+  <span class="leg right">  <span class="dot" style="background:var(--right)"></span>Housing as a Right</span>
+  <span class="leg crisis"> <span class="dot" style="background:var(--crisis)"></span>The Housing Crisis</span>
+  <span class="leg neo">    <span class="dot" style="background:var(--neo)"></span>Neoliberalism &amp; Economics</span>
+  <span class="leg models"> <span class="dot" style="background:var(--models)"></span>Housing Models</span>
+  <span class="leg city">   <span class="dot" style="background:var(--city)"></span>City Responses</span>
+  <span class="leg policy"> <span class="dot" style="background:var(--policy)"></span>EU Policy &amp; Solutions</span>
+</div>
+<div id="fc-view" class="on">
+  <div class="fc-wrap">
+    <div class="prog-row" style="width:100%">
+      <span class="prog-text" id="prog-text">Card 1 of 30</span>
+      <div class="stats">
+        <div class="stat s-know"><div class="stat-n" id="s-know">0</div><div class="stat-l">✅ Know it</div></div>
+        <div class="stat s-again"><div class="stat-n" id="s-again">0</div><div class="stat-l">🔄 Studying</div></div>
+        <div class="stat s-left"><div class="stat-n" id="s-left">30</div><div class="stat-l">📌 Left</div></div>
+      </div>
+    </div>
+    <div style="width:100%"><div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div></div>
+    <div class="card-box" id="card-box" onclick="flipCard()">
+      <div class="card-front" id="card-front"></div>
+      <div class="card-back"  id="card-back"></div>
+    </div>
+    <div class="action-row" id="action-row">
+      <button class="act-btn btn-know"  onclick="event.stopPropagation();markKnow()">✅ I knew it!</button>
+      <button class="act-btn btn-again" onclick="event.stopPropagation();markAgain()">🔄 Study again</button>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="prevCard()">← Prev</button>
+      <button class="nav-btn" onclick="shuffle()">🔀 Shuffle</button>
+      <button class="nav-btn" onclick="restart()">↺ Restart</button>
+      <button class="nav-btn pri" onclick="nextCard()">Next →</button>
+    </div>
+    <div id="done-screen">
+      <div style="font-size:4.5rem">🎉</div>
+      <h2>Round complete!</h2>
+      <p id="done-msg"></p>
+      <div class="nav-row"><button class="nav-btn pri" onclick="restart()">↺ Start over</button></div>
+    </div>
+  </div>
+</div>
+<div id="pin-view">
+  <p class="pin-title">All 30 concepts · sorted by relevance · scroll to explore</p>
+  <div class="masonry" id="pin-grid"></div>
+</div>
+<script>
+const cards=[
+  // HOUSING AS A RIGHT
+  {id:1,emoji:'🏠',cat:'right',sz:'lg',
+   term:'Ontological Security',
+   def:'The deep sense of safety, continuity, and identity that a home provides. Housing is the place where we protect ourselves, recharge, return after facing a sometimes hostile world — it enables us to build meaningful relationships and construct our identity.',
+   extra:'From ESADE\'s Observatori de la Vivienda Digna: "The house is like when we were children and built a fort with cushions and said \'home\' — that place where we were protected." (Ignasi Martí, philosopher José María Esquirol)'},
+  {id:2,emoji:'⚖️',cat:'right',sz:'lg',
+   term:'Housing Dignity (Vivienda Digna)',
+   def:'Housing seen as a source of human, social, and cultural capital — not merely a financial asset. A dignified home is a vehicle for full life development: enabling health, education, emotional stability, and social relationships.',
+   extra:'Two competing conceptions: (1) Housing as a fundamental social right and (2) Housing as a commodity/financial asset. The second has become dominant, especially after the 2008 crisis. Rebalancing is urgent.'},
+  {id:3,emoji:'📋',cat:'right',sz:'lg',
+   term:'UN Right to Adequate Housing (7 Criteria)',
+   def:'The UN defines adequate housing through 7 components:\n1. Legal security of tenure\n2. Services & infrastructure\n3. Affordability (<30% of income)\n4. Habitability (size, safety, climate)\n5. Accessibility (for all groups)\n6. Location (near employment, schools, healthcare)\n7. Cultural adequacy',
+   extra:'Guaranteed by UN General Comment 4 and the European Pillar of Social Rights (Principle 19). The key insight: a house is only "adequate" when all 7 are met simultaneously.'},
+  {id:4,emoji:'💡',cat:'right',sz:'md',
+   term:'Housing as Triple Capital',
+   def:'Housing generates three forms of capital simultaneously:\n→ Human capital: health, cognitive development, educational outcomes\n→ Social capital: relationships, community bonds, civic participation\n→ Cultural capital: identity, belonging, intergenerational continuity',
+   extra:'Inadequate housing destroys all three: children in poor housing show lower educational attainment, worse health outcomes, shame about inviting friends, and long-term psychological trauma.'},
+  {id:5,emoji:'🔄',cat:'right',sz:'md',
+   term:'Housing–Welfare Nexus',
+   def:'Housing quality determines access to the welfare state. Good housing → better health → fewer NHS visits → better school attendance → higher employment. The home is the foundation from which all other social outcomes flow.',
+   extra:'Key data (Spain): In the last 10 years, offered salaries rose only 3.4% while rental prices rose 51.4%. When housing consumes >50% of income, households cannot access education, healthcare, or savings.'},
+
+  // THE HOUSING CRISIS
+  {id:6,emoji:'📊',cat:'crisis',sz:'lg',
+   term:'Housing Cost Overburden Rate',
+   def:'The share of households spending more than 40% of disposable income on housing — the EU\'s official affordability threshold. Eurostat 2023: 10.6% of urban EU households are overburdened. In Greece: 31%; Denmark: 23%; Germany & Netherlands: high.',
+   extra:'Critical argument: if the threshold were set at 25% (more realistic), the share of overburdened households would rise dramatically, revealing a much worse crisis. Young adults (18-29): 1 in 4 overburdened.'},
+  {id:7,emoji:'💹',cat:'crisis',sz:'lg',
+   term:'Financialisation of Housing',
+   def:'The structural shift in which housing is primarily treated as a financial asset for investment, speculation, and profit — rather than as a social good. Drives up property prices, increases vacant investment units, and displaces residents.',
+   extra:'Berlin: 55,000–85,000 units left vacant as investment assets. Barcelona: property buyouts by investment funds. Result: supply shrinks for residents even as investment activity grows. The 2008 crisis deepened this trend.'},
+  {id:8,emoji:'✈️',cat:'crisis',sz:'lg',
+   term:'Short-Term Rentals Effect (Airbnbisation)',
+   def:'The conversion of residential housing into tourist accommodation, removing units from the long-term rental market and driving up prices for local residents. Affects entire city centres.',
+   extra:'Florence: 1 in 5 flats listed on short-term platforms. Barcelona: ~10,000 tourist apartments; full ban planned by 2028. Bruges: STRs cause spillover effects on prices across the city. Cities lack regulatory power without national/EU support.'},
+  {id:9,emoji:'👥',cat:'crisis',sz:'md',
+   term:'Who Is Most Affected by the Crisis',
+   def:'The housing crisis disproportionately hits:\n→ Low-income households (most exposed in nearly all cities)\n→ Single-parent families (mostly women-led)\n→ Migrants and refugees\n→ Young people and students\n→ Elderly (lack age-adapted housing)',
+   extra:'Middle-income households are increasingly affected too: they earn too much for social housing but cannot afford private markets. The crisis is expanding from vulnerable groups to the broader middle class.'},
+  {id:10,emoji:'📈',cat:'crisis',sz:'md',
+   term:'Housing Price Surge (Data)',
+   def:'EU house purchase prices +48.1% between 2015 and 2023. Rents +18% on average (2010–2022), with Lithuania +144%, Estonia and Ireland similarly steep. Wages have grown far slower in most countries.',
+   extra:'Barcelona: median rent €1,150/month, home price ~€320,000. Manchester: median rent £1,163–£1,524. Oslo: median home price €600,000. Zagreb: apartment prices +55.1% (2019–2023) vs wages +30.9%.'},
+
+  // NEOLIBERALISM & ECONOMICS
+  {id:11,emoji:'🏛️',cat:'neo',sz:'lg',
+   term:'Neoliberalism (Rodrik)',
+   def:'A specific policy framework — not economics itself — based on: free markets, deregulation, privatisation, fiscal austerity, free trade, and free capital flows. Became so dominant it was confused with "economics" in general.',
+   extra:'Rodrik\'s key insight: "Neoliberalism is a label for a particular set of policy prescriptions. It is not the same as economics. Economists have a far richer set of tools." Recognising this distinction reclaims space for alternative policies.'},
+  {id:12,emoji:'📜',cat:'neo',sz:'lg',
+   term:'Washington Consensus',
+   def:'The neoliberal policy blueprint pushed on developing countries in the 1980s–90s: (1) fiscal austerity, (2) privatisation of state assets, (3) trade liberalisation, (4) deregulation, (5) secure property rights, (6) free capital flows.',
+   extra:'Named after the Washington-based institutions that promoted it (IMF, World Bank, US Treasury). Widely criticised as one-size-fits-all: ignored context, undermined industrial policy, and produced uneven growth with rising inequality.'},
+  {id:13,emoji:'🔍',cat:'neo',sz:'lg',
+   term:'Market Failures',
+   def:'Situations where free markets produce inefficient or inequitable outcomes, justifying state intervention:\n→ Externalities (e.g. pollution, gentrification)\n→ Public goods (national defence, clean air)\n→ Information asymmetries (buyer vs. seller)\n→ Monopoly power',
+   extra:'The housing market exhibits multiple failures: information asymmetries (tenants know less than landlords), externalities (investment drives displacement), and under-provision of public goods (social housing). These justify active policy.'},
+  {id:14,emoji:'🗺️',cat:'neo',sz:'md',
+   term:'Policy Space',
+   def:'The right of governments to adopt heterodox economic policies suited to their specific context — including industrial policy, capital controls, targeted subsidies, and social housing investment. Neoliberalism systematically denied this space.',
+   extra:'Rodrik: Successful development requires "smart" policy — not free markets alone, not command economy, but active governments using markets as tools. Housing policy is a direct application: states must shape markets, not just step aside.'},
+  {id:15,emoji:'💡',cat:'neo',sz:'md',
+   term:'Economics ≠ Neoliberalism',
+   def:'Mainstream economics actually supports a much richer toolkit than neoliberalism suggests: redistribution, regulation, public investment, industrial policy, and managed trade are all grounded in economic theory.',
+   extra:'"Rescuing economics from neoliberalism means recognising that economists can be useful allies of those who wish to build a more equitable and inclusive society." (Rodrik) The discipline has been captured by one ideology, not defined by it.'},
+
+  // HOUSING MODELS
+  {id:16,emoji:'🗺️',cat:'models',sz:'lg',
+   term:'Social Housing Spectrum in Europe',
+   def:'Huge variation across EU: Vienna (42% social/regulated), Utrecht (29%), Manchester (27%), Stockholm (large non-profit sector) → at the other end: Barcelona (2%), Braga (5%), Florence (5%). Southern & Eastern Europe rely on private markets.',
+   extra:'The difference matters: cities with large social housing sectors (Vienna, Manchester, Utrecht) show greater resilience to market volatility, lower cost overburden rates, and more stable communities. Scale of public provision directly determines outcomes.'},
+  {id:17,emoji:'🏙️',cat:'models',sz:'lg',
+   term:'Vienna Model',
+   def:'42% of Vienna\'s housing stock is social or publicly regulated — one of the highest in Europe. Combines publicly owned housing managed by the municipality with cooperative and limited-profit providers. Long-standing public investment across political cycles.',
+   extra:'Key lesson: the Vienna model did not emerge overnight — it reflects decades of consistent political will. It demonstrates that large-scale, affordable public housing is financially viable and socially effective. Often cited as the gold standard.'},
+  {id:18,emoji:'🔴',cat:'models',sz:'md',
+   term:'Barcelona Housing Context',
+   def:'Only 2% social housing stock — one of the lowest in Europe. 40% private rental (very high). Short-term rentals displace residents. Median rent €1,150/month with population growing +3%. Listed as an "area of high market pressure" since 2021.',
+   extra:'Spain context: decades of no serious public housing policy under both left and right governments. Post-2008: housing stock sold off to investment funds at low prices, then rented back at market rates. Spain\'s housing crisis is structural, not cyclical.'},
+  {id:19,emoji:'🏘️',cat:'models',sz:'md',
+   term:'Housing First Initiative',
+   def:'A model to end homelessness by offering immediate, permanent housing with wraparound support services — without preconditions (no sobriety, employment, or treatment requirements). Housing stability is the starting point, not the reward.',
+   extra:'Adopted by EU\'s Lisbon Declaration (2021) and EPOCH platform. Goal: end homelessness in Europe by 2030. Evidence: Housing First produces better outcomes than "treatment-first" or shelter-first approaches in most European trials.'},
+  {id:20,emoji:'💰',cat:'models',sz:'sm',
+   term:'Cost-Rent Model',
+   def:'Rents set based on actual costs of construction, maintenance, and management — not market rates. Guarantees long-term affordability regardless of market movements. Used by Vienna, Stockholm, and non-profit housing associations.',
+   extra:'Contrast with market rent (set by supply/demand) and affordable rent (80% of market — still unaffordable in high-demand cities). Cost-rent breaks the link between speculation and tenant costs. Requires long-term public financing or non-profit governance.'},
+
+  // CITY RESPONSES
+  {id:21,emoji:'🏗️',cat:'city',sz:'lg',
+   term:'Barcelona Housing Plan 2026–2033',
+   def:'Key interventions: (1) ban all tourist apartments by 2028 (+10,000 units back to residential market); (2) city-wide rental price index; (3) public-private partnerships with non-profits and cooperatives; (4) urban regeneration in vulnerable areas.',
+   extra:'IMHAB (Municipal Housing Institute) manages 12,800 units (up from 7,500 in 2015). Framework Agreement with non-profits (ESAL): 60% affordable rent, 40% cohousing right-of-use. Modular construction: delivery time -30%, CO2 emissions -35%.'},
+  {id:22,emoji:'🔨',cat:'city',sz:'lg',
+   term:'Manchester Living Rent (MLR)',
+   def:'Caps rents for affordable homes at or below the Local Housing Allowance — ensuring they remain accessible to households on benefits. Delivered through "This City" (council-owned vehicle) and joint venture with Greater Manchester Pension Fund (1,583–1,600 homes).',
+   extra:'99% of new homes built on brownfield sites; 81% within 500m of public transport. Housing Strategy 2022–2032 targets 36,000 new homes in 10 years, 10,000 affordable. National Housing Bank (2025): £16bn public funding to unlock £53bn private investment.'},
+  {id:23,emoji:'🏭',cat:'city',sz:'md',
+   term:'Industrialised / Modular Construction',
+   def:'Pre-fabricated, modular building techniques that cut delivery times and costs. Barcelona IMHAB: delivery time reduced by at least 30%, CO2 emissions reduced by up to 35% using cross-laminated timber and dry-assembly components.',
+   extra:'Benefits: faster delivery, higher quality control, adaptable to changing household needs, circular economy practices. Addresses two crises simultaneously — housing shortage AND climate targets. Now a mainstream tool in European housing strategies.'},
+  {id:24,emoji:'🤝',cat:'city',sz:'md',
+   term:'Community Land Trusts & Cohousing',
+   def:'Long-term leases of public land to cooperatives or non-profits, removing land from speculative markets permanently. Residents have right-of-use, not full ownership. Ensures long-term affordability and community control.',
+   extra:'Barcelona ESAL Framework (2020): public land leased to cooperatives; 1,000 homes planned, 60% affordable rent (with quotas for youth and disabled people), 40% cohousing right-of-use. Models used across Europe to keep public land in public use forever.'},
+  {id:25,emoji:'📑',cat:'city',sz:'sm',
+   term:'Section 106 (UK Planning Obligations)',
+   def:'A legal mechanism in England allowing councils to negotiate with developers for affordable housing as part of new schemes. In Manchester, has only delivered 2.8% of affordable homes since 2022 — many projects deemed "financially unviable."',
+   extra:'The viability loophole: developers argue affordable requirements make projects unviable; councils often accept reduced contributions. This structural limitation has pushed Manchester toward alternatives: direct public delivery, brownfield grants, and MLR.'},
+
+  // EU POLICY & SOLUTIONS
+  {id:26,emoji:'🇪🇺',cat:'policy',sz:'lg',
+   term:'European Affordable Housing Plan',
+   def:'The first-ever EU-level housing strategy, announced by the European Commission under Commissioner Dan Jørgensen (first-ever Commissioner for Housing). Aims: increase housing supply, reduce construction costs, address STR regulation, and unlock EU investment.',
+   extra:'Backed by: European Parliament Special Committee on Housing (Dec 2024), Mayors for Housing Alliance (16 cities), Eurocities. Key tool: European Investment Bank pan-European investment platform for affordable housing. Tied to next Multiannual Financial Framework.'},
+  {id:27,emoji:'⚖️',cat:'policy',sz:'lg',
+   term:'State Aid Rules (SGEI) Reform',
+   def:'Under EU competition law, public investment in social housing is constrained by state aid rules. The SGEI (Services of General Economic Interest) framework permits exemptions, but the definition of "social housing" is too narrow — restricting support to only the most disadvantaged.',
+   extra:'Reform needed: expand SGEI scope to include moderate-income households and key workers (nurses, teachers) priced out of the market. Without reform, public investment remains legally restricted at exactly the moment it is most needed.'},
+  {id:28,emoji:'🌱',cat:'policy',sz:'md',
+   term:'Energy Performance of Buildings Directive (EPBD 2024)',
+   def:'EU law requiring: 16% reduction in primary energy use in residential buildings by 2030; 20-22% reduction by 2035; 55% of savings must come from renovating the worst-performing buildings.',
+   extra:'Links housing to climate action. Risk: renovation costs could be passed on to tenants, worsening affordability. Solution needed: Social Climate Fund + energy efficiency subsidies ensure climate transition is socially just. Key tension in EU housing policy.'},
+  {id:29,emoji:'📏',cat:'policy',sz:'md',
+   term:'Recalibrating the Overburden Threshold',
+   def:'Current EU affordability indicator: spending >40% of income on housing = "overburdened." Cities argue this is too high — if threshold were 25%, a far greater share of households would trigger intervention by member states.',
+   extra:'Eurocities proposal: recalibrate from 40% to 25% and specify what share of households above the threshold triggers mandatory national action. This would make EU monitoring more realistic and would force earlier policy responses.'},
+  {id:30,emoji:'🏙️',cat:'policy',sz:'sm',
+   term:'Integrated Urban Regeneration',
+   def:'A holistic approach combining: new housing construction + renovation of existing stock + investment in mobility, green infrastructure, social services, and local economic development. Treats the neighbourhood as the unit of change, not just individual buildings.',
+   extra:'Addresses multiple crises simultaneously: housing shortage, energy poverty, social exclusion, and climate targets. Barcelona\'s plan, Manchester\'s brownfield approach, and Rennes\'s social mix strategy all demonstrate this integration in practice.'},
+];
+
+const catName={
+  right:'Housing as a Right',crisis:'The Housing Crisis',neo:'Neoliberalism & Economics',
+  models:'Housing Models',city:'City Responses',policy:'EU Policy & Solutions'
+};
+
+let deck=[...cards],idx=0,knownIds=new Set(),againIds=new Set(),revealed=false;
+
+function setMode(m){
+  document.getElementById('fc-view').classList.toggle('on',m==='fc');
+  document.getElementById('pin-view').classList.toggle('on',m==='pin');
+  document.getElementById('btn-fc').classList.toggle('active',m==='fc');
+  document.getElementById('btn-pin').classList.toggle('active',m==='pin');
+  if(m==='pin') buildPin();
+}
+function render(){
+  const done=document.getElementById('done-screen'),box=document.getElementById('card-box'),actRow=document.getElementById('action-row');
+  if(deck.length===0){box.style.display='none';actRow.classList.remove('show');done.classList.add('show');const k=knownIds.size,a=againIds.size;document.getElementById('done-msg').textContent=`You knew ${k} card${k!==1?'s':''} and are still studying ${a}. `+(a===0?'Perfect score! 🏆':'Keep reviewing the marked ones!');updateProgress();return;}
+  done.classList.remove('show');box.style.display='';actRow.classList.remove('show');revealed=false;
+  const c=deck[idx];
+  document.getElementById('card-front').innerHTML=`<div class="c-emoji">${c.emoji}</div><span class="c-cat ${c.cat}">${catName[c.cat]}</span><div class="c-term">${c.term}</div><div class="c-hint">👆 Click to reveal definition</div>`;
+  document.getElementById('card-back').className='card-back';
+  document.getElementById('card-back').innerHTML=`<div class="b-header"><span class="b-emoji">${c.emoji}</span><div><span class="b-cat ${c.cat}">${catName[c.cat]}</span><div class="b-term">${c.term}</div></div></div><div class="divider"></div><div class="b-def">${c.def.replace(/\n/g,'<br>')}</div>${c.extra?`<div class="b-extra">${c.extra}</div>`:''}`;
+  document.getElementById('card-box').className='card-box '+c.cat;
+  updateProgress();
+}
+function updateProgress(){
+  const total=cards.length,done=knownIds.size;
+  document.getElementById('prog-text').textContent=deck.length>0?`Card ${idx+1} of ${deck.length} remaining`:'Done!';
+  document.getElementById('prog-fill').style.width=(done/total*100)+'%';
+  document.getElementById('s-know').textContent=knownIds.size;document.getElementById('s-again').textContent=againIds.size;document.getElementById('s-left').textContent=deck.length;
+}
+function flipCard(){if(deck.length===0)return;if(!revealed){revealed=true;document.getElementById('card-back').classList.add('show');document.getElementById('action-row').classList.add('show');}else{revealed=false;document.getElementById('card-back').classList.remove('show');document.getElementById('action-row').classList.remove('show');}}
+function markKnow(){const c=deck[idx];knownIds.add(c.id);againIds.delete(c.id);deck.splice(idx,1);if(idx>=deck.length&&deck.length>0)idx=0;render();}
+function markAgain(){const c=deck[idx];againIds.add(c.id);deck.splice(idx,1);deck.push(c);if(idx>=deck.length)idx=0;render();}
+function nextCard(){if(deck.length===0)return;idx=(idx+1)%deck.length;render();}
+function prevCard(){if(deck.length===0)return;idx=(idx-1+deck.length)%deck.length;render();}
+function shuffle(){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}idx=0;render();}
+function restart(){deck=[...cards];knownIds.clear();againIds.clear();idx=0;document.getElementById('done-screen').classList.remove('show');document.getElementById('card-box').style.display='';render();}
+function buildPin(){
+  const grid=document.getElementById('pin-grid');grid.innerHTML='';
+  const order={lg:0,md:1,sm:2};
+  [...cards].sort((a,b)=>order[a.sz]-order[b.sz]).forEach(c=>{
+    const p=document.createElement('div');p.className=`pin sz-${c.sz} ${c.cat}`;
+    p.innerHTML=`<div class="pin-body"><span class="p-cat ${c.cat}">${catName[c.cat]}</span><span class="p-emoji">${c.emoji}</span><div class="p-term">${c.term}</div><div class="p-def">${c.def.replace(/\n/g,'<br>')}</div>${c.extra?`<div class="p-extra">${c.extra}</div>`:''}</div>`;
+    grid.appendChild(p);
+  });
+}
+render();
+</script>
+</body>
+</html>

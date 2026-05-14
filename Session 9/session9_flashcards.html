@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 9 Flashcards – Political Actors, Sovereignty & Climate Migration</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sov:#1d4ed8;       --sov-l:#dbeafe;
+  --crisis:#dc2626;    --crisis-l:#fee2e2;
+  --trilemma:#7c3aed;  --trilemma-l:#ede9fe;
+  --options:#0e7490;   --options-l:#cffafe;
+  --climate:#b45309;   --climate-l:#fef3c7;
+  --refugee:#15803d;   --refugee-l:#dcfce7;
+  --bg:#f1f5f9;--white:#fff;--text:#1e293b;--muted:#64748b;
+  --radius:16px;--shadow:0 4px 20px rgba(0,0,0,.12);
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{background:linear-gradient(135deg,#1e293b,#334155);color:#fff;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header h1{font-size:1.3rem;font-weight:700}
+header p{font-size:.8rem;opacity:.65;margin-top:3px}
+.mode-btns{display:flex;gap:8px}
+.mode-btn{padding:8px 18px;border:2px solid rgba(255,255,255,.35);border-radius:40px;background:transparent;color:#fff;font-size:.85rem;font-weight:600;cursor:pointer;transition:.2s}
+.mode-btn:hover,.mode-btn.active{background:#fff;color:#1e293b;border-color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px;padding:10px 28px;background:#fff;border-bottom:1px solid #e2e8f0}
+.leg{display:flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:20px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+#fc-view,#pin-view{display:none}
+#fc-view.on,#pin-view.on{display:block}
+#fc-view{padding:28px 16px}
+.fc-wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:20px;align-items:center}
+.prog-row{width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.prog-text{font-size:.8rem;color:var(--muted)}
+.stats{display:flex;gap:14px}
+.stat{text-align:center}
+.stat-n{font-size:1.2rem;font-weight:700}
+.stat-l{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.s-know .stat-n{color:#15803d}.s-again .stat-n{color:#dc2626}.s-left .stat-n{color:#1d4ed8}
+.prog-bar{width:100%;height:6px;background:#e2e8f0;border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#1d4ed8,#7c3aed,#15803d);border-radius:4px;transition:width .4s}
+.card-box{width:100%;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;border-top:6px solid #e2e8f0;transition:box-shadow .2s}
+.card-box:hover{box-shadow:0 6px 28px rgba(0,0,0,.16)}
+.card-front{padding:40px 36px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;min-height:260px;justify-content:center}
+.c-emoji{font-size:3.5rem;line-height:1}
+.c-cat{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:3px 12px;border-radius:20px}
+.c-term{font-size:1.5rem;font-weight:700;line-height:1.25}
+.c-hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+.card-back{display:none;padding:32px 36px;gap:14px;flex-direction:column;border-top:1px solid #f1f5f9;background:#fafafa;min-height:260px}
+.card-back.show{display:flex}
+.b-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.b-emoji{font-size:1.8rem;line-height:1}
+.b-term{font-size:1.1rem;font-weight:700}
+.b-cat{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 10px;border-radius:12px}
+.divider{height:1px;background:#e2e8f0}
+.b-def{font-size:.93rem;line-height:1.65}
+.b-extra{font-size:.8rem;color:var(--muted);line-height:1.5;padding-top:10px;border-top:1px dashed #e2e8f0}
+.action-row{width:100%;display:none;gap:12px}
+.action-row.show{display:flex}
+.act-btn{flex:1;padding:15px;border:none;border-radius:14px;font-size:.95rem;font-weight:700;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.act-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-know{background:#dcfce7;color:#15803d}
+.btn-again{background:#fee2e2;color:#dc2626}
+.nav-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.nav-btn{padding:8px 16px;border:1px solid #e2e8f0;border-radius:40px;background:#fff;font-size:.82rem;cursor:pointer;transition:.15s;color:var(--text)}
+.nav-btn:hover{background:#f1f5f9}
+.nav-btn.pri{background:#1e293b;color:#fff;border-color:#1e293b}
+#done-screen{display:none;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:40px 20px}
+#done-screen.show{display:flex}
+#done-screen h2{font-size:1.8rem}
+#done-screen p{color:var(--muted);max-width:400px;line-height:1.55}
+#pin-view{padding:20px}
+.pin-title{text-align:center;margin-bottom:18px;color:var(--muted);font-size:1rem;font-weight:700}
+.masonry{columns:4 260px;column-gap:14px}
+.pin{break-inside:avoid;margin-bottom:14px;border-radius:14px;background:var(--white);box-shadow:var(--shadow);overflow:hidden;border-left:5px solid #e2e8f0;transition:.2s}
+.pin:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.15)}
+.pin-body{padding:18px}
+.p-cat{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 9px;border-radius:12px;display:inline-block;margin-bottom:9px}
+.p-emoji{display:block;margin-bottom:7px;line-height:1}
+.p-term{font-weight:700;margin-bottom:7px;line-height:1.25}
+.p-def{color:#475569;line-height:1.55}
+.p-extra{margin-top:9px;font-size:.76rem;color:var(--muted);line-height:1.45;padding-top:8px;border-top:1px solid #f1f5f9}
+.sz-lg .p-emoji{font-size:2.4rem}.sz-lg .p-term{font-size:1.1rem}.sz-lg .p-def{font-size:.88rem}
+.sz-md .p-emoji{font-size:1.9rem}.sz-md .p-term{font-size:1rem}.sz-md .p-def{font-size:.83rem}
+.sz-sm .p-emoji{font-size:1.4rem}.sz-sm .p-term{font-size:.88rem}.sz-sm .p-def{font-size:.78rem}
+.sov      {background:var(--sov-l);      color:var(--sov);      border-left-color:var(--sov)!important;      border-top-color:var(--sov)!important}
+.crisis   {background:var(--crisis-l);   color:var(--crisis);   border-left-color:var(--crisis)!important;   border-top-color:var(--crisis)!important}
+.trilemma {background:var(--trilemma-l); color:var(--trilemma); border-left-color:var(--trilemma)!important; border-top-color:var(--trilemma)!important}
+.options  {background:var(--options-l);  color:var(--options);  border-left-color:var(--options)!important;  border-top-color:var(--options)!important}
+.climate  {background:var(--climate-l);  color:var(--climate);  border-left-color:var(--climate)!important;  border-top-color:var(--climate)!important}
+.refugee  {background:var(--refugee-l);  color:var(--refugee);  border-left-color:var(--refugee)!important;  border-top-color:var(--refugee)!important}
+.card-box.sov      {border-top-color:var(--sov)}
+.card-box.crisis   {border-top-color:var(--crisis)}
+.card-box.trilemma {border-top-color:var(--trilemma)}
+.card-box.options  {border-top-color:var(--options)}
+.card-box.climate  {border-top-color:var(--climate)}
+.card-box.refugee  {border-top-color:var(--refugee)}
+@media(max-width:580px){header h1{font-size:1.05rem}.c-term{font-size:1.2rem}.card-front{padding:28px 20px}.card-back{padding:24px 20px}.masonry{columns:1}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Session 9 — Political Actors, Sovereignty &amp; Climate Migration</h1>
+    <p>30 concepts · 6 categories · 2 study modes</p>
+  </div>
+  <div class="mode-btns">
+    <button class="mode-btn active" id="btn-fc"  onclick="setMode('fc')">🃏 Flashcards</button>
+    <button class="mode-btn"        id="btn-pin" onclick="setMode('pin')">🔲 Pinterest</button>
+  </div>
+</header>
+<div class="legend">
+  <span class="leg sov">     <span class="dot" style="background:var(--sov)"></span>Sovereignty &amp; Shared Powers</span>
+  <span class="leg crisis">  <span class="dot" style="background:var(--crisis)"></span>Crisis of the Nation State (Bobbitt)</span>
+  <span class="leg trilemma"><span class="dot" style="background:var(--trilemma)"></span>Rodrik's Trilemma</span>
+  <span class="leg options"> <span class="dot" style="background:var(--options)"></span>The Three Options</span>
+  <span class="leg climate"> <span class="dot" style="background:var(--climate)"></span>Climate Migration &amp; Managed Retreat</span>
+  <span class="leg refugee"> <span class="dot" style="background:var(--refugee)"></span>Refugees &amp; Governance</span>
+</div>
+<div id="fc-view" class="on">
+  <div class="fc-wrap">
+    <div class="prog-row" style="width:100%">
+      <span class="prog-text" id="prog-text">Card 1 of 30</span>
+      <div class="stats">
+        <div class="stat s-know"><div class="stat-n" id="s-know">0</div><div class="stat-l">✅ Know it</div></div>
+        <div class="stat s-again"><div class="stat-n" id="s-again">0</div><div class="stat-l">🔄 Studying</div></div>
+        <div class="stat s-left"><div class="stat-n" id="s-left">30</div><div class="stat-l">📌 Left</div></div>
+      </div>
+    </div>
+    <div style="width:100%"><div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div></div>
+    <div class="card-box" id="card-box" onclick="flipCard()">
+      <div class="card-front" id="card-front"></div>
+      <div class="card-back"  id="card-back"></div>
+    </div>
+    <div class="action-row" id="action-row">
+      <button class="act-btn btn-know"  onclick="event.stopPropagation();markKnow()">✅ I knew it!</button>
+      <button class="act-btn btn-again" onclick="event.stopPropagation();markAgain()">🔄 Study again</button>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="prevCard()">← Prev</button>
+      <button class="nav-btn" onclick="shuffle()">🔀 Shuffle</button>
+      <button class="nav-btn" onclick="restart()">↺ Restart</button>
+      <button class="nav-btn pri" onclick="nextCard()">Next →</button>
+    </div>
+    <div id="done-screen">
+      <div style="font-size:4.5rem">🎉</div>
+      <h2>Round complete!</h2>
+      <p id="done-msg"></p>
+      <div class="nav-row"><button class="nav-btn pri" onclick="restart()">↺ Start over</button></div>
+    </div>
+  </div>
+</div>
+<div id="pin-view">
+  <p class="pin-title">All 30 concepts · sorted by relevance · scroll to explore</p>
+  <div class="masonry" id="pin-grid"></div>
+</div>
+<script>
+const cards=[
+  // SOVEREIGNTY & SHARED POWERS
+  {id:1,emoji:'🌐',cat:'sov',sz:'lg',
+   term:'No Globalization Without Transfer of Sovereignty',
+   def:'The core thesis of the session: globalization is impossible without states giving up parts of their sovereignty. Every trade agreement, environmental treaty or regional bloc requires states to accept external rules over what were once "their own affairs".',
+   extra:'Illustrated with the Machiavellian image of Sovereignty vs. International Law tied together by a rope: states remain formally sovereign, but international law increasingly binds their hands.'},
+  {id:2,emoji:'🕸️',cat:'sov',sz:'lg',
+   term:'Globalization as Network, Not Hierarchy (Castells, 2002)',
+   def:'Manuel Castells: "Globalization should be visualized as a network, not as a hierarchy." At the end of the 20th century the state stops being the top of a pyramid and becomes one node among Transnational NGOs, TNCs, IOs and regional associations — interacting through negotiation, cooperation and networks.',
+   extra:'New players: Transnational NGOs, Transnational Corporations (TNCs), International Organizations (IOs), Regional Associations. The state is now embedded in a web of horizontal relations.'},
+  {id:3,emoji:'🧩',cat:'sov',sz:'lg',
+   term:'Shared Sovereignties',
+   def:'The 20th-century state sits at the centre of a 3x3 grid in which sovereignty is shared with: TNCs, global (UN) & regional (EU) IOs, global NGOs, national civil society, non-transnational and local companies, local NGOs, and local/regional governments.',
+   extra:'Sovereignty is no longer exclusive but distributed across global, national and local actors. The state still matters — but only as one player among many.'},
+  {id:4,emoji:'⚡',cat:'sov',sz:'md',
+   term:'Pressures Upon the State',
+   def:'The nation-state today is squeezed from all sides by: banks and other financial groups, NGOs, ethnic or religious groups, dissident and non-conformist groups, pension funds, and companies. Each pushes the state in different directions.',
+   extra:'This produces a state that must continuously negotiate, rather than command. Domestic politics is no longer a closed arena — it is permeable to global financial and civil-society pressures.'},
+  {id:5,emoji:'🌍',cat:'sov',sz:'md',
+   term:'Environmental Sovereignty Paradox',
+   def:'Sovereignty over natural resources implies the right of a state to protect — but also to pollute or destroy — its own territory. Yet environmental issues do not respect national borders. A state\'s right ends where its degradation harms another state.',
+   extra:'Slide: "environmental issues pose new challenges for the state == climate change and climate migration!" — the bridge between sovereignty theory and the session\'s focus theme.'},
+
+  // CRISIS OF THE NATION STATE (BOBBITT)
+  {id:6,emoji:'⚖️',cat:'crisis',sz:'lg',
+   term:'Bell\'s Paradox (1987)',
+   def:'Daniel Bell: "The nation-state is becoming too small for the big problems of life, and too big for the small problems of life." Too small for climate, finance, migration — too big for local cultural, identity and community concerns.',
+   extra:'The opening quote of the "Crisis of the nation state" section. Frames why rethinking the state in the 21st century is necessary.'},
+  {id:7,emoji:'📜',cat:'crisis',sz:'lg',
+   term:'Bobbitt (a): Loss of Primacy of Internal Rules',
+   def:'First pillar of Bobbitt\'s 2002 crisis thesis: the internal rules of states are losing primacy to other standards. International agreements — especially for the recognition and protection of human rights — increasingly override domestic law.',
+   extra:'Philip Bobbitt, The Shield of Achilles (2002). The state can no longer claim absolute authority over its own legal order.'},
+  {id:8,emoji:'🛡️',cat:'crisis',sz:'lg',
+   term:'Bobbitt (b): Ineffective Border Defence',
+   def:'Many modern nation states are already ineffective at defending their own borders. The development of weapons of mass destruction has rendered self-defence by one state alone impossible, forcing cooperation and even pre-emptive action beyond borders.',
+   extra:'The classic Westphalian function — guarding the territorial border — has been overtaken by transnational military technologies.'},
+  {id:9,emoji:'🔥',cat:'crisis',sz:'md',
+   term:'Bobbitt (c): Transnational Threats',
+   def:'New transnational threats — climate change, international terrorism, the proliferation of WMDs, speculative capital flows — highlight the ineffectiveness of the state acting alone. Environmental challenges and migrations are key examples in the slides.',
+   extra:'This is the pillar that directly connects Bobbitt\'s framework to climate migration: a problem no single state can solve.'},
+  {id:10,emoji:'💸',cat:'crisis',sz:'md',
+   term:'Bobbitt (d): Loss of National Economic Management',
+   def:'The advance of global capitalism reduces the capacity of states to manage their economies nationally. Capital mobility, supply chains, and financial flows escape national policy levers — linked back to the previous session on globalization and economic policy.',
+   extra:'Bridges to Rodrik\'s trilemma: if states can\'t manage economies nationally, democracy at home loses bite over the economy.'},
+  {id:11,emoji:'📡',cat:'crisis',sz:'sm',
+   term:'Bobbitt (e): Permeable Cultures',
+   def:'Global communication networks render cultures and customs permeable, eroding internal cohesion and citizens\' identification with the state. National identity competes with global, regional and subnational identities flowing through cross-border media.',
+   extra:'The "five pillars" of Bobbitt\'s crisis: (a) loss of legal primacy, (b) ineffective borders, (c) transnational threats, (d) economic powerlessness, (e) cultural permeability.'},
+
+  // RODRIK'S TRILEMMA
+  {id:12,emoji:'🔺',cat:'trilemma',sz:'lg',
+   term:'The Political Trilemma of the World Economy',
+   def:'Dani Rodrik\'s central thesis (Globalization Paradox, 2011, Fig. 7.1, p.201): we cannot have hyperglobalization, democracy AND the nation state all at once. We can pick at most TWO out of THREE. Each pair defines one of the available world orders.',
+   extra:'"We have not squarely faced up to the tough choices that the trilemma identifies." (Rodrik) The three corners are Hyperglobalization, Nation state, and Democratic politics.'},
+  {id:13,emoji:'🇦🇷',cat:'trilemma',sz:'lg',
+   term:'Argentina 1991–2001: The Trilemma in Action',
+   def:'Domingo Cavallo\'s Convertibility Law (1991) pegged 1 peso = 1 US dollar and banned restrictions on foreign payments — a textbook Golden Straitjacket. It killed hyperinflation overnight, but the Brazilian devaluation of 1999, austerity and the "zero-deficit" plan (July 2001) triggered riots; Cavallo and de la Rúa resigned just before Christmas 2001. Incomes shrunk 12% in 2002.',
+   extra:'Rodrik\'s diagnosis: "When globalization collides with domestic politics, the smart money bets on politics." Even leaders fully committed to globalization could not contain democratic pressure.'},
+  {id:14,emoji:'⚔️',cat:'trilemma',sz:'lg',
+   term:'Hyperglobalization vs Democracy: Incompatibility',
+   def:'Rodrik\'s thesis: (unrestricted capital markets + free trade + free enterprise + little government) IS INCOMPATIBLE with national democracy. Hyperglobalization requires shrinking domestic politics and insulating technocrats from popular demands — "it is not desirable, not possible."',
+   extra:'Slide: "Foreign creditors become more important than locals\' rights!" — exemplified by Greece (2011) "the closed account" and Spain (2011) "creditors come first!"'},
+  {id:15,emoji:'📉',cat:'trilemma',sz:'md',
+   term:'When Hyperglobalization Impinges on Democratic Choices',
+   def:'Rodrik\'s five concrete frictions: (1) labor standards undermined by outsourcing; (2) corporate tax competition (OECD avg. tax fell from ~50% in 1981 to 30% in 2009); (3) WTO rulings on health & safety (Thai cigarettes 1990, EU hormone beef); (4) "regulatory takings" under BITs/NAFTA; (5) restricted industrial policies for developing countries.',
+   extra:'Each shows global rules quietly displacing democratic decisions taken at home.'},
+  {id:16,emoji:'⛏️',cat:'trilemma',sz:'md',
+   term:'Regulatory Takings: South Africa Case',
+   def:'In 2007 three Italian mining companies sued South Africa under bilateral investment treaties, demanding $350 million in compensation, arguing that the Black Economic Empowerment affirmative-action programme (requiring sale of a minority stake to black partners) amounted to expropriation.',
+   extra:'If they win, foreign investors achieve an outcome beyond the reach of any domestic investor — a striking case where hyperglobalization rules trump democratic policy. (Rodrik, ch. 9)'},
+
+  // THE THREE OPTIONS
+  {id:17,emoji:'👔',cat:'options',sz:'lg',
+   term:'Option 1: The Golden Straitjacket (Budget Girdle)',
+   def:'Robust states + hyperglobalization, minus democracy. Friedman\'s "Golden Straitjacket": free trade, free capital markets, free enterprise, small government. "Your economy grows, and your politics shrink." Domestic politics reduced to a choice between Coke and Pepsi.',
+   extra:'Consequences (slide): isolation of economic policy from public debate; disappearance/privatization of social security; downward pressure on taxation; erosion of the employer–worker compact; market objectives replace development objectives.'},
+  {id:18,emoji:'🌐',cat:'options',sz:'lg',
+   term:'Option 2: Global Federalism',
+   def:'Hyperglobalization + democracy, minus the nation state. Scale up national politics to the global level: solid IOs operating under strict rules, robust enough to set and enforce global standards, plus mechanisms of accountability and responsibility as a source of legitimacy.',
+   extra:'Pros: benefits from globalization. Cons: difficult to implement — "where do we start?" Rodrik warns it produces the "globalization of minimum standards" → weak and inefficient rules.'},
+  {id:19,emoji:'🏛️',cat:'options',sz:'lg',
+   term:'Option 3: Limited Globalization (Bretton Woods Compromise)',
+   def:'Rodrik\'s preferred option: democracy + nation state, minus hyperglobalization. Recover a Bretton Woods-type agreement that allows different paths to globalize a country. Citizens — not markets — should set the economic goals of a country.',
+   extra:'The Bretton Woods–GATT regime let countries "dance to their own tune" while removing some border restrictions; maintained capital controls; left developing-country policies largely outside international discipline.'},
+  {id:20,emoji:'🌍',cat:'options',sz:'md',
+   term:'Limits of Global Governance: Race to the Bottom',
+   def:'Slide problems: How high should the bar of global standards be? A race to the bottom (e.g., on taxation, labour, safety, child labour) means it is better to have different regulatory frameworks. Market-based solutions (certificates, rating agencies) fail.',
+   extra:'"There are limits for global governance — the world is too diverse, let each country decide." (Rodrik)'},
+  {id:21,emoji:'🗽',cat:'options',sz:'md',
+   term:'Identity & Cosmopolitanism',
+   def:'Globalization and identity: more IT interconnectedness → more involvement in LOCAL culture and LESS global consciousness. Cosmopolitanism appeals only to rich or highly educated people. Political identities are generated around the nation state; truly global norms are scarce.',
+   extra:'"There is no global governance without cosmopolitan (global) citizens." Rodrik concludes: we need to recover the (old) nation state.'},
+  {id:22,emoji:'⚠️',cat:'options',sz:'sm',
+   term:'Problems With Rodrik\'s Solution',
+   def:'Critiques of Option 3: (1) Historically (1930s) returning to the state meant protectionism, trade wars and conflict; (2) it does not solve the problem of the global commons; (3) the WTO is advancing towards symmetry — same rules for all; (4) it risks unilateralism and bilateral relations; (5) there is no perfect, friction-less globalization.',
+   extra:'"The scope of workable global regulation limits the scope of desirable globalization" — only globalize what can be regulated and monitored.'},
+
+  // CLIMATE MIGRATION & MANAGED RETREAT
+  {id:23,emoji:'🏝️',cat:'climate',sz:'lg',
+   term:'Isle de Jean Charles & Managed Retreat',
+   def:'In summer 2022, Chris Brunet left his ancestral home on Isle de Jean Charles, Louisiana — home of the Biloxi-Chitimacha-Choctaw for nearly 200 years. The federal government paid for 37 families to relocate to "the New Isle", 40 miles away. One of the first examples of a US state using federal funds for mass climate relocation — "managed retreat".',
+   extra:'Louisiana has lost more than 2,000 square miles of land since the 1930s — roughly one American football field every hour. Cost: nearly $50 million in federal funds for ~100 people.'},
+  {id:24,emoji:'🗺️',cat:'climate',sz:'lg',
+   term:'Managed Retreat: Planned vs Emergency Migration',
+   def:'What sets managed retreat apart from evacuation is that it is PLANNED IN ADVANCE. The Economist: "when it comes to relocation it is definitely more manageable, it is cheaper, it is scope of success much higher if you do it while in advance, if you plan it."',
+   extra:'Trouble: most governments — even in the rich world — haven\'t made any plans to move communities. Moving people is incredibly expensive and politically unpopular ("nobody wants to move").'},
+  {id:25,emoji:'🌡️',cat:'climate',sz:'md',
+   term:'2–2.5°C Threshold & Africa\'s Exposure',
+   def:'If the planet warms 2–2.5°C above pre-industrial levels, more parts of the world become uninhabitable — the majority in the developing world. Up to 5% of Africa\'s population will be forced to move by 2050; in a >3°C scenario, that could mean more than 100 million people displaced.',
+   extra:'Cities at risk: Lagos, Alexandria, Khartoum. "Significant resources" would be required to relocate populations of this size — resources poor countries lack.'},
+  {id:26,emoji:'🌊',cat:'climate',sz:'md',
+   term:'Island Nations & Tuvalu',
+   def:'At least FIVE island nations could face partial submersion due to rising sea levels by 2100; in the worst case, ~2 million people will be affected. Tuvalu may become one of the first countries to lose its ENTIRE landmass — yet there is little international thought about where its inhabitants will go.',
+   extra:'Tuvalu official: "We are living the realities of climate change sea level rise. We must take bold alternative action today." The whole-country case raises the deepest sovereignty question of all.'},
+  {id:27,emoji:'💰',cat:'climate',sz:'sm',
+   term:'Polluter Pays & Global Solidarity',
+   def:'Managed retreat requires international funding on a large scale. "It takes two hands to clap" — historical polluters have a responsibility to support and assist communities forced to move. Communities must control their own destiny: WHERE, HOW, and under what CONDITIONS they relocate.',
+   extra:'Obstacles: cost; short-term electoral cycles; mayors reluctant to admit a community must move; politically unpopular.'},
+
+  // REFUGEES & GOVERNANCE
+  {id:28,emoji:'🚧',cat:'refugee',sz:'lg',
+   term:'No Legal Status for Climate Refugees',
+   def:'International law currently gives NO protection to climate refugees — and we can\'t even agree on who counts as one. Without legal status, climate refugees slip through the cracks with no safety net or legal migration options.',
+   extra:'Ibrahim Ozdemir (POLITICO, Feb 2023): the EU has wasted billions of euros on border walls and fences — the equivalent of nearly 12 Berlin Walls — building "Fortress Europe" instead of reforming migration policy.'},
+  {id:29,emoji:'🌐',cat:'refugee',sz:'lg',
+   term:'Scale of the Climate Refugee Crisis',
+   def:'Globally, migrant flows have doubled in the past decade. Around 1.2 BILLION people are at risk of being displaced by climate disasters before 2050 — predominantly from sub-Saharan Africa and the MENA region. The EU has seen a nearly 64% increase in unauthorized migrant crossings, on top of ~8 million Ukrainian refugees.',
+   extra:'On 6 Feb 2023, the Turkey earthquake killed 40,000+ and displaced nearly 300,000 in Syria — in the same week as the EU\'s high-level migration summit.'},
+  {id:30,emoji:'🕊️',cat:'refugee',sz:'md',
+   term:'EU Asylum Reform & Faith Frameworks',
+   def:'The Commission\'s 2020 Pact on Migration and Asylum failed to repair the bloc\'s frayed refugee policy. UNHCR has urged Sweden and Spain to use their 2023 Council presidencies to build on lessons from Ukraine. The temporary protection granted to Ukrainian refugees could serve as a model.',
+   extra:'Civil society example: Muhammad bin Abdul Karim Al-Issa (Muslim World League) founded Faith For Our Planet — the first global climate NGO using interfaith shared moral frameworks. Religious leaders met the EU Commission to reaffirm moral values.'},
+];
+
+const catName={
+  sov:'Sovereignty & Shared Powers',crisis:'Crisis of the Nation State',trilemma:"Rodrik's Trilemma",
+  options:'The Three Options',climate:'Climate Migration & Managed Retreat',refugee:'Refugees & Governance'
+};
+
+let deck=[...cards],idx=0,knownIds=new Set(),againIds=new Set(),revealed=false;
+
+function setMode(m){
+  document.getElementById('fc-view').classList.toggle('on',m==='fc');
+  document.getElementById('pin-view').classList.toggle('on',m==='pin');
+  document.getElementById('btn-fc').classList.toggle('active',m==='fc');
+  document.getElementById('btn-pin').classList.toggle('active',m==='pin');
+  if(m==='pin') buildPin();
+}
+function render(){
+  const done=document.getElementById('done-screen'),box=document.getElementById('card-box'),actRow=document.getElementById('action-row');
+  if(deck.length===0){box.style.display='none';actRow.classList.remove('show');done.classList.add('show');const k=knownIds.size,a=againIds.size;document.getElementById('done-msg').textContent=`You knew ${k} card${k!==1?'s':''} and are still studying ${a}. `+(a===0?'Perfect score! 🏆':'Keep reviewing the marked ones!');updateProgress();return;}
+  done.classList.remove('show');box.style.display='';actRow.classList.remove('show');revealed=false;
+  const c=deck[idx];
+  document.getElementById('card-front').innerHTML=`<div class="c-emoji">${c.emoji}</div><span class="c-cat ${c.cat}">${catName[c.cat]}</span><div class="c-term">${c.term}</div><div class="c-hint">👆 Click to reveal definition</div>`;
+  document.getElementById('card-back').className='card-back';
+  document.getElementById('card-back').innerHTML=`<div class="b-header"><span class="b-emoji">${c.emoji}</span><div><span class="b-cat ${c.cat}">${catName[c.cat]}</span><div class="b-term">${c.term}</div></div></div><div class="divider"></div><div class="b-def">${c.def.replace(/\n/g,'<br>')}</div>${c.extra?`<div class="b-extra">${c.extra}</div>`:''}`;
+  document.getElementById('card-box').className='card-box '+c.cat;
+  updateProgress();
+}
+function updateProgress(){
+  const total=cards.length,done=knownIds.size;
+  document.getElementById('prog-text').textContent=deck.length>0?`Card ${idx+1} of ${deck.length} remaining`:'Done!';
+  document.getElementById('prog-fill').style.width=(done/total*100)+'%';
+  document.getElementById('s-know').textContent=knownIds.size;document.getElementById('s-again').textContent=againIds.size;document.getElementById('s-left').textContent=deck.length;
+}
+function flipCard(){if(deck.length===0)return;if(!revealed){revealed=true;document.getElementById('card-back').classList.add('show');document.getElementById('action-row').classList.add('show');}else{revealed=false;document.getElementById('card-back').classList.remove('show');document.getElementById('action-row').classList.remove('show');}}
+function markKnow(){const c=deck[idx];knownIds.add(c.id);againIds.delete(c.id);deck.splice(idx,1);if(idx>=deck.length&&deck.length>0)idx=0;render();}
+function markAgain(){const c=deck[idx];againIds.add(c.id);deck.splice(idx,1);deck.push(c);if(idx>=deck.length)idx=0;render();}
+function nextCard(){if(deck.length===0)return;idx=(idx+1)%deck.length;render();}
+function prevCard(){if(deck.length===0)return;idx=(idx-1+deck.length)%deck.length;render();}
+function shuffle(){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}idx=0;render();}
+function restart(){deck=[...cards];knownIds.clear();againIds.clear();idx=0;document.getElementById('done-screen').classList.remove('show');document.getElementById('card-box').style.display='';render();}
+function buildPin(){
+  const grid=document.getElementById('pin-grid');grid.innerHTML='';
+  const order={lg:0,md:1,sm:2};
+  [...cards].sort((a,b)=>order[a.sz]-order[b.sz]).forEach(c=>{
+    const p=document.createElement('div');p.className=`pin sz-${c.sz} ${c.cat}`;
+    p.innerHTML=`<div class="pin-body"><span class="p-cat ${c.cat}">${catName[c.cat]}</span><span class="p-emoji">${c.emoji}</span><div class="p-term">${c.term}</div><div class="p-def">${c.def.replace(/\n/g,'<br>')}</div>${c.extra?`<div class="p-extra">${c.extra}</div>`:''}</div>`;
+    grid.appendChild(p);
+  });
+}
+render();
+</script>
+</body>
+</html>

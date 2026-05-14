@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 4 Flashcards – Race, Power & Inequality</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --hist:#92400e;    --hist-l:#fef3c7;
+  --power:#374151;   --power-l:#f3f4f6;
+  --forms:#dc2626;   --forms-l:#fee2e2;
+  --wealth:#b45309;  --wealth-l:#ffedd5;
+  --change:#1d4ed8;  --change-l:#dbeafe;
+  --resist:#15803d;  --resist-l:#dcfce7;
+  --bg:#f1f5f9;--white:#fff;--text:#1e293b;--muted:#64748b;
+  --radius:16px;--shadow:0 4px 20px rgba(0,0,0,.12);
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{background:linear-gradient(135deg,#1e293b,#334155);color:#fff;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header h1{font-size:1.3rem;font-weight:700}
+header p{font-size:.8rem;opacity:.65;margin-top:3px}
+.mode-btns{display:flex;gap:8px}
+.mode-btn{padding:8px 18px;border:2px solid rgba(255,255,255,.35);border-radius:40px;background:transparent;color:#fff;font-size:.85rem;font-weight:600;cursor:pointer;transition:.2s}
+.mode-btn:hover,.mode-btn.active{background:#fff;color:#1e293b;border-color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px;padding:10px 28px;background:#fff;border-bottom:1px solid #e2e8f0}
+.leg{display:flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:20px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+#fc-view,#pin-view{display:none}
+#fc-view.on,#pin-view.on{display:block}
+#fc-view{padding:28px 16px}
+.fc-wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:20px;align-items:center}
+.prog-row{width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.prog-text{font-size:.8rem;color:var(--muted)}
+.stats{display:flex;gap:14px}
+.stat{text-align:center}
+.stat-n{font-size:1.2rem;font-weight:700}
+.stat-l{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.s-know .stat-n{color:#15803d}.s-again .stat-n{color:#dc2626}.s-left .stat-n{color:#1d4ed8}
+.prog-bar{width:100%;height:6px;background:#e2e8f0;border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#92400e,#dc2626,#15803d);border-radius:4px;transition:width .4s}
+.card-box{width:100%;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;border-top:6px solid #e2e8f0;transition:box-shadow .2s}
+.card-box:hover{box-shadow:0 6px 28px rgba(0,0,0,.16)}
+.card-front{padding:40px 36px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;min-height:260px;justify-content:center}
+.c-emoji{font-size:3.5rem;line-height:1}
+.c-cat{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:3px 12px;border-radius:20px}
+.c-term{font-size:1.5rem;font-weight:700;line-height:1.25}
+.c-hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+.card-back{display:none;padding:32px 36px;gap:14px;flex-direction:column;border-top:1px solid #f1f5f9;background:#fafafa;min-height:260px}
+.card-back.show{display:flex}
+.b-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.b-emoji{font-size:1.8rem;line-height:1}
+.b-term{font-size:1.1rem;font-weight:700}
+.b-cat{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 10px;border-radius:12px}
+.divider{height:1px;background:#e2e8f0}
+.b-def{font-size:.93rem;line-height:1.65}
+.b-extra{font-size:.8rem;color:var(--muted);line-height:1.5;padding-top:10px;border-top:1px dashed #e2e8f0}
+.action-row{width:100%;display:none;gap:12px}
+.action-row.show{display:flex}
+.act-btn{flex:1;padding:15px;border:none;border-radius:14px;font-size:.95rem;font-weight:700;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.act-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-know{background:#dcfce7;color:#15803d}
+.btn-again{background:#fee2e2;color:#dc2626}
+.nav-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.nav-btn{padding:8px 16px;border:1px solid #e2e8f0;border-radius:40px;background:#fff;font-size:.82rem;cursor:pointer;transition:.15s;color:var(--text)}
+.nav-btn:hover{background:#f1f5f9}
+.nav-btn.pri{background:#1e293b;color:#fff;border-color:#1e293b}
+#done-screen{display:none;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:40px 20px}
+#done-screen.show{display:flex}
+#done-screen h2{font-size:1.8rem}
+#done-screen p{color:var(--muted);max-width:400px;line-height:1.55}
+#pin-view{padding:20px}
+.pin-title{text-align:center;margin-bottom:18px;color:var(--muted);font-size:1rem;font-weight:700}
+.masonry{columns:4 260px;column-gap:14px}
+.pin{break-inside:avoid;margin-bottom:14px;border-radius:14px;background:var(--white);box-shadow:var(--shadow);overflow:hidden;border-left:5px solid #e2e8f0;transition:.2s}
+.pin:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.15)}
+.pin-body{padding:18px}
+.p-cat{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 9px;border-radius:12px;display:inline-block;margin-bottom:9px}
+.p-emoji{display:block;margin-bottom:7px;line-height:1}
+.p-term{font-weight:700;margin-bottom:7px;line-height:1.25}
+.p-def{color:#475569;line-height:1.55}
+.p-extra{margin-top:9px;font-size:.76rem;color:var(--muted);line-height:1.45;padding-top:8px;border-top:1px solid #f1f5f9}
+.sz-lg .p-emoji{font-size:2.4rem}.sz-lg .p-term{font-size:1.1rem}.sz-lg .p-def{font-size:.88rem}
+.sz-md .p-emoji{font-size:1.9rem}.sz-md .p-term{font-size:1rem}.sz-md .p-def{font-size:.83rem}
+.sz-sm .p-emoji{font-size:1.4rem}.sz-sm .p-term{font-size:.88rem}.sz-sm .p-def{font-size:.78rem}
+.hist  {background:var(--hist-l);  color:var(--hist);  border-left-color:var(--hist)!important;  border-top-color:var(--hist)!important}
+.power {background:var(--power-l); color:var(--power); border-left-color:var(--power)!important; border-top-color:var(--power)!important}
+.forms {background:var(--forms-l); color:var(--forms); border-left-color:var(--forms)!important; border-top-color:var(--forms)!important}
+.wealth{background:var(--wealth-l);color:var(--wealth);border-left-color:var(--wealth)!important;border-top-color:var(--wealth)!important}
+.change{background:var(--change-l);color:var(--change);border-left-color:var(--change)!important;border-top-color:var(--change)!important}
+.resist{background:var(--resist-l);color:var(--resist);border-left-color:var(--resist)!important;border-top-color:var(--resist)!important}
+.card-box.hist  {border-top-color:var(--hist)}
+.card-box.power {border-top-color:var(--power)}
+.card-box.forms {border-top-color:var(--forms)}
+.card-box.wealth{border-top-color:var(--wealth)}
+.card-box.change{border-top-color:var(--change)}
+.card-box.resist{border-top-color:var(--resist)}
+@media(max-width:580px){header h1{font-size:1.05rem}.c-term{font-size:1.2rem}.card-front{padding:28px 20px}.card-back{padding:24px 20px}.masonry{columns:1}}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>📚 Session 4 — Race, Power &amp; Inequality</h1>
+    <p>30 concepts · 6 categories · 2 study modes</p>
+  </div>
+  <div class="mode-btns">
+    <button class="mode-btn active" id="btn-fc"  onclick="setMode('fc')">🃏 Flashcards</button>
+    <button class="mode-btn"        id="btn-pin" onclick="setMode('pin')">🔲 Pinterest</button>
+  </div>
+</header>
+
+<div class="legend">
+  <span class="leg hist">  <span class="dot" style="background:var(--hist)"></span>Race &amp; History</span>
+  <span class="leg power"> <span class="dot" style="background:var(--power)"></span>Power &amp; Structures</span>
+  <span class="leg forms"> <span class="dot" style="background:var(--forms)"></span>Forms of Racism</span>
+  <span class="leg wealth"><span class="dot" style="background:var(--wealth)"></span>Racial Wealth Gap</span>
+  <span class="leg change"><span class="dot" style="background:var(--change)"></span>Culture &amp; Social Change</span>
+  <span class="leg resist"><span class="dot" style="background:var(--resist)"></span>Resistance &amp; Solutions</span>
+</div>
+
+<div id="fc-view" class="on">
+  <div class="fc-wrap">
+    <div class="prog-row" style="width:100%">
+      <span class="prog-text" id="prog-text">Card 1 of 30</span>
+      <div class="stats">
+        <div class="stat s-know"><div class="stat-n" id="s-know">0</div><div class="stat-l">✅ Know it</div></div>
+        <div class="stat s-again"><div class="stat-n" id="s-again">0</div><div class="stat-l">🔄 Studying</div></div>
+        <div class="stat s-left"><div class="stat-n" id="s-left">30</div><div class="stat-l">📌 Left</div></div>
+      </div>
+    </div>
+    <div style="width:100%"><div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div></div>
+    <div class="card-box" id="card-box" onclick="flipCard()">
+      <div class="card-front" id="card-front"></div>
+      <div class="card-back"  id="card-back"></div>
+    </div>
+    <div class="action-row" id="action-row">
+      <button class="act-btn btn-know"  onclick="event.stopPropagation();markKnow()">✅ I knew it!</button>
+      <button class="act-btn btn-again" onclick="event.stopPropagation();markAgain()">🔄 Study again</button>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="prevCard()">← Prev</button>
+      <button class="nav-btn" onclick="shuffle()">🔀 Shuffle</button>
+      <button class="nav-btn" onclick="restart()">↺ Restart</button>
+      <button class="nav-btn pri" onclick="nextCard()">Next →</button>
+    </div>
+    <div id="done-screen">
+      <div style="font-size:4.5rem">🎉</div>
+      <h2>Round complete!</h2>
+      <p id="done-msg"></p>
+      <div class="nav-row"><button class="nav-btn pri" onclick="restart()">↺ Start over</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="pin-view">
+  <p class="pin-title">All 30 concepts · sorted by relevance · scroll to explore</p>
+  <div class="masonry" id="pin-grid"></div>
+</div>
+
+<script>
+const cards=[
+  // RACE & HISTORY
+  {id:1,emoji:'🧬',cat:'hist',sz:'lg',
+   term:'Race as Social Construction',
+   def:'Race has NO biological basis. Humans are 99.9% genetically identical — more genetic variation exists within so-called races than across them. Race is "anthropological nonsense" but "powerfully real" socially and politically.',
+   extra:'Scientific consensus: race was deliberately constructed by Westerners to serve economic and political interests. It is a social and legal category, NOT a biological one.'},
+  {id:2,emoji:'🔄',cat:'hist',sz:'lg',
+   term:'Exploitation Precedes Prejudice',
+   def:'The traditional narrative (prejudice → slavery) is BACKWARDS.\nActual sequence:\n1. Economic desire for cheap labour\n2. Colonisers enslave people for profit\n3. Racist ideas invented LATER to justify the exploitation\n4. Racist ideology used to support dehumanisation',
+   extra:'Key insight: racism was constructed to serve economic interests, not the reverse. It is a tool of oppression, not the cause of it.'},
+  {id:3,emoji:'📜',cat:'hist',sz:'lg',
+   term:'The Invention of Codified Racism',
+   def:'In 1453, Gomes Eanes de Zurara was commissioned by the Portuguese king to justify Prince Henry the Navigator\'s exclusive enslavement of African people. He combined all enslaved groups into one "inferior people." This is the first codified racist ideology.',
+   extra:'Slave traders LITERALLY commissioned the invention of racism. These ideas spread with the African slave trade and arrived in America via British colonists. "Enlightenment" scientists (Linnaeus, Blumenbach) later gave it pseudo-scientific legitimacy.'},
+  {id:4,emoji:'🏺',cat:'hist',sz:'sm',
+   term:'Race in the Ancient World',
+   def:'Ancient Greeks had NO notion of race. They categorised people by CULTURE — not skin colour or heredity. Darker-skinned Ethiopians and lighter-skinned Persians were both called "barbarians" because of how they lived, not how they looked.',
+   extra:'Slavery in antiquity was NOT race-based: Greeks, Romans, Vikings, and West African kingdoms all enslaved people of every colour. Race-based slavery was a modern invention.'},
+
+  // POWER & STRUCTURES
+  {id:5,emoji:'👁️',cat:'power',sz:'lg',
+   term:'Three Faces of Power',
+   def:'1st (Dahl): A forces B to do something B would not otherwise do — visible, coercive.\n2nd (Nussbaum): Consent under duress is not genuine choice — implicit, structural.\n3rd (Lukes): The most insidious — shaping people\'s perceptions so they accept their subordination and see no alternative.',
+   extra:'Lukes\' 3rd face: people accept their role because they "see no alternative," "see it as natural," or "value it as divinely ordained." Moulding minds is more effective and lasting than torturing bodies.'},
+  {id:6,emoji:'🧠',cat:'power',sz:'lg',
+   term:'Power & Meaning Construction',
+   def:'The construction of meaning in people\'s minds is the most decisive and STABLE source of power. The way people think determines the fate of institutions, norms, and values. Very few institutional systems can last long based only on coercion.',
+   extra:'"Where there is power, there is resistance." (Foucault) — Power is never one-directional. But reshaping how people understand reality is more durable than any physical force.'},
+  {id:7,emoji:'🏛️',cat:'power',sz:'lg',
+   term:'Systemic / Institutional Racism',
+   def:'(Macpherson Report, UK) "The collective failure of an organisation to provide an appropriate and professional service to people because of their colour, culture, or ethnic origin." Embedded in processes, attitudes and behaviours — through unwitting prejudice, ignorance, and stereotyping.',
+   extra:'Key features: normalised, less visible, more sinister than episodic racism, and ultimately behind all episodic manifestations. Cannot be fixed by addressing individuals alone — requires structural change.'},
+  {id:8,emoji:'🪞',cat:'power',sz:'sm',
+   term:'Identity (Manuel Castells)',
+   def:'The process whereby a social actor recognises themselves and constructs meaning primarily through particular cultural attributes — disregarding other social structures such as power, wealth, or status.',
+   extra:'Key insight: identity construction often OBSCURES structural inequalities. People locate themselves through culture when economic and political structures have failed them.'},
+
+  // FORMS OF RACISM
+  {id:9,emoji:'😡',cat:'forms',sz:'md',
+   term:'Episodic Racism',
+   def:'The most visible and most-discussed form of racism: overt acts of individual prejudice — slurs, violence, explicit discrimination. Receives the most media attention but is only the surface manifestation of deeper systemic racism.',
+   extra:'Critical limitation: focusing only on episodic racism misses the structural and institutional racism that produces and enables it. Treating only symptoms, not causes.'},
+  {id:10,emoji:'🔍',cat:'forms',sz:'lg',
+   term:'Contemporary Racism (21st Century)',
+   def:'Subtle, insidious, and covert. Based on CULTURAL differences rather than overt biological superiority. Hidden beneath statistical rationalism and the façade of meritocracy. Often unconscious.',
+   extra:'Four forms: Aversive racism · Ambivalent racism · Symbolic racism · Laissez-faire racism.\nKey study (Bertrand & Mullainathan, 2004): employer unconscious bias significantly affects labour market outcomes for non-white applicants even with identical CVs.'},
+  {id:11,emoji:'🌐',cat:'forms',sz:'md',
+   term:'Globalized Racism / Cyber-Racism',
+   def:'Racism transmitted globally through the internet — not confined to local jurisdictions. Hate groups acquire worldwide audiences. Racist ideology disseminates at internet speed, with culprits not in the same jurisdiction as their targets.',
+   extra:'Even stable, diverse economies (Sweden, New Zealand, Australia) experience imported racist hatred. Cyber-racism surged post-COVID with anti-Asian racism. Internet anonymity enables both overt and covert racist abuse.'},
+  {id:12,emoji:'🕌',cat:'forms',sz:'md',
+   term:'Islamophobia',
+   def:'Anti-Islam sentiment with deep historical roots (medieval times onward). Intensified post-9/11 through the "War on Terror," which legitimised securitisation of immigration and policing. Feeds far-right ideologies globally.',
+   extra:'Theoretical root: Edward Said\'s Orientalism — Western "othering" and homogenising of Muslims as a monolithic group. Anti-Muslim sentiment is a vehicle for broader xenophobic nationalism.'},
+  {id:13,emoji:'🚫',cat:'forms',sz:'md',
+   term:'Far-Right Ideologies & White Supremacy',
+   def:'Supported primarily by white middle-class men feeling disempowered by super-diversity and multiculturalism. The Alt-Right opposes political correctness, Islam, feminism, Black Lives Matter, and globalism.',
+   extra:'Re-emerged in the 1990s amid global disenfranchisement; accelerated with social media. United by anti-minority sentiment despite diverse, country-specific mobilisation strategies.'},
+  {id:14,emoji:'🗺️',cat:'forms',sz:'md',
+   term:'Xenophobic Nationalism',
+   def:'Resurgence of nationalism and xenophobia rejecting immigration, cultural diversity, and religious pluralism. A response to socio-economic hardship, political polarisation, and competition over power and resources.',
+   extra:'Sweeping rise of far-right populism across US, UK, Austria, Hungary, Israel, Russia, Brazil, India, Australia. As economic and political conditions harden, these discourses are expected to intensify.'},
+  {id:15,emoji:'💼',cat:'forms',sz:'sm',
+   term:'Neoliberal Anti-multiculturalism',
+   def:'Multiculturalism framed as a "failed experiment." Allows anxieties about migration and neoliberal changes to be explained through a narrative of multicultural failure rather than systemic economic causes.',
+   extra:'Critique: opposition to multiculturalism masks racist policies behind "individual liberty" rhetoric. Marxist view: racism is an instrument of global capitalism, maintaining Western hegemony and global hierarchy.'},
+
+  // RACIAL WEALTH GAP
+  {id:16,emoji:'💰',cat:'wealth',sz:'lg',
+   term:'The Racial Wealth Gap',
+   def:'Wealth = Assets + Savings − Debt. The US racial wealth gap: white households median wealth = $171,000; Black households = $17,600. A 9.7x ratio. Wealth is NOT the same as income — it is accumulated across generations.',
+   extra:'Key distinction: income is what you earn; wealth is what you OWN. Even equal incomes cannot close a gap built over 300 years of deliberate exclusion from wealth-building mechanisms.'},
+  {id:17,emoji:'⛓️',cat:'wealth',sz:'lg',
+   term:'Slavery as Capital',
+   def:'246 years of enslaved labour built generational wealth for white families — with ZERO compensation for Black families. By 1863, the value of enslaved people exceeded $3 billion. That wealth stayed in white hands after emancipation and compounded over generations.',
+   extra:'"Starting a race 300 years behind and expecting someone to catch up without intervention is not a fair race." — Cory Booker. Each subsequent policy made the next gap harder to close.'},
+  {id:18,emoji:'🌾',cat:'wealth',sz:'lg',
+   term:'"40 Acres and a Mule" — The Turning Point',
+   def:'1865: Gen. Sherman\'s Special Field Order No. 15 promised 40 acres to each freed family. Lincoln approved. Then: President Andrew Johnson REVERSED the order after Lincoln\'s assassination — freed slaves were evicted from the land.',
+   extra:'Result: white Americans kept 246 years of accumulated wealth; Black Americans started from zero AND were denied the promised redistribution. The wealth gap was sealed at emancipation, not just during slavery.'},
+  {id:19,emoji:'🏠',cat:'wealth',sz:'lg',
+   term:'Redlining',
+   def:'The FDR-era New Deal expanded mortgage access and built the American middle class — but ONLY for white families. The FHA rated neighbourhoods by "risk" — defined by race. Black neighbourhoods were marked in red. Banks denied loans to anyone in redlined areas.',
+   extra:'Consequence: ~2/3 of wealth comes from homeownership. Redlining blocked Black families from the primary wealth-building mechanism for decades. Shaped schools, neighbourhoods, job access, and property values for generations.'},
+  {id:20,emoji:'📈',cat:'wealth',sz:'md',
+   term:'Exponential Wealth Compounding',
+   def:'Inequality is NOT linear — it is EXPONENTIAL. $100 invested in 1863 at ~7% annual return = $3.5 million today. A head start from 1865 translates into a massive, self-amplifying gap 160 years later.',
+   extra:'Critical insight: even if income inequality were fixed today, accumulated wealth inequality would persist for generations because of compounding. You cannot correct exponential gaps with linear policies.'},
+  {id:21,emoji:'🎓',cat:'wealth',sz:'md',
+   term:'The Education Paradox',
+   def:'Common belief: a college degree closes the racial wealth gap.\nReality: white graduates → wealth INCREASES after graduation. Black graduates → wealth DECREASES.\nWhy? White graduates rely on family financial networks. Black graduates often take on debt to support family instead.',
+   extra:'Core lesson: education raises income but does NOT automatically transfer accumulated wealth. Income and wealth are fundamentally different. Meritocracy cannot close a structural gap.'},
+  {id:22,emoji:'🏦',cat:'wealth',sz:'md',
+   term:'Subprime Lending Crisis',
+   def:'Black borrowers were more likely to receive subprime loans even when qualified for better rates. Banks actively targeted Black churches to market risky products. 2008 Financial Crisis: Black communities lost 53% of their wealth. Government bailouts rescued financial institutions — NOT individual families.',
+   extra:'Wells Fargo paid $175m in a discriminatory lending lawsuit — but communities were never made whole. Each financial crisis disproportionately erased Black wealth while white wealth was protected or recovered faster.'},
+
+  // CULTURE & SOCIAL CHANGE
+  {id:23,emoji:'🕶️',cat:'change',sz:'md',
+   term:'Culture',
+   def:'The set of ways of thinking, feeling, and acting shared by a society — the "glasses we use to understand the world." Has cognitive functions (how we interpret reality) and axiological functions (what we value).',
+   extra:'Key principle: culture is SOCIALLY CONSTRUCTED, not natural or universal. What seems normal or inevitable in one culture is a specific historical and social product.'},
+  {id:24,emoji:'🔄',cat:'change',sz:'md',
+   term:'Three Dimensions of Social Change',
+   def:'For real social change, all three dimensions must shift simultaneously:\n1. Techno-economic: What CAN be done?\n2. Sociopolitical: What do norms and regulations ALLOW?\n3. Cultural: What is GOOD or accepted?',
+   extra:'Most reforms fail because they address only one or two dimensions. Technology alone does not change society. Rules alone do not change behaviour. Culture alone does not change power structures.'},
+  {id:25,emoji:'⚔️',cat:'change',sz:'sm',
+   term:'Difficulty of Social Change (Machiavelli)',
+   def:'"There is no more delicate matter to take in hand, nor more dangerous to conduct, nor more doubtful in its success, than the creation of a new order." (1532)',
+   extra:'Those who benefit from the old order resist fiercely. Those who would benefit from the new order defend it only lukewarmly — because they don\'t yet believe in it. Asymmetric resistance is the core obstacle to reform.'},
+  {id:26,emoji:'💧',cat:'change',sz:'md',
+   term:'Liquid Modernity (Zygmunt Bauman)',
+   def:'Modern life characterised by no permanent bonds — only temporary connections tied loosely and quickly untied. Ongoing instability in relationships, identities, and social structures.',
+   extra:'Implication for racism: in liquid modernity, people desperately seek solid identities and belonging — making them vulnerable to exclusionary ideologies that offer clear in-group/out-group boundaries.'},
+  {id:27,emoji:'💔',cat:'change',sz:'md',
+   term:'Corrosion of Character (Richard Sennett)',
+   def:'Modern capitalism radiates indifference by asking "Who needs me?" Winner-take-all markets, absence of trust in organisations, and "reengineering" that treats people as disposable all diminish the sense of mattering as a person.',
+   extra:'Result: loss of meaning, community, and stable identity. People search for belonging in group membership, consumption patterns, and exclusionary movements. Connects economic alienation to racism and populism.'},
+
+  // RESISTANCE & SOLUTIONS
+  {id:28,emoji:'✊',cat:'resist',sz:'lg',
+   term:'Anti-Racism Movement',
+   def:'A salient social movement in response to mediatised racist events, generating unprecedented awareness of systemic oppression. The globalisation of racism has its antithesis in the globalisation of anti-racism — appealing to universal calls for justice.',
+   extra:'Example: Black Lives Matter received worldwide support with unprecedented symbolic actions across platforms. UN Convention on Elimination of All Forms of Racial Discrimination provides universal legal consensus.'},
+  {id:29,emoji:'🤝',cat:'resist',sz:'lg',
+   term:'Reparations',
+   def:'Financial compensation to descendants of enslaved people as redress for documented, deliberate policy harms. Core argument: the racial wealth gap is NOT the result of personal choices or cultural differences — it is the DIRECT OUTCOME of government policy (land denial, redlining, subprime exploitation).',
+   extra:'For: only direct policy can correct a gap created by policy. Normal market forces will NOT close a 300-year head start.\nAgainst: complexity of eligibility and fiscal cost.\n"Each policy made the next gap harder to close."'},
+  {id:30,emoji:'🔎',cat:'resist',sz:'md',
+   term:'"Poshness Tests" — Hidden Meritocracy',
+   def:'Elite firms (law, accountancy, finance) use subtle "soft skills" assessments — accent, mannerisms, style — as proxies for talent. 70% of jobs in elite UK firms went to private school graduates (only 11% of population).',
+   extra:'Mechanism: hidden classism and racism operate behind a meritocratic façade. Cultural capital (how you speak, dress, behave) signals class and race — and is systematically rewarded, making discrimination invisible and deniable.'},
+];
+
+const catName={
+  hist:'Race & History',power:'Power & Structures',forms:'Forms of Racism',
+  wealth:'Racial Wealth Gap',change:'Culture & Social Change',resist:'Resistance & Solutions'
+};
+
+let deck=[...cards],idx=0,knownIds=new Set(),againIds=new Set(),revealed=false;
+
+function setMode(m){
+  document.getElementById('fc-view').classList.toggle('on',m==='fc');
+  document.getElementById('pin-view').classList.toggle('on',m==='pin');
+  document.getElementById('btn-fc').classList.toggle('active',m==='fc');
+  document.getElementById('btn-pin').classList.toggle('active',m==='pin');
+  if(m==='pin') buildPin();
+}
+
+function render(){
+  const done=document.getElementById('done-screen'),box=document.getElementById('card-box'),actRow=document.getElementById('action-row');
+  if(deck.length===0){
+    box.style.display='none';actRow.classList.remove('show');done.classList.add('show');
+    const k=knownIds.size,a=againIds.size;
+    document.getElementById('done-msg').textContent=`You knew ${k} card${k!==1?'s':''} and are still studying ${a}. `+(a===0?'Perfect score! 🏆':'Keep reviewing the marked ones!');
+    updateProgress();return;
+  }
+  done.classList.remove('show');box.style.display='';actRow.classList.remove('show');revealed=false;
+  const c=deck[idx];
+  document.getElementById('card-front').innerHTML=`
+    <div class="c-emoji">${c.emoji}</div>
+    <span class="c-cat ${c.cat}">${catName[c.cat]}</span>
+    <div class="c-term">${c.term}</div>
+    <div class="c-hint">👆 Click to reveal definition</div>`;
+  document.getElementById('card-back').className='card-back';
+  document.getElementById('card-back').innerHTML=`
+    <div class="b-header">
+      <span class="b-emoji">${c.emoji}</span>
+      <div><span class="b-cat ${c.cat}">${catName[c.cat]}</span><div class="b-term">${c.term}</div></div>
+    </div>
+    <div class="divider"></div>
+    <div class="b-def">${c.def.replace(/\n/g,'<br>')}</div>
+    ${c.extra?`<div class="b-extra">${c.extra}</div>`:''}`;
+  document.getElementById('card-box').className='card-box '+c.cat;
+  updateProgress();
+}
+
+function updateProgress(){
+  const total=cards.length,done=knownIds.size;
+  document.getElementById('prog-text').textContent=deck.length>0?`Card ${idx+1} of ${deck.length} remaining`:'Done!';
+  document.getElementById('prog-fill').style.width=(done/total*100)+'%';
+  document.getElementById('s-know').textContent=knownIds.size;
+  document.getElementById('s-again').textContent=againIds.size;
+  document.getElementById('s-left').textContent=deck.length;
+}
+
+function flipCard(){
+  if(deck.length===0)return;
+  if(!revealed){revealed=true;document.getElementById('card-back').classList.add('show');document.getElementById('action-row').classList.add('show');}
+  else{revealed=false;document.getElementById('card-back').classList.remove('show');document.getElementById('action-row').classList.remove('show');}
+}
+
+function markKnow(){const c=deck[idx];knownIds.add(c.id);againIds.delete(c.id);deck.splice(idx,1);if(idx>=deck.length&&deck.length>0)idx=0;render();}
+function markAgain(){const c=deck[idx];againIds.add(c.id);deck.splice(idx,1);deck.push(c);if(idx>=deck.length)idx=0;render();}
+function nextCard(){if(deck.length===0)return;idx=(idx+1)%deck.length;render();}
+function prevCard(){if(deck.length===0)return;idx=(idx-1+deck.length)%deck.length;render();}
+function shuffle(){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}idx=0;render();}
+function restart(){deck=[...cards];knownIds.clear();againIds.clear();idx=0;document.getElementById('done-screen').classList.remove('show');document.getElementById('card-box').style.display='';render();}
+
+function buildPin(){
+  const grid=document.getElementById('pin-grid');grid.innerHTML='';
+  const order={lg:0,md:1,sm:2};
+  [...cards].sort((a,b)=>order[a.sz]-order[b.sz]).forEach(c=>{
+    const p=document.createElement('div');p.className=`pin sz-${c.sz} ${c.cat}`;
+    p.innerHTML=`<div class="pin-body"><span class="p-cat ${c.cat}">${catName[c.cat]}</span><span class="p-emoji">${c.emoji}</span><div class="p-term">${c.term}</div><div class="p-def">${c.def.replace(/\n/g,'<br>')}</div>${c.extra?`<div class="p-extra">${c.extra}</div>`:''}</div>`;
+    grid.appendChild(p);
+  });
+}
+
+render();
+</script>
+</body>
+</html>

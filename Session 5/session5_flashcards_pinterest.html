@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session 5 — Platform Capitalism & Digital Innovation · Flashcards</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f0f8;
+      --card-bg: #ffffff;
+      --shadow: 0 2px 16px rgba(60,40,80,0.09);
+      --shadow-hover: 0 8px 32px rgba(60,40,80,0.18);
+
+      --violet:     #e0d4f5;
+      --violet-text:#4a2a7a;
+      --rose:       #f5d4e0;
+      --rose-text:  #7a2a4a;
+      --sky:        #d4e8f5;
+      --sky-text:   #1a4a6a;
+      --sage:       #d4f0e0;
+      --sage-text:  #1a5a38;
+      --amber:      #f5ead4;
+      --amber-text: #6a4a1a;
+      --coral:      #f5ddd4;
+      --coral-text: #7a3a2a;
+      --slate:      #d4dce8;
+      --slate-text: #2a3a5a;
+      --mint:       #d4f0ec;
+      --mint-text:  #1a5a52;
+      --blush:      #f5d4ee;
+      --blush-text: #6a1a5a;
+      --gold:       #f5f0d4;
+      --gold-text:  #6a5a1a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      font-family: 'Inter', sans-serif;
+      color: #1e1828;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      text-align: center;
+      padding: 52px 24px 36px;
+      background: linear-gradient(135deg, #f4f0f8 0%, #e8dff5 100%);
+      border-bottom: 1px solid rgba(120,80,180,0.15);
+    }
+    header .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #7a5a9c;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 5vw, 46px);
+      font-weight: 700;
+      color: #1a0e2a;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    header h1 em { font-style: italic; color: #6a3a9a; }
+    header p {
+      font-size: 14px;
+      color: #6a5a7a;
+      max-width: 540px;
+      margin: 0 auto 22px;
+      line-height: 1.6;
+    }
+
+    /* ── FILTER CHIPS ── */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 24px 10px;
+    }
+    .chip {
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1.5px solid rgba(100,60,160,0.22);
+      background: white;
+      color: #4a3a6a;
+      transition: all 0.2s;
+    }
+    .chip:hover, .chip.active {
+      background: #2a1a4a;
+      color: white;
+      border-color: #2a1a4a;
+    }
+
+    .stats {
+      text-align: center;
+      font-size: 12px;
+      color: #8a7a9a;
+      padding: 8px 24px 28px;
+      letter-spacing: 0.04em;
+    }
+    .stats span { color: #4a3a6a; font-weight: 600; }
+
+    /* ── MASONRY GRID ── */
+    .board {
+      column-count: 4;
+      column-gap: 18px;
+      padding: 0 24px 60px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    @media (max-width: 1200px) { .board { column-count: 3; } }
+    @media (max-width: 860px)  { .board { column-count: 2; } }
+    @media (max-width: 540px)  { .board { column-count: 1; } }
+
+    /* ── CARD ── */
+    .card {
+      break-inside: avoid;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+      position: relative;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .card.hidden { display: none; }
+
+    .card-band { height: 6px; width: 100%; }
+    .card-body { padding: 18px 20px 20px; }
+
+    .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      font-size: 11px; font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-bottom: 12px;
+      margin-left: 6px;
+    }
+    .concept {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px; font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      color: #0e0818;
+    }
+    .author {
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #8a7a9a;
+      margin-bottom: 10px;
+      font-style: italic;
+    }
+    .definition {
+      font-size: 13px;
+      line-height: 1.65;
+      color: #2a1e3a;
+    }
+    .formula {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(80,40,140,0.05);
+      font-size: 12.5px;
+      font-style: italic;
+      line-height: 1.55;
+      color: #3a2a5a;
+      border-left: 3px solid rgba(80,40,140,0.18);
+    }
+    .vs-table {
+      margin-top: 12px;
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+    .vs-table th {
+      padding: 5px 8px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #6a5a8a;
+      border-bottom: 1px solid rgba(80,40,140,0.1);
+    }
+    .vs-table td {
+      padding: 5px 8px;
+      vertical-align: top;
+      color: #2a1e3a;
+      border-bottom: 1px solid rgba(80,40,140,0.05);
+    }
+    .vs-table tr:last-child td { border-bottom: none; }
+
+    .pill-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .pill {
+      padding: 4px 10px;
+      border-radius: 100px;
+      font-size: 11.5px;
+      font-weight: 500;
+      background: rgba(80,40,140,0.07);
+      color: #2a1e3a;
+    }
+    .likelihood {
+      position: absolute;
+      top: 16px; right: 16px;
+      font-size: 10px;
+      color: #9a7ac8;
+      letter-spacing: 1px;
+    }
+
+    /* ── COLOUR THEMES ── */
+    .theme-platform .card-band { background: linear-gradient(90deg, #8858d0, #c0a0f0); }
+    .theme-platform .rank { background: var(--violet); color: var(--violet-text); }
+    .theme-platform .tag  { background: var(--violet); color: var(--violet-text); }
+
+    .theme-labor .card-band { background: linear-gradient(90deg, #d05878, #f0a0b8); }
+    .theme-labor .rank { background: var(--rose); color: var(--rose-text); }
+    .theme-labor .tag  { background: var(--rose); color: var(--rose-text); }
+
+    .theme-algo .card-band { background: linear-gradient(90deg, #3888c8, #80c0f0); }
+    .theme-algo .rank { background: var(--sky); color: var(--sky-text); }
+    .theme-algo .tag  { background: var(--sky); color: var(--sky-text); }
+
+    .theme-social .card-band { background: linear-gradient(90deg, #38a870, #80e0b0); }
+    .theme-social .rank { background: var(--sage); color: var(--sage-text); }
+    .theme-social .tag  { background: var(--sage); color: var(--sage-text); }
+
+    .theme-theory .card-band { background: linear-gradient(90deg, #c88038, #f0c080); }
+    .theme-theory .rank { background: var(--amber); color: var(--amber-text); }
+    .theme-theory .tag  { background: var(--amber); color: var(--amber-text); }
+
+    .theme-policy .card-band { background: linear-gradient(90deg, #38a898, #80e0d8); }
+    .theme-policy .rank { background: var(--mint); color: var(--mint-text); }
+    .theme-policy .tag  { background: var(--mint); color: var(--mint-text); }
+
+    .theme-media .card-band { background: linear-gradient(90deg, #b838a8, #e880d8); }
+    .theme-media .rank { background: var(--blush); color: var(--blush-text); }
+    .theme-media .tag  { background: var(--blush); color: var(--blush-text); }
+
+    .theme-dark .card-band { background: linear-gradient(90deg, #484858, #8888a8); }
+    .theme-dark .rank { background: var(--slate); color: var(--slate-text); }
+    .theme-dark .tag  { background: var(--slate); color: var(--slate-text); }
+
+    .theme-coop .card-band { background: linear-gradient(90deg, #58a838, #a0d880); }
+    .theme-coop .rank { background: var(--sage); color: var(--sage-text); }
+    .theme-coop .tag  { background: var(--sage); color: var(--sage-text); }
+
+    .theme-future .card-band { background: linear-gradient(90deg, #c8a818, #f0d860); }
+    .theme-future .rank { background: var(--gold); color: var(--gold-text); }
+    .theme-future .tag  { background: var(--gold); color: var(--gold-text); }
+
+    footer {
+      text-align: center;
+      padding: 28px;
+      font-size: 12px;
+      color: #a090b8;
+      border-top: 1px solid rgba(120,80,180,0.12);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">ESADE · C8 · Session 5</div>
+  <h1>Platform Capitalism &amp;<br/><em>Digital Innovation</em></h1>
+  <p>45 flashcards ordered by exam likelihood — most critical concepts first. Filter by category to study specific themes.</p>
+</header>
+
+<div class="filters">
+  <button class="chip active" onclick="filterCards('all', event)">All (45)</button>
+  <button class="chip" onclick="filterCards('platform', event)">Platform Economy</button>
+  <button class="chip" onclick="filterCards('labor', event)">Precarious Labor</button>
+  <button class="chip" onclick="filterCards('algo', event)">Algorithms</button>
+  <button class="chip" onclick="filterCards('media', event)">Social Media</button>
+  <button class="chip" onclick="filterCards('theory', event)">Theory</button>
+  <button class="chip" onclick="filterCards('policy', event)">Policy</button>
+  <button class="chip" onclick="filterCards('coop', event)">Alternatives</button>
+  <button class="chip" onclick="filterCards('dark', event)">Dark Side</button>
+  <button class="chip" onclick="filterCards('future', event)">Future of Work</button>
+</div>
+<div class="stats">Showing <span id="count">45</span> of 45 cards · ordered by exam relevance</div>
+
+<main class="board" id="board">
+
+  <!-- ═══════════════════════ TIER 1 ★★★★★ ═══════════════════════ -->
+
+  <!-- 1. PLATFORM CAPITALISM -->
+  <div class="card theme-platform" data-cat="platform">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">1</span><span class="tag">Platform Economy</span></div>
+      <div class="concept">Platform Capitalism</div>
+      <div class="author">CIDOB (2025) · ESADE Session 5</div>
+      <div class="definition">A model of economic organisation in which <strong>digital platforms mediate transactions and labour</strong> between users. Revolutionises 21st-century societies by transforming industrial sectors, labour regimes, and democratic institutions, and by altering power relations among public, private, and social actors. Generates economic growth and job creation but simultaneously <strong>exacerbates inequalities and precariousness</strong>.</div>
+      <div class="formula">Key tension: platforms produce efficiency gains for consumers while systematically degrading working conditions and evading regulatory obligations for workers.</div>
+    </div>
+  </div>
+
+  <!-- 2. PRECARIOUS WORK -->
+  <div class="card theme-labor" data-cat="labor">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">2</span><span class="tag">Precarious Labor</span></div>
+      <div class="concept">Precarious Work</div>
+      <div class="author">Kalleberg &amp; Vallas (2018)</div>
+      <div class="definition">Work that is <strong>uncertain, unstable, and insecure</strong> in which <strong>employees bear the risks of work</strong> (as opposed to businesses or government) and receive limited social benefits and statutory protections. The defining feature: risk transfer from capital to labour.</div>
+      <div class="formula">"By precarious work is meant work that is uncertain, unstable, and insecure and in which employees bear the risks of work (as opposed to businesses or the government) and receive limited social benefits and statutory protections." — Kalleberg &amp; Vallas</div>
+      <div class="pill-list">
+        <span class="pill">No guaranteed income</span>
+        <span class="pill">No sick pay</span>
+        <span class="pill">No pension</span>
+        <span class="pill">Risk shifted to worker</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. GIG ECONOMY -->
+  <div class="card theme-platform" data-cat="platform">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">3</span><span class="tag">Platform Economy</span></div>
+      <div class="concept">Gig Economy</div>
+      <div class="author">BBC / IRS / ESADE Session 5</div>
+      <div class="definition">An economic system/labour market characterised by the prevalence of <strong>short-term contracts or freelance work</strong> as opposed to permanent jobs. Digital platforms connect individual service providers directly to customers for a fee, redefining workers as <strong>independent contractors</strong> who assume risks previously borne by firms.</div>
+      <table class="vs-table">
+        <tr><th>Source</th><th>Definition emphasis</th></tr>
+        <tr><td>BBC</td><td>Short-term contracts; absence of permanent employment</td></tr>
+        <tr><td>IRS</td><td>On-demand work facilitated through digital platforms (apps/websites)</td></tr>
+        <tr><td>Wikipedia</td><td>Freelance/side-employment connecting providers to customers</td></tr>
+      </table>
+      <div class="formula">The ubiquity of mobile devices fuelled gig economy growth, enabling platforms to use digital infrastructure as their organisational model.</div>
+    </div>
+  </div>
+
+  <!-- 4. CODE CEILING -->
+  <div class="card theme-algo" data-cat="algo">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">4</span><span class="tag">Algorithms</span></div>
+      <div class="concept">Code Ceiling</div>
+      <div class="author">Mike Walsh, HBR (2020)</div>
+      <div class="definition">A structural barrier to career advancement in AI-powered organisations. Unlike glass ceilings (which discriminate by gender/race), the code ceiling prevents advancement <strong>irrespective of demographic characteristics</strong> — because junior employees and freelancers are <strong>managed by algorithms, not humans</strong>, eliminating the mentorship networks and human visibility pathways that historically enabled upward mobility.</div>
+      <div class="formula">"There's a 'code ceiling' that prevents career advancement — irrespective of gender or race — because, in an AI-powered organisation, junior employees and freelancers rarely interact with other human co-workers. Instead, they are managed by algorithms." — Walsh</div>
+    </div>
+  </div>
+
+  <!-- 5. PRECARIATE -->
+  <div class="card theme-labor" data-cat="labor">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">5</span><span class="tag">Precarious Labor</span></div>
+      <div class="concept">Precariate</div>
+      <div class="author">Guy Standing (economist)</div>
+      <div class="definition">A portmanteau of <em>precarious</em> + <em>proletariat</em>: a new social class cultivated by digitalisation that exists without the predictability or security enjoyed by the previous generation of workers. Characterised by absence of a stable career narrative, lack of occupational identity, and chronic insecurity across multiple life domains.</div>
+      <div class="formula">Standing's proposed solution: <strong>Universal Basic Income (UBI)</strong> — since digitalisation cannot be reversed, a baseline income floor is required. Key obstacle: extraordinary political will needed. Evidence: Switzerland's UBI referendum failed.</div>
+    </div>
+  </div>
+
+  <!-- 6. DIGITAL FEUDALISM / RENTIER MODEL -->
+  <div class="card theme-platform" data-cat="platform">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">6</span><span class="tag">Platform Economy</span></div>
+      <div class="concept">Digital Feudalism / Rentier Model</div>
+      <div class="author">Guy Standing · FT Dark Side documentary</div>
+      <div class="definition">An analogy describing the power structure of platform capitalism: app companies act as <strong>feudal lords</strong>, owning the means of connecting supply and demand, profiting from every transaction, while bearing <strong>none of the physical costs of production</strong>. The worker owns the means of production (bike, car), pays for maintenance and insurance — yet the platform is a <strong>"pure rentier"</strong>, extracting value without contributing to physical labour.</div>
+      <div class="formula">"Today often within the app economy it's the worker who has the means of production and has responsibility for the costs of maintenance and the insurance, but the app is a pure rentier — and this is a form of feudalism." — Guy Standing</div>
+    </div>
+  </div>
+
+  <!-- 7. THREE-CLASS ALGORITHMIC SOCIETY -->
+  <div class="card theme-algo" data-cat="algo">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">7</span><span class="tag">Algorithms</span></div>
+      <div class="concept">Three-Class Algorithmic Society</div>
+      <div class="author">Mike Walsh, <em>The Algorithmic Leader</em></div>
+      <div class="definition">Walsh's model of stratification produced by AI and platform capitalism:</div>
+      <table class="vs-table">
+        <tr><th>Class</th><th>Description</th></tr>
+        <tr><td><strong>The Masses</strong></td><td>Work <em>for</em> algorithms — algorithmically managed, low-paid, low-advancement gig workers</td></tr>
+        <tr><td><strong>Professional Class</strong></td><td>Have skills to <em>design and train</em> algorithmic systems — privileged knowledge workers</td></tr>
+        <tr><td><strong>Ultra-Wealthy Aristocracy</strong></td><td><em>Own</em> the algorithmic platforms that run the world</td></tr>
+      </table>
+      <div class="formula">The K-shaped recovery: AI may cause top earners' fortunes to soar while everyone else's dive — rather than the historically typical "jobless recovery."</div>
+    </div>
+  </div>
+
+  <!-- 8. SURVEILLANCE CAPITALISM -->
+  <div class="card theme-media" data-cat="media">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">8</span><span class="tag">Social Media</span></div>
+      <div class="concept">Surveillance Capitalism</div>
+      <div class="author">Shoshana Zuboff (referenced) · ESADE Slides</div>
+      <div class="definition">The economic logic by which digital platforms <strong>harvest, analyse, and monetise user behavioural data</strong> for commercial and profit purposes. User activity (clicks, searches, purchases, location, social connections) becomes the raw material from which platforms derive predictions about future behaviour, sold to advertisers and other third parties. The user is not the customer — the user is the product.</div>
+      <div class="formula">Surveillance Capitalism → Filter Bubbles → Echo Chambers → Confirmation Bias → Affective Polarisation → Societal Fragmentation</div>
+    </div>
+  </div>
+
+  <!-- 9. FILTER BUBBLES & ECHO CHAMBERS -->
+  <div class="card theme-media" data-cat="media">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">9</span><span class="tag">Social Media</span></div>
+      <div class="concept">Filter Bubbles &amp; Echo Chambers</div>
+      <div class="author">ESADE Session 5 Slides</div>
+      <div class="definition"><strong>Filter Bubble:</strong> An algorithmically curated informational environment that shows users only content matching their existing preferences and behaviours, excluding divergent or challenging viewpoints. Created by platform optimisation for engagement, not truth.<br/><br/><strong>Echo Chamber:</strong> A social/informational environment where individuals are exposed only to opinions and information confirming pre-existing beliefs — through both self-selection AND algorithmic reinforcement. Amplifies existing views, silences dissent.</div>
+      <div class="formula">Both mechanisms are downstream of surveillance capitalism and feed into confirmation bias → affective polarisation.</div>
+    </div>
+  </div>
+
+  <!-- 10. EXCLUSIONARY INCLUSION -->
+  <div class="card theme-labor" data-cat="labor">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">10</span><span class="tag">Precarious Labor</span></div>
+      <div class="concept">Exclusionary Inclusion</div>
+      <div class="author">CIDOB (2025) · Pasetti, Milano, Soto Aliaga</div>
+      <div class="definition">A coined paradox describing the migrant experience in platform work: platform labour appears to be a path to economic integration — it provides income — but without social integration. Workers can earn money while remaining <strong>excluded from housing, banking, union protection, civic participation, and legal status</strong>. Economic access does not translate into social membership.</div>
+      <div class="formula">"Platform work appears to be a path to economic integration without social integration — a form of exclusionary inclusion." — CIDOB Briefing No. 67</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ TIER 2 ★★★★☆ ═══════════════════════ -->
+
+  <!-- 11. ALGORITHMIC MANAGEMENT -->
+  <div class="card theme-algo" data-cat="algo">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">11</span><span class="tag">Algorithms</span></div>
+      <div class="concept">Algorithmic Management</div>
+      <div class="author">Walsh (HBR) · CIDOB (2025)</div>
+      <div class="definition">A labour-management regime in which <strong>task assignment, performance monitoring, pay calculation, and disciplinary action are executed by proprietary algorithms</strong> rather than human managers. Workers are subject to constant surveillance with no meaningful avenue of appeal. The algorithm operates as a "black box" — opaque to workers, who cannot understand or contest the rules governing their income.</div>
+      <div class="formula">Examples: Meituan/Ele.me (China) — pay reduced for missed delivery deadlines; Amazon distribution centers — workers tracked to maintain "Amazon pace" (between walking and jogging).</div>
+    </div>
+  </div>
+
+  <!-- 12. BOGUS SELF-EMPLOYMENT -->
+  <div class="card theme-labor" data-cat="labor">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">12</span><span class="tag">Precarious Labor</span></div>
+      <div class="concept">Bogus Self-Employment</div>
+      <div class="author">Platform labor law · CIDOB (2025)</div>
+      <div class="definition">The systematic <strong>misclassification of platform workers as independent contractors</strong> (self-employed) when they functionally operate as employees — subject to platform-set prices, mandatory availability windows, performance monitoring, and algorithm-controlled task assignment. The misclassification is deliberate: it allows platforms to avoid minimum wage obligations, sick pay, holiday pay, pension contributions, and employer liability for accidents.</div>
+      <div class="formula">Legal challenge (UK): London Employment Tribunal ruled Uber drivers meet the definition of "worker" (a category distinct from employee AND self-employed) — entitled to minimum wage and holiday pay.</div>
+    </div>
+  </div>
+
+  <!-- 13. DIGITAL PROLETARIAT -->
+  <div class="card theme-labor" data-cat="labor">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">13</span><span class="tag">Precarious Labor</span></div>
+      <div class="concept">Digital Proletariat</div>
+      <div class="author">CIDOB (2025)</div>
+      <div class="definition">A new urban labour class produced by platform capitalism: <strong>omnipresent in the urban landscape</strong> (couriers, riders, delivery workers on bikes and motorcycles) but often <strong>invisible to institutions</strong> as a formal labour force. Left in legal limbo without stable contracts, often without union representation, competing for each task assigned by a mobile app. Predominantly migrant in composition (≈70% of urban gig workforce globally).</div>
+    </div>
+  </div>
+
+  <!-- 14. AFFECTIVE POLARISATION -->
+  <div class="card theme-media" data-cat="media">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">14</span><span class="tag">Social Media</span></div>
+      <div class="concept">Affective Polarisation</div>
+      <div class="author">Political psychology · ESADE Slides</div>
+      <div class="definition">The increasing tendency for people to <strong>dislike and distrust those from the opposing side of the political spectrum</strong> — driven not primarily by policy disagreement (ideological polarisation) but by <strong>emotional hostility</strong>. Distinguished from ideological polarisation: it is possible to be affectively polarised without significant policy divergence. Amplified by filter bubbles and echo chambers that increase exposure to negative outgroup content.</div>
+    </div>
+  </div>
+
+  <!-- 15. SEGMENTED INTEGRATION -->
+  <div class="card theme-labor" data-cat="labor">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">15</span><span class="tag">Precarious Labor</span></div>
+      <div class="concept">Segmented Integration</div>
+      <div class="author">CIDOB (2025)</div>
+      <div class="definition">The form of labour market incorporation produced by platform work for migrant workers: access to income without guaranteed <strong>social rights, legal stability, or institutional recognition</strong>. Partial inclusion translates into persistent social exclusion. Migrants are incorporated into the labour market through platforms but remain outside systems of social protection, housing, banking, and civic life.</div>
+    </div>
+  </div>
+
+  <!-- 16. RENTED ACCOUNTS -->
+  <div class="card theme-labor" data-cat="labor">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">16</span><span class="tag">Precarious Labor</span></div>
+      <div class="concept">Rented Accounts</div>
+      <div class="author">CIDOB (2025) · empirical finding</div>
+      <div class="definition">A widespread practice among migrant workers in irregular situations: accessing digital platforms using <strong>profiles registered in the names of third parties</strong> who do hold legal status. Workers surrender <strong>up to 30% of their earnings</strong> to the account holder — described as a "mafia-style exploitation fee." Creates layered precarity: workers bear all physical risk while remaining doubly excluded from legal protection and income.</div>
+      <div class="formula">Exposes workers to: greater dependency on account owner, legal vulnerability (fraud accusations), inability to build platform reputation, no recourse to dispute resolution.</div>
+    </div>
+  </div>
+
+  <!-- 17. BRIDLED LABOR -->
+  <div class="card theme-labor" data-cat="labor">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">17</span><span class="tag">Precarious Labor</span></div>
+      <div class="concept">Bridled Labor</div>
+      <div class="author">Yann Moulier-Boutang · CIDOB (2025)</div>
+      <div class="definition">Forms of employment that are <strong>not fully free</strong> — where workers are trapped in labour relations that allow subsistence but deny fundamental rights. The concept captures the intersection between the <strong>extreme flexibility of the platform labour market</strong> (workers can choose hours) and the <strong>rigidity of immigration regimes</strong> (irregular status blocks exit options). Workers cannot easily refuse, leave, or organise, even when conditions are exploitative.</div>
+    </div>
+  </div>
+
+  <!-- 18. TEMPORARINESS TRAP -->
+  <div class="card theme-labor" data-cat="labor">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">18</span><span class="tag">Precarious Labor</span></div>
+      <div class="concept">Temporariness Trap</div>
+      <div class="author">CIDOB (2025)</div>
+      <div class="definition">Platform work is perceived by migrant workers as a <strong>stopgap solution</strong> while waiting to regularise immigration status — but ends up being <strong>extended indefinitely</strong>. Expectations of regularisation are systematically frustrated. The trap: the income provided by platform work reduces urgency to find formal employment pathways, while the lack of formal status prevents access to better work, creating a self-reinforcing cycle of precarity.</div>
+    </div>
+  </div>
+
+  <!-- 19. TECHNOLOGICAL DETERMINISM (RODRIK) -->
+  <div class="card theme-dark" data-cat="dark">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">19</span><span class="tag">Dark Side</span></div>
+      <div class="concept">Technological Determinism</div>
+      <div class="author">Dani Rodrik (El País interview) · ESADE Slides</div>
+      <div class="definition">The view that <strong>technology drives social change in an autonomous, inevitable, and uncontrollable way</strong> — that technological developments "fall out of the sky" and society has no agency in shaping them. Rodrik explicitly rejects this position.<br/><br/>The course frames the key question: <strong>Is AI a process or a project?</strong> — an unstoppable natural phenomenon, or a deliberate social construction that can be shaped by political choice?</div>
+      <div class="formula">"We must not make the same mistake we made with globalisation... I think we are going to make the same mistake with AI by saying it's something we can't control... it is also in our hands to shape and regulate AI." — Rodrik</div>
+    </div>
+  </div>
+
+  <!-- 20. K-SHAPED RECOVERY -->
+  <div class="card theme-algo" data-cat="algo">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">20</span><span class="tag">Algorithms</span></div>
+      <div class="concept">K-Shaped Recovery</div>
+      <div class="author">Mike Walsh, HBR (2020)</div>
+      <div class="definition">An economic recovery pattern in which those at the top of the income distribution see their fortunes <strong>soar</strong> (the upper arm of the K) while everyone else sees their fortunes <strong>dive</strong> (the lower arm). Walsh argues that AI and automation may produce this pattern in the post-COVID economy — structurally different from the historically typical "jobless recovery" where unemployment rises broadly before recovering.</div>
+      <div class="formula">Mechanism: AI enables the professional/ownership class to leverage machine intelligence, multiplying productivity gains, while algorithmically managed workers remain trapped in low-advancement, low-pay work.</div>
+    </div>
+  </div>
+
+  <!-- 21. ALGORITHMIC INEQUALITY TRAP -->
+  <div class="card theme-algo" data-cat="algo">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">21</span><span class="tag">Algorithms</span></div>
+      <div class="concept">Algorithmic Inequality Trap / Digital Poorhouse</div>
+      <div class="author">Mike Walsh, HBR (2020)</div>
+      <div class="definition">A self-reinforcing cycle where once a worker enters algorithmically managed gig work, <strong>other algorithms compound their disadvantage</strong>: access to welfare benefits, lending, insurance, healthcare, and even custodial decisions may be determined by automated systems that penalise irregular income and work patterns — the very characteristics of gig work. Walsh calls this a <strong>"digital poorhouse."</strong></div>
+      <div class="formula">"Think of it as a digital poorhouse." — Walsh<br/><br/>Vivid illustration: Amazon contract drivers in Chicago hung smartphones in trees near distribution centres, believing proximity to the device would help them game the work-allocation algorithm.</div>
+    </div>
+  </div>
+
+  <!-- 22. CONFIRMATION BIAS -->
+  <div class="card theme-media" data-cat="media">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">22</span><span class="tag">Social Media</span></div>
+      <div class="concept">Confirmation Bias</div>
+      <div class="author">Cognitive psychology · ESADE Slides</div>
+      <div class="definition">The cognitive tendency to <strong>search for, interpret, favour, and recall information in a way that confirms one's pre-existing beliefs</strong>, while giving disproportionately less consideration to alternative possibilities. In the context of social media and the platform economy, confirmation bias is systematically amplified by algorithmic curation (filter bubbles and echo chambers), which create information environments that reinforce existing beliefs rather than challenge them.</div>
+    </div>
+  </div>
+
+  <!-- 23. CONSEQUENCES OF PRECARIOUS WORK -->
+  <div class="card theme-theory" data-cat="theory">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">23</span><span class="tag">Theory</span></div>
+      <div class="concept">Five Consequences of Precarious Work</div>
+      <div class="author">ESADE Session 5 Slides · sociological synthesis</div>
+      <div class="definition">Systematic social effects of precarity:</div>
+      <div class="pill-list">
+        <span class="pill">1. Individual health &amp; well-being: mental stress, physical illness, educational uncertainty</span>
+        <span class="pill">2. Transition to adulthood: delayed partnership, marriage, family formation</span>
+        <span class="pill">3. Social life: community disintegration, declining cohesion</span>
+        <span class="pill">4. Psychological: anxiety, anger, anomie, alienation</span>
+        <span class="pill">5. Institutional legitimacy: erosion of post-WWII labour gains; declining trust in institutions</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 24. SOCIAL IMPACT FRAMEWORK (3 ZONES) -->
+  <div class="card theme-theory" data-cat="theory">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">24</span><span class="tag">Theory</span></div>
+      <div class="concept">Social Impact Framework: Three Zones</div>
+      <div class="author">ESADE Session 5 Slides</div>
+      <div class="definition">A 3×3 matrix mapping social impact across three domains and three zones:</div>
+      <table class="vs-table">
+        <tr><th>Zone</th><th>Techno-Economic</th><th>Socio-Political</th><th>Culture</th></tr>
+        <tr><td><strong>Integration</strong></td><td>Steady Job</td><td>Solid Social Relations</td><td>Meaningful Existence</td></tr>
+        <tr><td><strong>Vulnerability</strong></td><td>Precarious Job</td><td>Fragile Social Relations</td><td>Fragile Convictions</td></tr>
+        <tr><td><strong>Exclusion</strong></td><td>Excluded from Labour Market</td><td>Social Isolation</td><td>Insignificant Existence</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 25. CORROSION OF CHARACTER -->
+  <div class="card theme-theory" data-cat="theory">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">25</span><span class="tag">Theory</span></div>
+      <div class="concept">Corrosion of Character</div>
+      <div class="author">Richard Sennett (1998)</div>
+      <div class="definition">Sennett's thesis that <strong>precarious, fragmented, short-term work makes it structurally impossible to construct a coherent, rational life narrative or career identity</strong> in post-industrial societies. The specific qualities that require long-term commitment — loyalty, mutual obligation, sustained purpose — are corroded by constant job insecurity, project-based employment, and the demand for perpetual flexibility. The inability to build narrative coherence corrodes personal character itself.</div>
+    </div>
+  </div>
+
+  <!-- 26. ONTOLOGICAL INSECURITY -->
+  <div class="card theme-theory" data-cat="theory">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">26</span><span class="tag">Theory</span></div>
+      <div class="concept">Ontological Insecurity</div>
+      <div class="author">Anthony Giddens (1991)</div>
+      <div class="definition">A defining feature of late modernity: actors grow increasingly aware of the <strong>arbitrary and conditional nature of the rituals, identities, and social structures</strong> they inhabit. The taken-for-granted background of stable roles, predictable institutions, and reliable life scripts dissolves — producing a chronic sense of existential uncertainty. Outcome of <strong>reflexive modernisation</strong>: the process by which modernity's own practices are increasingly subjected to critical revision, destabilising their apparent solidity.</div>
+    </div>
+  </div>
+
+  <!-- 27. CAMBRIDGE ANALYTICA -->
+  <div class="card theme-media" data-cat="media">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">27</span><span class="tag">Social Media</span></div>
+      <div class="concept">Cambridge Analytica Case</div>
+      <div class="author">2016 · ESADE Slides · Harari</div>
+      <div class="definition">A political data firm that <strong>harvested Facebook user data without consent</strong> to build psychographic profiles of millions of voters, then used micro-targeted advertising to influence the 2016 US presidential election and the Brexit referendum. The case demonstrates surveillance capitalism's application to political manipulation: the same data infrastructure used to sell products can be used to alter democratic outcomes.</div>
+      <div class="formula">Harari: "Once somebody gains the technological ability to hack and manipulate the human heart, democratic politics will mutate into an emotional puppet show."</div>
+    </div>
+  </div>
+
+  <!-- 28. LOSS-LEADING BUSINESS MODEL -->
+  <div class="card theme-platform" data-cat="platform">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">28</span><span class="tag">Platform Economy</span></div>
+      <div class="concept">Loss-Leading Business Model</div>
+      <div class="author">Guy Standing · FT Dark Side documentary</div>
+      <div class="definition">Platform companies deliberately underprice services below cost, relying on <strong>venture capital financing</strong> (without having to go public and face profit demands) to sustain operating losses. The strategic goal: drive out competitors that cannot match subsidised prices → establish monopolistic or oligopolistic market position → then raise prices. The model is subsidised simultaneously by investors AND by workers accepting sub-standard pay.</div>
+      <div class="formula">"The jury is still out on whether this is true innovation or just a loss-leading model currently being subsidised by investors and workers." — FT documentary</div>
+    </div>
+  </div>
+
+  <!-- 29. RESERVE ARMY OF LABOR (PLATFORM VERSION) -->
+  <div class="card theme-platform" data-cat="platform">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">29</span><span class="tag">Platform Economy</span></div>
+      <div class="concept">Reserve Army of Labor (Platform Version)</div>
+      <div class="author">CIDOB (2025) · Marx adapted</div>
+      <div class="definition">Platforms deliberately <strong>maintain a workforce that exceeds real demand</strong>, passing market fluctuations directly onto workers. This is not incidental but structural: it allows platforms to maintain a surplus labour pool without accepting legal or contractual responsibilities. When platforms are required to hire workers directly (accounting for waiting time), the number of visible couriers in the urban environment <strong>decreases accordingly</strong> — revealing that the oversized workforce was a product of externalised costs.</div>
+    </div>
+  </div>
+
+  <!-- 30. COOPERATIVE ALTERNATIVES — THREE PILLARS -->
+  <div class="card theme-coop" data-cat="coop">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">30</span><span class="tag">Alternatives</span></div>
+      <div class="concept">Cooperative Model: Three Pillars</div>
+      <div class="author">CIDOB (2025) · Mensakas, Les Mercedes, Som Ecologística</div>
+      <div class="definition">The defining characteristics distinguishing platform cooperatives from conventional platforms:</div>
+      <div class="pill-list">
+        <span class="pill">1. Democratic Ownership — horizontal structures; decisions based on worker &amp; community well-being, not algorithmic governance</span>
+        <span class="pill">2. Fair Working Conditions — workers as employees (not bogus self-employed); social security; sick leave; paid holidays</span>
+        <span class="pill">3. Socio-Environmental Commitment — zero-emission operations; embedded in local economy; collaborating with local businesses</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ TIER 3 ★★★☆☆ ═══════════════════════ -->
+
+  <!-- 31. GAFAM -->
+  <div class="card theme-platform" data-cat="platform">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">31</span><span class="tag">Platform Economy</span></div>
+      <div class="concept">GAFAM</div>
+      <div class="author">CIDOB (2025) · INCA project</div>
+      <div class="definition">Acronym for the dominant digital platform corporations: <strong>G</strong>oogle, <strong>A</strong>pple, <strong>F</strong>acebook (Meta), <strong>A</strong>mazon, <strong>M</strong>icrosoft. Studied in the INCA research project (Horizon Europe, Grant 101061653) specifically for their impact on urban life and democratic governance. GAFAM's market power, data dominance, and infrastructure control give them structural influence over political, economic, and social systems.</div>
+    </div>
+  </div>
+
+  <!-- 32. RIDER LAW — SPAIN -->
+  <div class="card theme-policy" data-cat="policy">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">32</span><span class="tag">Policy</span></div>
+      <div class="concept">Rider Law (Spain) &amp; EU Directive</div>
+      <div class="author">Spain Royal Decree-Law 9/2021 · EU Directive 2024/2831</div>
+      <div class="definition">Two key regulatory instruments targeting platform work:</div>
+      <div class="formula"><strong>Royal Decree-Law 9/2021 ("Rider Law"):</strong> Spanish law incorporating <strong>algorithmic transparency clauses</strong> — platforms must inform worker representatives of the rules of algorithms affecting working conditions. Presumption of employee status for platform couriers.<br/><br/><strong>EU Directive 2024/2831:</strong> Aimed at improving working conditions in platform work across all EU member states. Establishes rebuttable presumption of employment relationship.</div>
+    </div>
+  </div>
+
+  <!-- 33. ATTENTION ECONOMY -->
+  <div class="card theme-media" data-cat="media">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">33</span><span class="tag">Social Media</span></div>
+      <div class="concept">Attention Economy</div>
+      <div class="author">ESADE Slides · Herbert Simon (origin)</div>
+      <div class="definition">An economic model in which <strong>human attention is treated as a scarce resource to be captured, retained, and sold</strong>. Digital platforms compete to maximise time-on-site and engagement metrics, then monetise this captured attention through advertising. The structural logic: platforms are not optimised for user well-being but for attention capture — producing information overload, addiction, and mental health consequences (higher anxiety, depression, appearance pressure) as externalities.</div>
+    </div>
+  </div>
+
+  <!-- 34. BOURDIEU ON PRECARITY AND COLLECTIVE ACTION -->
+  <div class="card theme-theory" data-cat="theory">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">34</span><span class="tag">Theory</span></div>
+      <div class="concept">Precarity and Collective Action</div>
+      <div class="author">Pierre Bourdieu (1998)</div>
+      <div class="definition">Bourdieu's argument that labour market uncertainty structurally undermines the capacity for collective resistance: by making the entire future uncertain, precarity prevents the <strong>rational anticipation</strong> necessary for organised political action.</div>
+      <div class="formula">"Casualization profoundly affects the person who suffers it: by making the whole future uncertain, it prevents all rational anticipation and, in particular, the basic belief and hope in the future that one needs in order to rebel, especially collectively, against present conditions, even the most intolerable." — Bourdieu, 1998, p. 82</div>
+    </div>
+  </div>
+
+  <!-- 35. BUTLER ON PRECARITY AS STRUCTURAL NORM -->
+  <div class="card theme-theory" data-cat="theory">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">35</span><span class="tag">Theory</span></div>
+      <div class="concept">Precarity as New Regulatory Form</div>
+      <div class="author">Judith Butler (2015)</div>
+      <div class="definition">Butler's intervention against treating precarity as a temporary crisis or aberration: precarious economic conditions are <strong>"not a passing or episodic condition, but a new form of regulation that distinguishes this historical time."</strong> Precarity is not an exception to the normal functioning of capitalism — it is its current operating mode. This reframing demands systemic responses, not crisis management.</div>
+    </div>
+  </div>
+
+  <!-- 36. BAUMAN ON PRECARITY -->
+  <div class="card theme-theory" data-cat="theory">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">36</span><span class="tag">Theory</span></div>
+      <div class="concept">Liquid Modernity &amp; Precarity</div>
+      <div class="author">Zygmunt Bauman (2000)</div>
+      <div class="definition">Bauman's concept of <strong>liquid modernity</strong> applied to work: the solid, stable institutional structures that undergirded industrial capitalism have dissolved, giving way to an era of chronic fluidity. Precariousness, instability, and vulnerability become <strong>"the most widespread (as well as the most painfully felt) feature of contemporary life conditions."</strong> The gig economy is liquid modernity's labour-market expression — no stable contracts, no lasting obligations, constant flux.</div>
+      <div class="formula">"Precariousness, instability, vulnerability is the most widespread (as well as the most painfully felt) feature of contemporary life conditions." — Bauman, 2000, pp. 160–161</div>
+    </div>
+  </div>
+
+  <!-- 37. WEF FUTURE OF JOBS — KEY DATA -->
+  <div class="card theme-future" data-cat="future">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">37</span><span class="tag">Future of Work</span></div>
+      <div class="concept">WEF Future of Jobs — Key Data</div>
+      <div class="author">World Economic Forum, Future of Jobs Report (2020)</div>
+      <div class="definition">By 2025: <strong>85 million jobs displaced</strong> by shift in human-machine division of labour; <strong>97 million new jobs</strong> to emerge.</div>
+      <table class="vs-table">
+        <tr><th>Growing Roles</th><th>Declining Roles</th></tr>
+        <tr><td>Data Analysts &amp; Scientists</td><td>Data Entry Clerks</td></tr>
+        <tr><td>AI &amp; ML Specialists</td><td>Administrative Secretaries</td></tr>
+        <tr><td>Digital Transformation Specialists</td><td>Accounting &amp; Payroll Clerks</td></tr>
+        <tr><td>Information Security Analysts</td><td>Assembly &amp; Factory Workers</td></tr>
+        <tr><td>IoT Specialists</td><td>General Operations Managers</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 38. WEF SKILLS OUTLOOK 2022 -->
+  <div class="card theme-future" data-cat="future">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">38</span><span class="tag">Future of Work</span></div>
+      <div class="concept">WEF Skills Outlook 2022</div>
+      <div class="author">World Economic Forum (2022)</div>
+      <div class="definition">Skills growing in importance vs. those declining in the AI-automated economy:</div>
+      <div class="pill-list">
+        <span class="pill">▲ Analytical thinking &amp; innovation</span>
+        <span class="pill">▲ Active learning strategies</span>
+        <span class="pill">▲ Creativity &amp; originality</span>
+        <span class="pill">▲ Critical thinking</span>
+        <span class="pill">▲ Emotional intelligence</span>
+        <span class="pill">▲ Systems analysis</span>
+        <span class="pill">▼ Manual dexterity</span>
+        <span class="pill">▼ Memory &amp; rote abilities</span>
+        <span class="pill">▼ Quality control</span>
+        <span class="pill">▼ Technology monitoring</span>
+      </div>
+      <div class="formula">Goldman Sachs: Office &amp; Administrative Support (46%) and Legal (44%) show highest AI automation exposure in the US.</div>
+    </div>
+  </div>
+
+  <!-- 39. AUTONOMOUS WEAPONS / SLAUGHTERBOTS -->
+  <div class="card theme-dark" data-cat="dark">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">39</span><span class="tag">Dark Side</span></div>
+      <div class="concept">Autonomous Weapons / Slaughterbots</div>
+      <div class="author">Stuart Russell (Berkeley) · DUST film</div>
+      <div class="definition">Miniaturised autonomous drone weapons combining: facial recognition AI, self-guided flight (100× faster than human reaction), shaped explosive (3g — enough to penetrate skull), and swarm coordination. <strong>The core danger is democratisation of lethal force</strong>: $25M buys enough to "kill half a city"; any government, organisation, or individual with sufficient data can deploy targeted killing.</div>
+      <div class="formula">Russell: "Allowing machines to choose to kill humans will be devastating to our security and freedom. We have an opportunity to prevent this future, but the window to act is closing fast."<br/><br/>Key point from slides: the film "shows the results of integrating and miniaturising technologies that we already have" — not science fiction.</div>
+    </div>
+  </div>
+
+  <!-- 40. ALGORITHMIC AUTHORITY — HARARI -->
+  <div class="card theme-algo" data-cat="algo">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">40</span><span class="tag">Algorithms</span></div>
+      <div class="concept">Algorithmic Authority</div>
+      <div class="author">Yuval Noah Harari, <em>21 Lessons for the 21st Century</em></div>
+      <div class="definition">The process by which humans gradually <strong>delegate decision-making authority to algorithms</strong>, eroding the capacity for autonomous judgment. "We no longer search for information — we google. As we increasingly rely on Google for answers, our ability to search for information by ourselves diminishes." Algorithmic authority accumulates gradually as we learn from experience to trust systems on increasingly consequential matters.</div>
+      <div class="formula">"For every dollar and every minute we invest in improving artificial intelligence, it would be wise to invest a dollar and a minute in advancing human consciousness." — Harari</div>
+    </div>
+  </div>
+
+  <!-- 41. MOR BARAK FRAMEWORK — TECH AND SOCIAL GOOD -->
+  <div class="card theme-future" data-cat="future">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">41</span><span class="tag">Future of Work</span></div>
+      <div class="concept">Technology &amp; Social Good Framework</div>
+      <div class="author">Mor Barak (2020) · ESADE Slides</div>
+      <div class="definition">A Venn diagram model identifying the conditions under which technology produces genuine social good — requiring the <strong>intersection of three systems</strong>:</div>
+      <div class="pill-list">
+        <span class="pill">Social Good Domains (environmental justice; social inclusion; peace &amp; collaboration)</span>
+        <span class="pill">Innovative Technologies (big data; design thinking; social media for change)</span>
+        <span class="pill">Systems of Change (business; nonprofit/grassroots; social entrepreneurs)</span>
+      </div>
+      <div class="formula">Key caveat: "sometimes the intersection is missing" — technology alone does not produce social good without the other two elements.</div>
+    </div>
+  </div>
+
+  <!-- 42. COOPERATIVE CASE STUDIES -->
+  <div class="card theme-coop" data-cat="coop">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">42</span><span class="tag">Alternatives</span></div>
+      <div class="concept">Platform Cooperatives — Case Studies</div>
+      <div class="author">CIDOB (2025) · Barcelona context</div>
+      <div class="definition">Three cooperative alternatives to conventional delivery platforms:</div>
+      <table class="vs-table">
+        <tr><th>Cooperative</th><th>Founded</th><th>Key feature</th></tr>
+        <tr><td><strong>Les Mercedes</strong></td><td>2020</td><td>Non-profit; women-led; 100% electric (bikes &amp; tricycles)</td></tr>
+        <tr><td><strong>Mensakas</strong></td><td>2018</td><td>Self-managed riders; ACOL line for regularising foreign workers (1-year contracts → residence permits)</td></tr>
+        <tr><td><strong>Som Ecologística</strong></td><td>2017</td><td>Second-tier co-op federating 11 local co-ops; shared logistics software; cargo bikes; metropolitan scale without losing local autonomy</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 43. UNIVERSAL BASIC INCOME -->
+  <div class="card theme-policy" data-cat="policy">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">43</span><span class="tag">Policy</span></div>
+      <div class="concept">Universal Basic Income (UBI)</div>
+      <div class="author">Guy Standing · ESADE Slides</div>
+      <div class="definition">A policy proposal providing every citizen with an <strong>unconditional, regular cash payment</strong> from the state, regardless of employment status or other income. Standing's argument: since digitalisation and automation cannot be reversed, a UBI is necessary to provide baseline economic security for the precariate. Structural problem: the political will required to implement UBI is extraordinary — Switzerland held a referendum on UBI and it <strong>failed</strong>.</div>
+    </div>
+  </div>
+
+  <!-- 44. POLICY RECOMMENDATIONS — MULTI-LEVEL -->
+  <div class="card theme-policy" data-cat="policy">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">44</span><span class="tag">Policy</span></div>
+      <div class="concept">Multi-Level Policy Responses to Platform Capitalism</div>
+      <div class="author">CIDOB (2025) · Walsh (HBR) · ESADE synthesis</div>
+      <div class="definition">A layered framework of interventions at different scales:</div>
+      <table class="vs-table">
+        <tr><th>Level</th><th>Key instruments</th></tr>
+        <tr><td>EU</td><td>Directive 2024/2831 (platform work conditions); algorithmic transparency</td></tr>
+        <tr><td>National</td><td>Rider Law (algorithmic transparency); reclassification of workers</td></tr>
+        <tr><td>Municipal</td><td>Urban Use Plans; ghost kitchen regulation; micro-logistics hubs</td></tr>
+        <tr><td>Corporate</td><td>Walsh: retraining (AT&amp;T); internships; curriculum partnerships (IBM, Cisco, McKinsey)</td></tr>
+        <tr><td>Education</td><td>Teaching people to harness AI; preparation for lifelong learning</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 45. SESSION 5 — CENTRAL INTELLECTUAL ARC -->
+  <div class="card theme-platform" data-cat="platform">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">45</span><span class="tag">Platform Economy</span></div>
+      <div class="concept">Session 5: Central Intellectual Arc</div>
+      <div class="author">ESADE C8 — Synthesis</div>
+      <div class="definition">The intellectual architecture connecting all Session 5 readings:</div>
+      <div class="formula">
+        <strong>Technology is not neutral</strong> (Jaspers, Heidegger, Rodrik)<br/>↓<br/>
+        <strong>Platform Capitalism</strong> restructures labour → Gig Economy → Precariate (Standing)<br/>↓<br/>
+        <strong>Algorithmic management</strong> creates Code Ceiling + Inequality Trap (Walsh)<br/>↓<br/>
+        <strong>Migrant workers</strong> ≈ 70% of gig workforce → Exclusionary Inclusion → Bridled Labor (CIDOB)<br/>↓<br/>
+        <strong>Social media</strong>: Surveillance Capitalism → Filter Bubbles → Affective Polarisation<br/>↓<br/>
+        <strong>Dark side</strong>: Autonomous weapons; manipulation of democracy (Cambridge Analytica)<br/>↓<br/>
+        <strong>What to do?</strong> Cooperatives · Policy reform · Education · Return to politics
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  ESADE · Socio-Political Environment of Businesses · C8 · Session 5 · 45 flashcards
+</footer>
+
+<script>
+  function filterCards(cat, event) {
+    const cards = document.querySelectorAll('.card');
+    let count = 0;
+    cards.forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.classList.remove('hidden');
+        count++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+    document.getElementById('count').textContent = count;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    if (event && event.target) event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>

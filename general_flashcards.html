@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>General Flashcards – Key Concepts All Sessions</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --s1:#1d4ed8;    --s1-l:#dbeafe;
+  --s2:#b45309;    --s2-l:#fef3c7;
+  --s3:#db2777;    --s3-l:#fce7f3;
+  --s4:#92400e;    --s4-l:#ffedd5;
+  --s5:#7c3aed;    --s5-l:#ede9fe;
+  --bg:#f1f5f9;--white:#fff;--text:#1e293b;--muted:#64748b;
+  --radius:16px;--shadow:0 4px 20px rgba(0,0,0,.12);
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header h1{font-size:1.3rem;font-weight:700}
+header p{font-size:.8rem;opacity:.65;margin-top:3px}
+.mode-btns{display:flex;gap:8px}
+.mode-btn{padding:8px 18px;border:2px solid rgba(255,255,255,.35);border-radius:40px;background:transparent;color:#fff;font-size:.85rem;font-weight:600;cursor:pointer;transition:.2s}
+.mode-btn:hover,.mode-btn.active{background:#fff;color:#1e293b;border-color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px;padding:10px 28px;background:#fff;border-bottom:1px solid #e2e8f0}
+.leg{display:flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:20px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.sbadge{display:inline-block;font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;padding:1px 7px;border-radius:10px;margin-left:5px;vertical-align:middle}
+.b1{background:#dbeafe;color:#1d4ed8}.b2{background:#fef3c7;color:#b45309}.b3{background:#fce7f3;color:#db2777}.b4{background:#ffedd5;color:#92400e}.b5{background:#ede9fe;color:#7c3aed}
+#fc-view,#pin-view{display:none}
+#fc-view.on,#pin-view.on{display:block}
+#fc-view{padding:28px 16px}
+.fc-wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:20px;align-items:center}
+.prog-row{width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.prog-text{font-size:.8rem;color:var(--muted)}
+.stats{display:flex;gap:14px}
+.stat{text-align:center}
+.stat-n{font-size:1.2rem;font-weight:700}
+.stat-l{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.s-know .stat-n{color:#15803d}.s-again .stat-n{color:#dc2626}.s-left .stat-n{color:#1d4ed8}
+.prog-bar{width:100%;height:7px;background:#e2e8f0;border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#1d4ed8,#db2777,#7c3aed);border-radius:4px;transition:width .4s}
+.card-box{width:100%;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;border-top:6px solid #e2e8f0;transition:box-shadow .2s}
+.card-box:hover{box-shadow:0 6px 28px rgba(0,0,0,.16)}
+.card-front{padding:40px 36px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;min-height:260px;justify-content:center}
+.c-emoji{font-size:3.5rem;line-height:1}
+.c-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.c-cat{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:3px 12px;border-radius:20px}
+.c-term{font-size:1.5rem;font-weight:700;line-height:1.25}
+.c-hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+.card-back{display:none;padding:32px 36px;gap:14px;flex-direction:column;border-top:1px solid #f1f5f9;background:#fafafa;min-height:260px}
+.card-back.show{display:flex}
+.b-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.b-emoji{font-size:1.8rem;line-height:1}
+.b-term{font-size:1.1rem;font-weight:700}
+.b-cat{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 10px;border-radius:12px}
+.divider{height:1px;background:#e2e8f0}
+.b-def{font-size:.93rem;line-height:1.7}
+.b-extra{font-size:.8rem;color:var(--muted);line-height:1.5;padding-top:10px;border-top:1px dashed #e2e8f0}
+.action-row{width:100%;display:none;gap:12px}
+.action-row.show{display:flex}
+.act-btn{flex:1;padding:15px;border:none;border-radius:14px;font-size:.95rem;font-weight:700;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.act-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-know{background:#dcfce7;color:#15803d}
+.btn-again{background:#fee2e2;color:#dc2626}
+.nav-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.nav-btn{padding:8px 16px;border:1px solid #e2e8f0;border-radius:40px;background:#fff;font-size:.82rem;cursor:pointer;transition:.15s;color:var(--text)}
+.nav-btn:hover{background:#f1f5f9}
+.nav-btn.pri{background:#1e293b;color:#fff;border-color:#1e293b}
+#done-screen{display:none;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:40px 20px}
+#done-screen.show{display:flex}
+#done-screen h2{font-size:1.8rem}
+#done-screen p{color:var(--muted);max-width:420px;line-height:1.55}
+#pin-view{padding:20px}
+.pin-title{text-align:center;margin-bottom:18px;color:var(--muted);font-size:1rem;font-weight:700}
+.masonry{columns:4 260px;column-gap:14px}
+.pin{break-inside:avoid;margin-bottom:14px;border-radius:14px;background:var(--white);box-shadow:var(--shadow);overflow:hidden;border-left:5px solid #e2e8f0;transition:.2s}
+.pin:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.15)}
+.pin-body{padding:18px}
+.p-top{display:flex;align-items:center;gap:6px;margin-bottom:9px;flex-wrap:wrap}
+.p-cat{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 9px;border-radius:12px;display:inline-block}
+.p-emoji{display:block;margin-bottom:7px;line-height:1}
+.p-term{font-weight:700;margin-bottom:7px;line-height:1.25}
+.p-def{color:#475569;line-height:1.55}
+.p-extra{margin-top:9px;font-size:.76rem;color:var(--muted);line-height:1.45;padding-top:8px;border-top:1px solid #f1f5f9}
+.sz-lg .p-emoji{font-size:2.4rem}.sz-lg .p-term{font-size:1.1rem}.sz-lg .p-def{font-size:.88rem}
+.sz-md .p-emoji{font-size:1.9rem}.sz-md .p-term{font-size:1rem}.sz-md .p-def{font-size:.83rem}
+.sz-sm .p-emoji{font-size:1.4rem}.sz-sm .p-term{font-size:.88rem}.sz-sm .p-def{font-size:.78rem}
+.s1{background:var(--s1-l);color:var(--s1);border-left-color:var(--s1)!important;border-top-color:var(--s1)!important}
+.s2{background:var(--s2-l);color:var(--s2);border-left-color:var(--s2)!important;border-top-color:var(--s2)!important}
+.s3{background:var(--s3-l);color:var(--s3);border-left-color:var(--s3)!important;border-top-color:var(--s3)!important}
+.s4{background:var(--s4-l);color:var(--s4);border-left-color:var(--s4)!important;border-top-color:var(--s4)!important}
+.s5{background:var(--s5-l);color:var(--s5);border-left-color:var(--s5)!important;border-top-color:var(--s5)!important}
+.card-box.s1{border-top-color:var(--s1)}.card-box.s2{border-top-color:var(--s2)}.card-box.s3{border-top-color:var(--s3)}.card-box.s4{border-top-color:var(--s4)}.card-box.s5{border-top-color:var(--s5)}
+@media(max-width:580px){header h1{font-size:1.05rem}.c-term{font-size:1.2rem}.card-front{padding:28px 20px}.card-back{padding:24px 20px}.masonry{columns:1}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>⚡ General — Key Concepts Across All Sessions</h1>
+    <p>35 sharp concepts · Sessions 1–5 · the ideas that actually matter</p>
+  </div>
+  <div class="mode-btns">
+    <button class="mode-btn active" id="btn-fc"  onclick="setMode('fc')">🃏 Flashcards</button>
+    <button class="mode-btn"        id="btn-pin" onclick="setMode('pin')">🔲 Pinterest</button>
+  </div>
+</header>
+<div class="legend">
+  <span class="leg s1"><span class="dot" style="background:var(--s1)"></span>Session 1 – Socio-Political</span>
+  <span class="leg s2"><span class="dot" style="background:var(--s2)"></span>Session 2 – Globalization</span>
+  <span class="leg s3"><span class="dot" style="background:var(--s3)"></span>Session 3 – Feminism</span>
+  <span class="leg s4"><span class="dot" style="background:var(--s4)"></span>Session 4 – Race</span>
+  <span class="leg s5"><span class="dot" style="background:var(--s5)"></span>Session 5 – Digital</span>
+</div>
+<div id="fc-view" class="on">
+  <div class="fc-wrap">
+    <div class="prog-row" style="width:100%">
+      <span class="prog-text" id="prog-text">Card 1 of 35</span>
+      <div class="stats">
+        <div class="stat s-know"><div class="stat-n" id="s-know">0</div><div class="stat-l">✅ Know it</div></div>
+        <div class="stat s-again"><div class="stat-n" id="s-again">0</div><div class="stat-l">🔄 Studying</div></div>
+        <div class="stat s-left"><div class="stat-n" id="s-left">35</div><div class="stat-l">📌 Left</div></div>
+      </div>
+    </div>
+    <div style="width:100%"><div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div></div>
+    <div class="card-box" id="card-box" onclick="flipCard()">
+      <div class="card-front" id="card-front"></div>
+      <div class="card-back"  id="card-back"></div>
+    </div>
+    <div class="action-row" id="action-row">
+      <button class="act-btn btn-know"  onclick="event.stopPropagation();markKnow()">✅ I knew it!</button>
+      <button class="act-btn btn-again" onclick="event.stopPropagation();markAgain()">🔄 Study again</button>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="prevCard()">← Prev</button>
+      <button class="nav-btn" onclick="shuffle()">🔀 Shuffle</button>
+      <button class="nav-btn" onclick="restart()">↺ Restart</button>
+      <button class="nav-btn pri" onclick="nextCard()">Next →</button>
+    </div>
+    <div id="done-screen">
+      <div style="font-size:4.5rem">🏆</div>
+      <h2>You finished the general deck!</h2>
+      <p id="done-msg"></p>
+      <div class="nav-row"><button class="nav-btn pri" onclick="restart()">↺ Start over</button></div>
+    </div>
+  </div>
+</div>
+<div id="pin-view">
+  <p class="pin-title">35 sharp concepts · all 5 sessions · sorted by weight</p>
+  <div class="masonry" id="pin-grid"></div>
+</div>
+<script>
+const cards=[
+  // SESSION 1
+  {id:1,emoji:'📊',cat:'s1',sz:'lg',label:'Session 1',
+   term:'Polycrisis',
+   def:'Multiple simultaneous crises that interact so the WHOLE is worse than the sum of parts. No single root cause → no single fix. The defining feature of our era.',
+   extra:'"It no longer seems plausible to point to a single cause and, by implication, a single fix." — Adam Tooze. Example: energy policy + bond market + gilt market = combined panic no one predicted.'},
+  {id:2,emoji:'🦏',cat:'s1',sz:'lg',label:'Session 1',
+   term:'Grey Rhino',
+   def:'A highly probable, high-impact danger that is completely VISIBLE — but which we actively choose to ignore. We see it charging toward us and freeze. Unlike black swans, ignorance is not the excuse.',
+   extra:'Examples: climate change, pandemic warnings. The most dangerous threats are often not the hidden ones — they are the ones we have been warned about for years and refused to act on.'},
+  {id:3,emoji:'🦢',cat:'s1',sz:'lg',label:'Session 1',
+   term:'Black Swan',
+   def:'An event impossible to predict in advance, that provokes total surprise, and has massive consequences. Identified only AFTER the fact. Strategy: don\'t try to predict it — build systems that survive it.',
+   extra:'Taleb\'s key insight: stop obsessing over probabilities (unknowable) and focus on consequences (manageable). The goal is anti-fragility, not prediction.'},
+  {id:4,emoji:'💪',cat:'s1',sz:'lg',label:'Session 1',
+   term:'Anti-fragility',
+   def:'The property of systems that IMPROVE under stress rather than simply surviving it. Fragile breaks. Robust resists. Resilient recovers. Anti-fragile gets stronger. Adversity is the fuel, not the threat.',
+   extra:'Hydra metaphor: cut off one head, multiple grow back. Key insight: variability, disorder, and stressors are not problems to eliminate — they are inputs for growth. Most organisations wrongly aim for robustness instead.'},
+  {id:5,emoji:'🌊',cat:'s1',sz:'md',label:'Session 1',
+   term:'BANI vs. VUCA',
+   def:'VUCA (Volatile, Uncertain, Complex, Ambiguous) described instability. BANI (Brittle, Anxious, Non-linear, Incomprehensible) describes something worse: chaos where causes and effects are completely decoupled.',
+   extra:'Why it matters: VUCA implied you could still plan with better information. BANI implies the situation is fundamentally incomprehensible — requiring different responses entirely (anti-fragility, not better forecasting).'},
+  {id:6,emoji:'⚖️',cat:'s1',sz:'md',label:'Session 1',
+   term:'Imperative of Responsibility (Jonas)',
+   def:'"Act so that the effects of your action are compatible with the permanence of genuine human life." Ethics must extend beyond the individual and the present — to collective action and future generations.',
+   extra:'Key upgrade from Kant: Kant asked "could your action be a universal law?" Jonas asks "could the CONSEQUENCES of your action be lived with for generations?" Responsibility, not just consistency.'},
+
+  // SESSION 2
+  {id:7,emoji:'😤',cat:'s2',sz:'lg',label:'Session 2',
+   term:'Meritocratic Hubris',
+   def:'Winners forget the luck and structural advantages behind their success and develop a smug conviction that they fully DESERVE their position — and that those at the bottom equally deserve theirs.',
+   extra:'This is not just arrogance — it is the moral foundation of contempt for the poor. It makes solidarity structurally impossible and fuels the political divide between the "credentialed" and everyone else.'},
+  {id:8,emoji:'😞',cat:'s2',sz:'lg',label:'Session 2',
+   term:'Politics of Humiliation',
+   def:'The unique psychological wound of meritocracy\'s losers: outward resentment of winners COMBINED WITH inward self-blame. More explosive than simple injustice — because victims partly blame themselves, not the system.',
+   extra:'This combination is uniquely combustible. It is the emotional engine behind populist movements: legitimate grievances channelled into nationalism and scapegoating because the real target (the system) is too abstract.'},
+  {id:9,emoji:'📢',cat:'s2',sz:'md',label:'Session 2',
+   term:'Rhetoric of Rising',
+   def:'"Work hard and play by the rules and you can rise as far as your talents will take you." Used by every mainstream politician for 40 years — and now rings completely hollow as actual social mobility has collapsed.',
+   extra:'The gap between the rhetoric and reality IS the wound. It is not that people expected equality — it is that they were repeatedly promised mobility and did not get it. That broken promise fuels rage.'},
+  {id:10,emoji:'👷',cat:'s2',sz:'lg',label:'Session 2',
+   term:'Dignity of Work',
+   def:'Work is about more than income — it is about contributing to the common good and being socially recognised for it. A society that ties dignity to credentials humiliates the majority who lack them.',
+   extra:'MLK: "All labor has dignity." The essential worker paradox: those whose absence would collapse society (sanitation, delivery, care) are often the least paid and least honored. This is not accidental — it is structural.'},
+  {id:11,emoji:'🖥️',cat:'s2',sz:'md',label:'Session 2',
+   term:'Technocracy',
+   def:'Governing by treating contested moral and political questions as technical problems — solvable by experts and market mechanisms, not democratic deliberation. Empties public discourse of meaning.',
+   extra:'Effect: citizens sense decisions are made "elsewhere, out of public view" — by central banks, bond markets, lobbyists. The vacuum of public meaning is filled by nationalism and populism. Technocracy causes the backlash it fears.'},
+  {id:12,emoji:'🧊',cat:'s2',sz:'md',label:'Session 2',
+   term:'Tip of the Iceberg (Stiglitz)',
+   def:'Visible: daily inequality (low wages, anxiety). Hidden below: the RULES structuring the economy — tax law, trade agreements, financial regulation, labour law. Foundation: large forces of technology and globalization.',
+   extra:'You cannot fix what you can only see. Addressing only the visible tip (wage subsidies, charity) while leaving the submerged rules intact changes nothing structurally. This is why incremental reforms often fail.'},
+  {id:13,emoji:'🌱',cat:'s2',sz:'sm',label:'Session 2',
+   term:'Alter-globalization',
+   def:'NOT against global connectivity — against CAPITALIST globalization. Advocates: Tobin tax, abolition of tax havens, strict environmental agreements, a globalization sensitive to gender, new institutions run by the Global South.',
+   extra:'Key distinction from anti-globalization: alter-globalisation wants a different globalization, not less of it. It rejects the ideology (market globalism) while embracing the connectivity.'},
+
+  // SESSION 3
+  {id:14,emoji:'🔗',cat:'s3',sz:'lg',label:'Session 3',
+   term:'Intersectionality (Crenshaw)',
+   def:'Different identities (race, gender, class, sexuality, nationality) create OVERLAPPING systems of discrimination that transform each other. Gender + race ≠ gender discrimination + racial discrimination — it creates a uniquely different experience.',
+   extra:'"We\'re all women" erases that a Black woman in 1920 was already working — the suffrage movement\'s "workplace equality" was never her fight to win. Intersectionality makes visible what universal categories hide.'},
+  {id:15,emoji:'🔮',cat:'s3',sz:'lg',label:'Session 3',
+   term:'Glass Ceiling Feminism',
+   def:'Feminism that assumes those privileged enough to approach the ceiling only need to push through it. Structurally excludes working-class women, women of colour, and trans women — the majority of women.',
+   extra:'The ceiling metaphor reveals its own bias: it assumes the goal is to join the top, not transform the system. Revolutionary change comes not from the women near the top — but from those at the very bottom.'},
+  {id:16,emoji:'🔗',cat:'s3',sz:'lg',label:'Session 3',
+   term:'Global Care Chains',
+   def:'Northern women enter paid work → hire southern women for care → those women leave their children to be cared for by even poorer relatives. A transnational chain of care that links exploitation across borders.',
+   extra:'Intersects gender, race, class, nationality, and citizenship in a single system. Creates a "global care drain." The most intimate human relationships — caring for children — are commodified and offshored.'},
+  {id:17,emoji:'🏛️',cat:'s3',sz:'md',label:'Session 3',
+   term:'NGO-ization of Feminism',
+   def:'Feminist movements incorporated into NGOs lose their political edge. Women become recipients of care rather than political subjects. NGOs come and go with funding cycles — leaving movements without institutional memory.',
+   extra:'The professionalization of activism depoliticizes it. An NGO fighting for women\'s rights is accountable to its donors; a political movement is accountable to its members. These are fundamentally different.'},
+  {id:18,emoji:'💨',cat:'s3',sz:'md',label:'Session 3',
+   term:'Expulsions (Saskia Sassen)',
+   def:'Not inequality — active EXPULSION. People are not simply lower on a ladder; they are thrown off the ladder entirely. Expelled from economic systems, legal structures, and social inclusion.',
+   extra:'Goes beyond "disparity" language. Neoliberalism and globalisation produce mass expulsion as a structural feature: refugees, undocumented migrants, imprisoned people, those in severe poverty — removed, not just disadvantaged.'},
+  {id:19,emoji:'📋',cat:'s3',sz:'md',label:'Session 3',
+   term:'Structural Adjustment Policies (SAPs)',
+   def:'IMF/World Bank loan conditions mandating deregulation, privatisation, and elimination of social welfare. Imposed on Global South nations regardless of local democratic opposition. Disproportionately harm women.',
+   extra:'Gendered mechanism: cuts to healthcare → maternal mortality rises · school fees → girls pulled from education first · care burden increases → women\'s unpaid labour absorbs the cost of reduced state services.'},
+
+  // SESSION 4
+  {id:20,emoji:'🔄',cat:'s4',sz:'lg',label:'Session 4',
+   term:'Exploitation Precedes Prejudice',
+   def:'The common assumption (racism causes slavery) is BACKWARDS. Economic desire for cheap labour came first. Racist ideology was invented AFTERWARDS to justify exploitation already underway.',
+   extra:'1453: Zurara commissioned by the Portuguese king to write the ideological justification for enslaving Africans — AFTER the slave trade had already begun. Racism is a tool created to serve power, not a cause of it.'},
+  {id:21,emoji:'👁️',cat:'s4',sz:'lg',label:'Session 4',
+   term:'Three Faces of Power (Lukes)',
+   def:'1st: A forces B to act (visible, coercive). 2nd: Structural — consent under duress is not genuine choice. 3rd (most insidious): Shaping what people THINK is possible — so they accept their subordination as natural or inevitable.',
+   extra:'The 3rd face is the most powerful precisely because it is invisible. People do not resist what they cannot imagine being different. "Moulding minds is more effective and lasting than torturing bodies."'},
+  {id:22,emoji:'🏠',cat:'s4',sz:'lg',label:'Session 4',
+   term:'Redlining',
+   def:'The FDR-era FHA rated neighbourhoods by "risk" — defined by race. Black neighbourhoods marked in red; banks denied loans to anyone in them. Built the American middle class exclusively for white families.',
+   extra:'~2/3 of wealth comes from homeownership. Redlining blocked Black families from the primary wealth-building mechanism for decades, while white families compounded equity. A policy gap that became a generational chasm.'},
+  {id:23,emoji:'🌾',cat:'s4',sz:'lg',label:'Session 4',
+   term:'"40 Acres and a Mule"',
+   def:'1865: Sherman promised 40 acres per freed family; Lincoln approved. Then Johnson reversed it — freed slaves were evicted. White families kept 246 years of compounded wealth. Black families started from zero AND were denied the promised redistribution.',
+   extra:'This single reversal sealed the racial wealth gap. It was not neglect — it was active confiscation of a promise. The gap did not emerge from culture or choices; it was set by a presidential decision in 1865.'},
+  {id:24,emoji:'🏛️',cat:'s4',sz:'md',label:'Session 4',
+   term:'Systemic / Institutional Racism',
+   def:'(Macpherson Report) "The collective failure of an organisation to provide an appropriate service because of colour, culture, or ethnic origin" — through unwitting prejudice, ignorance, and stereotyping embedded in processes.',
+   extra:'Key: systemic racism does not require racist individuals. It operates through policies, structures, and norms that produce racially unequal outcomes regardless of intent. This is why "I\'m not racist" is insufficient.'},
+  {id:25,emoji:'📈',cat:'s4',sz:'sm',label:'Session 4',
+   term:'Exponential Wealth Compounding',
+   def:'$100 invested in 1863 at 7% = $3.5 million today. Inequality is EXPONENTIAL, not linear. A head start from 1865 translates into a self-amplifying gap 160 years later that linear policies cannot close.',
+   extra:'Even if income equality were achieved today, accumulated wealth inequality would persist for generations. You cannot correct an exponential gap with a linear intervention. This is the mathematical case for reparations.'},
+
+  // SESSION 5
+  {id:26,emoji:'🏢',cat:'s5',sz:'lg',label:'Session 5',
+   term:'Code Ceiling',
+   def:'The digital equivalent of the glass ceiling: algorithmic management prevents career advancement regardless of performance. Gig workers are managed entirely by algorithms with no human coworkers to impress and no pathway upward.',
+   extra:'Uber drivers will never run Uber. Amazon couriers will never become executives. The code ceiling is absolute — and unlike the glass ceiling, there is not even the pretence of meritocratic possibility.'},
+  {id:27,emoji:'📉',cat:'s5',sz:'lg',label:'Session 5',
+   term:'K-Shaped Recovery',
+   def:'An economic recovery where the top soars and everyone else\'s fortunes dive — creating a K shape. AI and automation cause the split: high-skill knowledge workers benefit; everyone else is displaced.',
+   extra:'Contrast with the standard V or U recovery where all sectors eventually improve. The K-shape is the signature economic outcome of platform capitalism. The divergence is structural, not cyclical — it does not self-correct.'},
+  {id:28,emoji:'💢',cat:'s5',sz:'lg',label:'Session 5',
+   term:'Affective Polarisation',
+   def:'Not ideological disagreement — emotional HOSTILITY. Filter bubbles + confirmation bias + algorithmic amplification of outrage = societies that do not just disagree, but despise each other.',
+   extra:'Democracy can survive policy disagreement. It struggles to survive affective polarisation. When the other side is not wrong but EVIL, compromise becomes impossible and democratic norms collapse.'},
+  {id:29,emoji:'🔗',cat:'s5',sz:'lg',label:'Session 5',
+   term:'Bridled Labor',
+   def:'Employment that is not fully free: migrant gig workers trapped in labour relations that allow subsistence but deny rights. Born from the collision between platform flexibility and rigid migration law.',
+   extra:'Neither free labour nor slavery — a new category of unfreedom specific to the 21st century. Workers cannot leave (need income) and have no rights (classified as independent). The platform profits from both conditions simultaneously.'},
+  {id:30,emoji:'👥',cat:'s5',sz:'lg',label:'Session 5',
+   term:'The Precariate (Guy Standing)',
+   def:'A new social class defined by the ABSENCE of stability: no predictable employment, no social protections, no ability to construct a coherent life plan. The direct product of unrestricted digitalisation and automation.',
+   extra:'Proposed solution: Universal Basic Income. But this requires extraordinary political will — which is precisely what the precariate lacks, since precarity prevents the stable organising needed to win political power.'},
+  {id:31,emoji:'🏗️',cat:'s5',sz:'md',label:'Session 5',
+   term:'New Digital Divide (3-Tier Class System)',
+   def:'1. Masses who WORK FOR algorithms (gig workers, call centres).\n2. Professionals who DESIGN AND TRAIN algorithmic systems.\n3. Ultra-wealthy aristocracy who OWN the platforms.\nEducation alone cannot bridge these tiers.',
+   extra:'The divide is not about internet access anymore — it is about who controls algorithmic systems, who is controlled by them, and who extracts profit. Three different relationships to the same technology.'},
+  {id:32,emoji:'🎭',cat:'s5',sz:'md',label:'Session 5',
+   term:'Democratic Vulnerability (Harari)',
+   def:'"Once somebody gains the technological ability to hack and manipulate the human heart, democratic politics will mutate into an emotional puppet show." Cambridge Analytica proved this is not hypothetical.',
+   extra:'The Achilles heel of liberal democracy: it relies on rational, informed citizens. Micro-targeted emotional manipulation at scale attacks this foundation directly. Data + algorithms can replace argument with feeling.'},
+  {id:33,emoji:'🤖',cat:'s5',sz:'md',label:'Session 5',
+   term:'AI as Process vs. Project (Rodrik)',
+   def:'Framing AI as an inevitable "process" reproduces the same mistake made with globalisation — treating a human choice as a force of nature. AI is a PROJECT: shaped by decisions, regulations, and values that can be changed.',
+   extra:'Consequences of passivity: "quite undesirable." The question is not whether AI will transform society — it will. The question is WHO shapes those transformations, for WHOSE benefit, and under WHAT constraints.'},
+  {id:34,emoji:'🚁',cat:'s5',sz:'md',label:'Session 5',
+   term:'Slaughterbots / Autonomous Weapons',
+   def:'AI + drones + facial recognition = weapons that make autonomous kill decisions with no human in the loop. A single $25M order has the capacity to "kill half a city." The technology exists today.',
+   extra:'Why deterrence fails: cheap, distributed, untraceable — nuclear logic does not apply. Can target by political affiliation (social media data). Once proliferated to non-state actors, no recall is possible.'},
+  {id:35,emoji:'🕵️',cat:'s5',sz:'sm',label:'Session 5',
+   term:'Surveillance Capitalism',
+   def:'An economic model where personal behaviour is extracted as raw material, analysed, and sold to predict and modify future behaviour. Users are not the customer — they are the product being shaped and sold.',
+   extra:'Power concentration: a handful of platforms know more about citizens than any government in history. This knowledge is used not just to sell ads — but to shape what people want, fear, and believe.'},
+];
+
+const catLabel={s1:'Session 1',s2:'Session 2',s3:'Session 3',s4:'Session 4',s5:'Session 5'};
+const badgeCls={s1:'b1',s2:'b2',s3:'b3',s4:'b4',s5:'b5'};
+
+let deck=[...cards],idx=0,knownIds=new Set(),againIds=new Set(),revealed=false;
+
+function badge(cat){return `<span class="sbadge ${badgeCls[cat]}">${catLabel[cat]}</span>`;}
+
+function setMode(m){
+  document.getElementById('fc-view').classList.toggle('on',m==='fc');
+  document.getElementById('pin-view').classList.toggle('on',m==='pin');
+  document.getElementById('btn-fc').classList.toggle('active',m==='fc');
+  document.getElementById('btn-pin').classList.toggle('active',m==='pin');
+  if(m==='pin') buildPin();
+}
+
+function render(){
+  const done=document.getElementById('done-screen'),box=document.getElementById('card-box'),actRow=document.getElementById('action-row');
+  if(deck.length===0){
+    box.style.display='none';actRow.classList.remove('show');done.classList.add('show');
+    const k=knownIds.size,a=againIds.size;
+    document.getElementById('done-msg').textContent=`You knew ${k} and are still studying ${a}. `+(a===0?'Flawless across all 5 sessions 🎓':'Keep going — almost there!');
+    updateProgress();return;
+  }
+  done.classList.remove('show');box.style.display='';actRow.classList.remove('show');revealed=false;
+  const c=deck[idx];
+  document.getElementById('card-front').innerHTML=`
+    <div class="c-emoji">${c.emoji}</div>
+    <div class="c-top"><span class="c-cat ${c.cat}">${catLabel[c.cat]}</span></div>
+    <div class="c-term">${c.term}</div>
+    <div class="c-hint">👆 Click to reveal definition</div>`;
+  document.getElementById('card-back').className='card-back';
+  document.getElementById('card-back').innerHTML=`
+    <div class="b-header">
+      <span class="b-emoji">${c.emoji}</span>
+      <div><span class="b-cat ${c.cat}">${catLabel[c.cat]}</span><div class="b-term">${c.term}</div></div>
+    </div>
+    <div class="divider"></div>
+    <div class="b-def">${c.def.replace(/\n/g,'<br>')}</div>
+    ${c.extra?`<div class="b-extra">${c.extra}</div>`:''}`;
+  document.getElementById('card-box').className='card-box '+c.cat;
+  updateProgress();
+}
+
+function updateProgress(){
+  const total=cards.length,done=knownIds.size;
+  document.getElementById('prog-text').textContent=deck.length>0?`Card ${idx+1} of ${deck.length} remaining`:'Done!';
+  document.getElementById('prog-fill').style.width=(done/total*100)+'%';
+  document.getElementById('s-know').textContent=knownIds.size;
+  document.getElementById('s-again').textContent=againIds.size;
+  document.getElementById('s-left').textContent=deck.length;
+}
+
+function flipCard(){
+  if(deck.length===0)return;
+  if(!revealed){revealed=true;document.getElementById('card-back').classList.add('show');document.getElementById('action-row').classList.add('show');}
+  else{revealed=false;document.getElementById('card-back').classList.remove('show');document.getElementById('action-row').classList.remove('show');}
+}
+function markKnow(){const c=deck[idx];knownIds.add(c.id);againIds.delete(c.id);deck.splice(idx,1);if(idx>=deck.length&&deck.length>0)idx=0;render();}
+function markAgain(){const c=deck[idx];againIds.add(c.id);deck.splice(idx,1);deck.push(c);if(idx>=deck.length)idx=0;render();}
+function nextCard(){if(deck.length===0)return;idx=(idx+1)%deck.length;render();}
+function prevCard(){if(deck.length===0)return;idx=(idx-1+deck.length)%deck.length;render();}
+function shuffle(){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}idx=0;render();}
+function restart(){deck=[...cards];knownIds.clear();againIds.clear();idx=0;document.getElementById('done-screen').classList.remove('show');document.getElementById('card-box').style.display='';render();}
+
+function buildPin(){
+  const grid=document.getElementById('pin-grid');grid.innerHTML='';
+  const order={lg:0,md:1,sm:2};
+  [...cards].sort((a,b)=>order[a.sz]-order[b.sz]).forEach(c=>{
+    const p=document.createElement('div');p.className=`pin sz-${c.sz} ${c.cat}`;
+    p.innerHTML=`<div class="pin-body">
+      <div class="p-top"><span class="p-cat ${c.cat}">${catLabel[c.cat]}</span></div>
+      <span class="p-emoji">${c.emoji}</span>
+      <div class="p-term">${c.term}</div>
+      <div class="p-def">${c.def.replace(/\n/g,'<br>')}</div>
+      ${c.extra?`<div class="p-extra">${c.extra}</div>`:''}
+    </div>`;
+    grid.appendChild(p);
+  });
+}
+render();
+</script>
+</body>
+</html>

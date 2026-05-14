@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 8 Flashcards – Migration, Asylum & Narratives</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --narr:#1d4ed8;      --narr-l:#dbeafe;
+  --rights:#dc2626;    --rights-l:#fee2e2;
+  --frame:#7c3aed;     --frame-l:#ede9fe;
+  --gov:#0e7490;       --gov-l:#cffafe;
+  --bcn:#b45309;       --bcn-l:#fef3c7;
+  --alt:#15803d;       --alt-l:#dcfce7;
+  --bg:#f1f5f9;--white:#fff;--text:#1e293b;--muted:#64748b;
+  --radius:16px;--shadow:0 4px 20px rgba(0,0,0,.12);
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{background:linear-gradient(135deg,#1e293b,#334155);color:#fff;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header h1{font-size:1.3rem;font-weight:700}
+header p{font-size:.8rem;opacity:.65;margin-top:3px}
+.mode-btns{display:flex;gap:8px}
+.mode-btn{padding:8px 18px;border:2px solid rgba(255,255,255,.35);border-radius:40px;background:transparent;color:#fff;font-size:.85rem;font-weight:600;cursor:pointer;transition:.2s}
+.mode-btn:hover,.mode-btn.active{background:#fff;color:#1e293b;border-color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px;padding:10px 28px;background:#fff;border-bottom:1px solid #e2e8f0}
+.leg{display:flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:20px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+#fc-view,#pin-view{display:none}
+#fc-view.on,#pin-view.on{display:block}
+#fc-view{padding:28px 16px}
+.fc-wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:20px;align-items:center}
+.prog-row{width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.prog-text{font-size:.8rem;color:var(--muted)}
+.stats{display:flex;gap:14px}
+.stat{text-align:center}
+.stat-n{font-size:1.2rem;font-weight:700}
+.stat-l{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.s-know .stat-n{color:#15803d}.s-again .stat-n{color:#dc2626}.s-left .stat-n{color:#1d4ed8}
+.prog-bar{width:100%;height:6px;background:#e2e8f0;border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#1d4ed8,#7c3aed,#15803d);border-radius:4px;transition:width .4s}
+.card-box{width:100%;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;border-top:6px solid #e2e8f0;transition:box-shadow .2s}
+.card-box:hover{box-shadow:0 6px 28px rgba(0,0,0,.16)}
+.card-front{padding:40px 36px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;min-height:260px;justify-content:center}
+.c-emoji{font-size:3.5rem;line-height:1}
+.c-cat{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:3px 12px;border-radius:20px}
+.c-term{font-size:1.5rem;font-weight:700;line-height:1.25}
+.c-hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+.card-back{display:none;padding:32px 36px;gap:14px;flex-direction:column;border-top:1px solid #f1f5f9;background:#fafafa;min-height:260px}
+.card-back.show{display:flex}
+.b-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.b-emoji{font-size:1.8rem;line-height:1}
+.b-term{font-size:1.1rem;font-weight:700}
+.b-cat{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 10px;border-radius:12px}
+.divider{height:1px;background:#e2e8f0}
+.b-def{font-size:.93rem;line-height:1.65}
+.b-extra{font-size:.8rem;color:var(--muted);line-height:1.5;padding-top:10px;border-top:1px dashed #e2e8f0}
+.action-row{width:100%;display:none;gap:12px}
+.action-row.show{display:flex}
+.act-btn{flex:1;padding:15px;border:none;border-radius:14px;font-size:.95rem;font-weight:700;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.act-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-know{background:#dcfce7;color:#15803d}
+.btn-again{background:#fee2e2;color:#dc2626}
+.nav-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.nav-btn{padding:8px 16px;border:1px solid #e2e8f0;border-radius:40px;background:#fff;font-size:.82rem;cursor:pointer;transition:.15s;color:var(--text)}
+.nav-btn:hover{background:#f1f5f9}
+.nav-btn.pri{background:#1e293b;color:#fff;border-color:#1e293b}
+#done-screen{display:none;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:40px 20px}
+#done-screen.show{display:flex}
+#done-screen h2{font-size:1.8rem}
+#done-screen p{color:var(--muted);max-width:400px;line-height:1.55}
+#pin-view{padding:20px}
+.pin-title{text-align:center;margin-bottom:18px;color:var(--muted);font-size:1rem;font-weight:700}
+.masonry{columns:4 260px;column-gap:14px}
+.pin{break-inside:avoid;margin-bottom:14px;border-radius:14px;background:var(--white);box-shadow:var(--shadow);overflow:hidden;border-left:5px solid #e2e8f0;transition:.2s}
+.pin:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.15)}
+.pin-body{padding:18px}
+.p-cat{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 9px;border-radius:12px;display:inline-block;margin-bottom:9px}
+.p-emoji{display:block;margin-bottom:7px;line-height:1}
+.p-term{font-weight:700;margin-bottom:7px;line-height:1.25}
+.p-def{color:#475569;line-height:1.55}
+.p-extra{margin-top:9px;font-size:.76rem;color:var(--muted);line-height:1.45;padding-top:8px;border-top:1px solid #f1f5f9}
+.sz-lg .p-emoji{font-size:2.4rem}.sz-lg .p-term{font-size:1.1rem}.sz-lg .p-def{font-size:.88rem}
+.sz-md .p-emoji{font-size:1.9rem}.sz-md .p-term{font-size:1rem}.sz-md .p-def{font-size:.83rem}
+.sz-sm .p-emoji{font-size:1.4rem}.sz-sm .p-term{font-size:.88rem}.sz-sm .p-def{font-size:.78rem}
+.narr   {background:var(--narr-l);   color:var(--narr);   border-left-color:var(--narr)!important;   border-top-color:var(--narr)!important}
+.rights {background:var(--rights-l); color:var(--rights); border-left-color:var(--rights)!important; border-top-color:var(--rights)!important}
+.frame  {background:var(--frame-l);  color:var(--frame);  border-left-color:var(--frame)!important;  border-top-color:var(--frame)!important}
+.gov    {background:var(--gov-l);    color:var(--gov);    border-left-color:var(--gov)!important;    border-top-color:var(--gov)!important}
+.bcn    {background:var(--bcn-l);    color:var(--bcn);    border-left-color:var(--bcn)!important;    border-top-color:var(--bcn)!important}
+.alt    {background:var(--alt-l);    color:var(--alt);    border-left-color:var(--alt)!important;    border-top-color:var(--alt)!important}
+.card-box.narr   {border-top-color:var(--narr)}
+.card-box.rights {border-top-color:var(--rights)}
+.card-box.frame  {border-top-color:var(--frame)}
+.card-box.gov    {border-top-color:var(--gov)}
+.card-box.bcn    {border-top-color:var(--bcn)}
+.card-box.alt    {border-top-color:var(--alt)}
+@media(max-width:580px){header h1{font-size:1.05rem}.c-term{font-size:1.2rem}.card-front{padding:28px 20px}.card-back{padding:24px 20px}.masonry{columns:1}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Session 8 — Migration, Asylum &amp; Narratives</h1>
+    <p>30 concepts · 6 categories · 2 study modes</p>
+  </div>
+  <div class="mode-btns">
+    <button class="mode-btn active" id="btn-fc"  onclick="setMode('fc')">🃏 Flashcards</button>
+    <button class="mode-btn"        id="btn-pin" onclick="setMode('pin')">🔲 Pinterest</button>
+  </div>
+</header>
+<div class="legend">
+  <span class="leg narr">   <span class="dot" style="background:var(--narr)"></span>Migration Narratives</span>
+  <span class="leg rights"> <span class="dot" style="background:var(--rights)"></span>Rights, Asylum &amp; Citizenship</span>
+  <span class="leg frame">  <span class="dot" style="background:var(--frame)"></span>Framing Concepts</span>
+  <span class="leg gov">    <span class="dot" style="background:var(--gov)"></span>Governance &amp; Policy</span>
+  <span class="leg bcn">    <span class="dot" style="background:var(--bcn)"></span>Barcelona Case</span>
+  <span class="leg alt">    <span class="dot" style="background:var(--alt)"></span>Alternatives &amp; Outlook</span>
+</div>
+<div id="fc-view" class="on">
+  <div class="fc-wrap">
+    <div class="prog-row" style="width:100%">
+      <span class="prog-text" id="prog-text">Card 1 of 30</span>
+      <div class="stats">
+        <div class="stat s-know"><div class="stat-n" id="s-know">0</div><div class="stat-l">✅ Know it</div></div>
+        <div class="stat s-again"><div class="stat-n" id="s-again">0</div><div class="stat-l">🔄 Studying</div></div>
+        <div class="stat s-left"><div class="stat-n" id="s-left">30</div><div class="stat-l">📌 Left</div></div>
+      </div>
+    </div>
+    <div style="width:100%"><div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div></div>
+    <div class="card-box" id="card-box" onclick="flipCard()">
+      <div class="card-front" id="card-front"></div>
+      <div class="card-back"  id="card-back"></div>
+    </div>
+    <div class="action-row" id="action-row">
+      <button class="act-btn btn-know"  onclick="event.stopPropagation();markKnow()">✅ I knew it!</button>
+      <button class="act-btn btn-again" onclick="event.stopPropagation();markAgain()">🔄 Study again</button>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="prevCard()">← Prev</button>
+      <button class="nav-btn" onclick="shuffle()">🔀 Shuffle</button>
+      <button class="nav-btn" onclick="restart()">↺ Restart</button>
+      <button class="nav-btn pri" onclick="nextCard()">Next →</button>
+    </div>
+    <div id="done-screen">
+      <div style="font-size:4.5rem">🎉</div>
+      <h2>Round complete!</h2>
+      <p id="done-msg"></p>
+      <div class="nav-row"><button class="nav-btn pri" onclick="restart()">↺ Start over</button></div>
+    </div>
+  </div>
+</div>
+<div id="pin-view">
+  <p class="pin-title">All 30 concepts · sorted by relevance · scroll to explore</p>
+  <div class="masonry" id="pin-grid"></div>
+</div>
+<script>
+const cards=[
+  // MIGRATION NARRATIVES
+  {id:1,emoji:'🗣️',cat:'narr',sz:'lg',
+   term:'The Narrative Turn (BRIDGES)',
+   def:'Narratives do not just describe the world — they determine how we respond to it. The far right has "hijacked" the immigration issue with simple, insistent, anti-immigration messages, while everyone else tends to stay silent. The result: a public debate composed of "what goes unsaid, of reactive responses or empty slogans."',
+   extra:'BRIDGES (2021–24): a European Commission-funded research project involving 13 institutions (10 academic) across 8 European countries, coordinated by CIDOB. Cas Mudde argues anti-immigration narrative is the far right\'s "main lever of success."'},
+  {id:2,emoji:'🤐',cat:'narr',sz:'lg',
+   term:'The Deafening Silence',
+   def:'Gary Freeman (late 1970s) observed that immigration is an "uncomfortable issue" for liberal democracies because accepting differential treatment contradicts their essence. While consensus held, the silence stayed buried. Once consensus broke, the silence became "deafening" — and the far right filled it.',
+   extra:'Blanca Garcés (CIDOB) argues the recipe is not to avoid the issue but to change the starting point of the debate — to "let the noise die down" and forge consensuses grounded in evidence and dialogue rather than reactive arguments.'},
+  {id:3,emoji:'❤️',cat:'narr',sz:'lg',
+   term:'Emotional Component of Narratives',
+   def:'Narratives convince through both causal reasoning AND emotion. Testimonial storytelling — personal accounts of discrimination or overcoming adversity — prompts empathy and can change attitudes. Pizarro, Igartua & Benet-Martínez (BRIDGES) confirm this experimentally from a social psychology standpoint.',
+   extra:'Risks (Caracciolo, Opportunities project): the anecdotal can be turned into a norm; personal accounts can reinforce stereotypes (women as victims, men as heroes); and staying at testimonial level hinders contextual understanding.'},
+  {id:4,emoji:'📺',cat:'narr',sz:'md',
+   term:'Media Logics That Amplify Polarisation',
+   def:'Maneri (BRIDGES): social media replicates narratives from traditional media — which sets the agenda. Three logics drive distortion: (1) the click logic overinflates controversy; (2) shrinking newsrooms lose ground-level reporting; (3) overstated political voices — Smellie & Boswell show: the greater the polarisation, the greater their presence.',
+   extra:'Innerarity & Colomina: digitalisation of public space has produced an "information overload rife with fake news and conspiracy theories," undermining the shared information base required for democratic debate.'},
+  {id:5,emoji:'🌊',cat:'narr',sz:'md',
+   term:'Ukraine Exception (2022)',
+   def:'When millions of Ukrainian refugees arrived in the EU in 2022, there was NO talk of a "migration crisis" — unlike 2015. Their arrival was framed as the consequence of a war "that concerned us all." Demonstrates that framing, not numbers, determines whether mobility is seen as a "crisis."',
+   extra:'Key contextual factors: direct land border with EU states; Ukrainians enjoyed Schengen visa exemption before the Russian invasion. The contrast with Syrian refugees (2015) reveals the racialised, geopolitical logic of who counts as a "deserving" refugee.'},
+
+  // RIGHTS, ASYLUM & CITIZENSHIP
+  {id:6,emoji:'⚖️',cat:'rights',sz:'lg',
+   term:'Infra-citizenship (de Lucas)',
+   def:'The legal status constructed for migrants in which the same Rule-of-Law rules do NOT apply as for nationals. Built on the guest-worker logic: migrants framed as necessary labour force, with rights restricted to the economic — barely social, civic, or political. When labour need ends, justification for presence ends.',
+   extra:'De Lucas (2001, 2006): full citizenship is conditional on naturalisation, so non-nationals exist in a regulated discrimination zone. The challenge: building the figure of the migrant as a true subject of rights is a "key element in the democratic construction of contemporary societies."'},
+  {id:7,emoji:'🆘',cat:'rights',sz:'lg',
+   term:'Right of Asylum (1951 Geneva Convention)',
+   def:'Unlike general migration flows, the 1951 Geneva Convention imposes a binding obligation on signatory states: they MUST receive and examine the international protection request of every person arriving on their territory fleeing conflict, persecution or rights violations. Anchored in the 1948 Universal Declaration of Human Rights.',
+   extra:'De Lucas (2017): violation of the right of asylum is, in itself, "a violation of human rights, which are the minimum content of the Rule of Law." Asylum is therefore a litmus test for democratic health.'},
+  {id:8,emoji:'🚢',cat:'rights',sz:'lg',
+   term:'The "Shipwreck of Europe"',
+   def:'De Lucas (2016): after the Syrian humanitarian crisis and Mediterranean shipwrecks, "the first thing that shipwrecked was the political culture of respect for human rights in the European Union." A real European migration and asylum policy requires reopening a deep debate on the project\'s foundational values.',
+   extra:'Triggered by EU responses to 2015: refusal to recognise the numerical weight of those seeking protection at European borders, and refusal to respond with greater protection. Less than 40% of the agreed Italy-Greece hotspot relocations were ever fulfilled — a "crisis of internal solidarity."'},
+  {id:9,emoji:'🆔',cat:'rights',sz:'md',
+   term:'Administrative Irregularity',
+   def:'A legally CONSTRUCTED status that can be legally corrected — but rarely is. The figure of the "irregular migrant" enables exceptional restrictive measures with public acceptance: detention for lack of documents, "temporary irregularity" (a space of rightlessness allowing exploitation), and criminalisation of solidarity acts.',
+   extra:'Pinyol-Jiménez: irregularity normalises practices that would otherwise be unthinkable in a Rule-of-Law state. The 2024 Spanish regularisation (relaxed conditions) is a rare counter-example: it advanced "under the radar" precisely by avoiding public debate.'},
+  {id:10,emoji:'💬',cat:'rights',sz:'sm',
+   term:'Carens — Ethics of Immigration',
+   def:'Joseph Carens (2013): in the liberal ideal, immigration policy must respect (1) individual liberty to make migration choices, (2) protection of persons\' rights, and (3) protection of the Rule of Law. The defining axis between liberal and illiberal policies is the granting and protection of rights — not how restrictive the policy is.',
+   extra:'Cited by Pinyol-Jiménez as the philosophical baseline for evaluating migration governance quality. Liberal policies grant more rights and freedoms; illiberal ones restrict them.'},
+
+  // FRAMING CONCEPTS
+  {id:11,emoji:'💀',cat:'frame',sz:'lg',
+   term:'Necropolitics (Mbembe / de Lucas)',
+   def:'Achille Mbembe\'s concept (2011), adopted by de Lucas (2017): the politics of deciding who lives and who is exposed to death. In migration, this means deshumanising the "unwanted migrant" so that decisions contrary to human rights at borders cause no public discomfort. Migration and asylum policies as "emblems of necropolitics."',
+   extra:'De Lucas titles his 2017 article: "Negar la política, negar sus sujetos y derechos" — Denying politics, denying its subjects and their rights. The Mediterranean shipwrecks are necropolitics in action.'},
+  {id:12,emoji:'🤖',cat:'frame',sz:'lg',
+   term:'Blade Runner Model (de Lucas 2002)',
+   def:'De Lucas\'s metaphor for European migration policy: the construction of a desired (small) migration vs. an undesired (large) one (Carling 2011: "European paradox of unwanted immigration"). Few resources go to attracting the desired; many resources are spent disincentivising the unwanted — including through dehumanisation.',
+   extra:'The desire-logic shapes operational policy: temporary worker schemes for the "deserving" coexist with hotspots, pushbacks, and externalisation for the "undeserving." De Lucas (1996): "Puertas que se cierran — Europa como fortaleza."'},
+  {id:13,emoji:'🛡️',cat:'frame',sz:'lg',
+   term:'Securitisation Spiral (Bello)',
+   def:'Valeria Bello (2022): migration governance increasingly framed as territorial protection, with growing emphasis on borders. The lack of legal mobility instruments paradoxically fuels demands for MORE border control — a self-reinforcing spiral. Normalises "illiberal resources in the name of defending liberal democracies" (Hollifield 1992).',
+   extra:'Result: "no-policies" of migration — suspension of legal order, absence of law, social exclusion — clearly contradict Rule-of-Law principles. The spiral is dysfunctional yet politically rewarding.'},
+  {id:14,emoji:'🎭',cat:'frame',sz:'md',
+   term:'Performative Function of Migration Policy',
+   def:'Migration policies do two things at once: (1) their stated job (managing flows, setting rights), and (2) a symbolic, performative job — signalling to the native population that the phenomenon is under control and reinforcing the "us vs. otherness" divide. The more migration is framed as threat, the more the symbolic role grows.',
+   extra:'Pinyol-Jiménez (2021): migration policies become useful for diverting attention from other key issues — welfare state limits, inequality, democratic rights. They are weaponised to answer questions they were never designed to address.'},
+  {id:15,emoji:'🌍',cat:'frame',sz:'md',
+   term:'Imagined Community (Anderson) Applied to Migration',
+   def:'Benedict Anderson (1983): nations are "imagined communities." Migration policy, by determining who enters and how, is therefore a powerful symbolic tool for constructing national identity. The "dantesque" vocabulary — masses, waves, invasions (Atak & Simeon 2018) — builds an imaginary that legitimises border-centred governance.',
+   extra:'The data contradicts the imaginary: most current migration flows are REGIONAL, and south-south mobility remains particularly dynamic. But the imaginary is so consolidated that counter-data has little traction.'},
+
+  // GOVERNANCE & POLICY
+  {id:16,emoji:'🌐',cat:'gov',sz:'lg',
+   term:'Externalisation of Asylum',
+   def:'EU strategy of shifting asylum responsibility beyond its borders. Two flagship examples: the EU-Turkey Declaration (making Turkey the main receiver of Syrian refugees heading to the EU) and the Danish proposal to examine asylum requests in third countries. A "dereliction of international obligations" toward the right of asylum.',
+   extra:'Pérez-Ramírez & Pinyol-Jiménez (2020): the EU-Turkey deal entailed "rights violations, externalisation, and dependence." Protection of fundamental rights is replaced by protection of the territory, national security, or the welfare state.'},
+  {id:17,emoji:'🏝️',cat:'gov',sz:'lg',
+   term:'Hotspots & the Reception Crisis',
+   def:'Temporary transit centres for asylum seekers in Italy and Greece — supposed to streamline processing but instead "denaturalise reception" and chronify extreme vulnerability (e.g. Greek camps). The mandatory EU relocation scheme reached less than 40% of its targets, exposing the lack of internal solidarity within the EU.',
+   extra:'Neocleous & Kastrinou (2016) describe hotspots as a "police war against the migrant." Hotspots became a structural feature of the EU asylum regime under the Dublin system and now the Pact on Migration and Asylum.'},
+  {id:18,emoji:'📜',cat:'gov',sz:'lg',
+   term:'EU Pact on Migration & Asylum',
+   def:'EU framework for distributing asylum responsibility (successor to Dublin). Garcés (BRIDGES): the Pact "owes more to electoral mindsets in each member state than to a firm resolve to make it work." Once an issue is politicised and polarised, "narratives lose touch with reality" and policy becomes "mere gesturing."',
+   extra:'Illustrates the pointer "Visibility and public policy do not always make good bedfellows" — slow, deliberate, behind-closed-doors analysis often produces better policy than high-visibility debate.'},
+  {id:19,emoji:'📵',cat:'gov',sz:'md',
+   term:'Failure of Deterrence Campaigns',
+   def:'Trauner & Brekke (BRIDGES) study of EU-funded information campaigns in The Gambia and Turkey deterring migration via three arguments: (1) opportunities exist at home, (2) the journey is dangerous, (3) life in Europe is harder than imagined. Despite increased funding, campaigns failed — messages clashed with potential migrants\' lived experience.',
+   extra:'Lesson: "to be convincing, first you must listen." Narratives that lack consistency with the audience\'s reality cannot succeed. Conversely, far-right narratives resonate because they identify real sources of discontent (Krastev & Leonard).'},
+  {id:20,emoji:'✅',cat:'gov',sz:'sm',
+   term:'2024 Spanish Regularisation',
+   def:'In late 2024, regularisation conditions in Spain were quietly relaxed "with no great debate or challenge" — even as the far right occupied increasing space. Garcés cites it as proof that, even in polarised climates, "certain policies sometimes manage to fly under the radar" when narrative noise is allowed to die down.',
+   extra:'A practical illustration of pointer #8: visibility and good policy are not always compatible. Slow, behind-the-scenes consensus-building may achieve more progressive outcomes than public confrontation.'},
+
+  // BARCELONA CASE
+  {id:21,emoji:'👶',cat:'bcn',sz:'lg',
+   term:'Catalan Fertility Collapse',
+   def:'Catalonia\'s fertility rate is 1.1 — about half of replacement level, similar to Spain, and one of Europe\'s lowest. LOWER than Japan (1.2). The natural balance is roughly –30,000 per year (deaths exceed births by double for people of Spanish/Catalan origin). Foreign-origin balance: 6 births per death.',
+   extra:'Narberhaus, "La Barcelona de los inmigrados" (2025). Data from Ayuntamiento de Barcelona 2024 and Observatorio Demográfico CEU-CEFAS. More than 100 schools across Catalonia are slated to close.'},
+  {id:22,emoji:'🏙️',cat:'bcn',sz:'lg',
+   term:'Barcelona Demographic Turnover',
+   def:'Between 1996–2024 Barcelona\'s population rose 1.5→1.7M, but the city LOST ~400,000 Catalan/Spanish-origin residents and GAINED ~600,000 foreign-origin residents. 80% of new inhabitants since 2023 are foreign. In 2022, 49% of babies had mothers born outside Spain. In 2023, 53% of male residents aged 20–39 were born abroad.',
+   extra:'Narberhaus argues Barcelona is heading toward London\'s situation (only 37% "White British"). In Manresa, 34% of 2022 babies had Moroccan origins; in Tarragona 20%; in Martorell and Mataró over 20%.'},
+  {id:23,emoji:'🏘️',cat:'bcn',sz:'lg',
+   term:'The "Absurd" Housing Problem',
+   def:'Narberhaus\'s polemical framing: Barcelona\'s population growth — and thus the housing crisis itself — is "practically exclusively" due to foreign immigration. Without it, "there would be no housing crisis and it would not even be necessary to build new neighbourhoods." He calls it "absurd" that a country with population decline experiences a construction boom.',
+   extra:'Contested claim: links housing pressure directly to immigration while ignoring tourism, financialisation, short-term rentals, and the share of "expats" (~100,000 from "northern" countries with high purchasing power). His proposed remedy: a 25% tax on rent/purchase by non-tax-residents.'},
+  {id:24,emoji:'📉',cat:'bcn',sz:'md',
+   term:'Putnam\'s "Hunkering Down" (cited by Narberhaus)',
+   def:'In Bowling Alone, Robert Putnam argued that high levels of ethnic diversity tend to make people "hunker down" — becoming less trusting (even of their own group), less altruistic, less cooperative, less likely to make friends, and less likely to participate in community activities.',
+   extra:'Note: this is a CONTESTED claim. Narberhaus deploys it to argue that multicultural society erodes social trust. Subsequent research has nuanced and challenged Putnam\'s findings; longer time horizons and other variables matter.'},
+  {id:25,emoji:'📚',cat:'bcn',sz:'md',
+   term:'Caldwell — The European Revolution',
+   def:'US journalist Christopher Caldwell\'s 2009 book asks: "Can Europe Be the Same with a Different People?" His answer: clearly NO. Caldwell argues European "integration" no longer means helping migrants adapt or assimilate — it means managing the sensitivities of ethnic groups in a multicultural society.',
+   extra:'Argued by Caldwell — and embraced by Narberhaus to support a pessimistic forecast for Barcelona. The author cites David Betz (King\'s College) on possible "civil war" in France/UK within five years — a highly contested prognosis.'},
+
+  // ALTERNATIVES & OUTLOOK
+  {id:26,emoji:'🎯',cat:'alt',sz:'lg',
+   term:'The Persuadable Middle',
+   def:'BRIDGES pointer #7: "We must look beyond those who think like we do." Polls show only 25% of European citizens express negative attitudes toward immigration. Most are ambivalent and receptive to being convinced. Dennison: most people don\'t see immigration as a problem per se — they perceive a lack of control linked to malfunctioning policies.',
+   extra:'Implication: convincing requires rethinking language. Technocratic, academic, or activist jargon builds "inwardly indulgent communities" but is "outwardly irrelevant." Listening is the precondition for genuine dialogue.'},
+  {id:27,emoji:'🤝',cat:'alt',sz:'lg',
+   term:'Mobility With Rights',
+   def:'Pinyol-Jiménez\'s call: move beyond frameworks that treat immigration and asylum as threats. Migration policies must "manage mobility WITH rights, from origin to destination," establishing multilateral dialogues that overcome securitisation and externalisation. Must rebuild capacity to incorporate newcomers and transform societies to be genuinely inclusive.',
+   extra:'A reply to de Lucas\'s call (2017) for an "authentic Politics of migration" — one that guarantees protection of fundamental rights and liberties for all, including those in administrative irregularity. The route back to "a shared consciousness of Humanity."'},
+  {id:28,emoji:'🛠️',cat:'alt',sz:'lg',
+   term:'PorCausa Toolkit for Alternative Narratives',
+   def:'BRIDGES partner PorCausa\'s toolkit recommendations: (1) step OUTSIDE the dominant narrative frame; (2) avoid reactive arguments; (3) stop the ubiquitous "us vs. them" distinction; (4) move beyond abstract human-rights discourses; (5) appeal to what unites us emotionally; (6) address fears so everyone feels heard; (7) propose alternatives grounded in specifics and local environment.',
+   extra:'Targeted at civil society organisations. Combined with Du Bois\'s insight (The Souls of Black Folk, 1903) on "speaking and writing to convince others" — using language that BOTH sides understand, with distinct but converging messages.'},
+  {id:29,emoji:'⏰',cat:'alt',sz:'md',
+   term:'Moments That Change Everything (Pointer #9)',
+   def:'Crisis moments are when "our way of describing the world is most susceptible to change." Conflicting narratives compete; new consensuses form. Once a consensus stabilises (e.g. framing an individual attack as "irregular immigration" rather than "mental health"), reversing the focus is very hard. Being silent in such moments forfeits the chance to shape the next paradigm.',
+   extra:'Examples: post-2015 jihadist attacks led France to "declare war on terrorism." Failing to participate in the initial proliferation of explanations means missing the window to shape the new normal. Timing is part of the strategy.'},
+  {id:30,emoji:'🏛️',cat:'alt',sz:'md',
+   term:'Transform Reality, Not Just Narrative (Pointer #10)',
+   def:'BRIDGES\'s closing thesis: "Changing narratives is important, but it will be for naught if reality does not change with them." The best way to address discontent about immigration is to tackle the causes of that discontent through public policy — universal access to housing, functioning public services, attending to those who feel overlooked by the state.',
+   extra:'Stop using immigration as a "political football." Putting on a show of control with narratives and token policies — only to paralyse real measures — is "the worst way to go about it." Narratives must be a vehicle for policy change, not a substitute for it.'},
+];
+
+const catName={
+  narr:'Migration Narratives',rights:'Rights, Asylum & Citizenship',frame:'Framing Concepts',
+  gov:'Governance & Policy',bcn:'Barcelona Case',alt:'Alternatives & Outlook'
+};
+
+let deck=[...cards],idx=0,knownIds=new Set(),againIds=new Set(),revealed=false;
+
+function setMode(m){
+  document.getElementById('fc-view').classList.toggle('on',m==='fc');
+  document.getElementById('pin-view').classList.toggle('on',m==='pin');
+  document.getElementById('btn-fc').classList.toggle('active',m==='fc');
+  document.getElementById('btn-pin').classList.toggle('active',m==='pin');
+  if(m==='pin') buildPin();
+}
+function render(){
+  const done=document.getElementById('done-screen'),box=document.getElementById('card-box'),actRow=document.getElementById('action-row');
+  if(deck.length===0){box.style.display='none';actRow.classList.remove('show');done.classList.add('show');const k=knownIds.size,a=againIds.size;document.getElementById('done-msg').textContent=`You knew ${k} card${k!==1?'s':''} and are still studying ${a}. `+(a===0?'Perfect score! 🏆':'Keep reviewing the marked ones!');updateProgress();return;}
+  done.classList.remove('show');box.style.display='';actRow.classList.remove('show');revealed=false;
+  const c=deck[idx];
+  document.getElementById('card-front').innerHTML=`<div class="c-emoji">${c.emoji}</div><span class="c-cat ${c.cat}">${catName[c.cat]}</span><div class="c-term">${c.term}</div><div class="c-hint">👆 Click to reveal definition</div>`;
+  document.getElementById('card-back').className='card-back';
+  document.getElementById('card-back').innerHTML=`<div class="b-header"><span class="b-emoji">${c.emoji}</span><div><span class="b-cat ${c.cat}">${catName[c.cat]}</span><div class="b-term">${c.term}</div></div></div><div class="divider"></div><div class="b-def">${c.def.replace(/\n/g,'<br>')}</div>${c.extra?`<div class="b-extra">${c.extra}</div>`:''}`;
+  document.getElementById('card-box').className='card-box '+c.cat;
+  updateProgress();
+}
+function updateProgress(){
+  const total=cards.length,done=knownIds.size;
+  document.getElementById('prog-text').textContent=deck.length>0?`Card ${idx+1} of ${deck.length} remaining`:'Done!';
+  document.getElementById('prog-fill').style.width=(done/total*100)+'%';
+  document.getElementById('s-know').textContent=knownIds.size;document.getElementById('s-again').textContent=againIds.size;document.getElementById('s-left').textContent=deck.length;
+}
+function flipCard(){if(deck.length===0)return;if(!revealed){revealed=true;document.getElementById('card-back').classList.add('show');document.getElementById('action-row').classList.add('show');}else{revealed=false;document.getElementById('card-back').classList.remove('show');document.getElementById('action-row').classList.remove('show');}}
+function markKnow(){const c=deck[idx];knownIds.add(c.id);againIds.delete(c.id);deck.splice(idx,1);if(idx>=deck.length&&deck.length>0)idx=0;render();}
+function markAgain(){const c=deck[idx];againIds.add(c.id);deck.splice(idx,1);deck.push(c);if(idx>=deck.length)idx=0;render();}
+function nextCard(){if(deck.length===0)return;idx=(idx+1)%deck.length;render();}
+function prevCard(){if(deck.length===0)return;idx=(idx-1+deck.length)%deck.length;render();}
+function shuffle(){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}idx=0;render();}
+function restart(){deck=[...cards];knownIds.clear();againIds.clear();idx=0;document.getElementById('done-screen').classList.remove('show');document.getElementById('card-box').style.display='';render();}
+function buildPin(){
+  const grid=document.getElementById('pin-grid');grid.innerHTML='';
+  const order={lg:0,md:1,sm:2};
+  [...cards].sort((a,b)=>order[a.sz]-order[b.sz]).forEach(c=>{
+    const p=document.createElement('div');p.className=`pin sz-${c.sz} ${c.cat}`;
+    p.innerHTML=`<div class="pin-body"><span class="p-cat ${c.cat}">${catName[c.cat]}</span><span class="p-emoji">${c.emoji}</span><div class="p-term">${c.term}</div><div class="p-def">${c.def.replace(/\n/g,'<br>')}</div>${c.extra?`<div class="p-extra">${c.extra}</div>`:''}</div>`;
+    grid.appendChild(p);
+  });
+}
+render();
+</script>
+</body>
+</html>

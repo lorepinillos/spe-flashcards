@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session 4 — Racism, Power & Identity · Flashcards</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f2ec;
+      --shadow: 0 2px 16px rgba(60,40,10,0.1);
+      --shadow-hover: 0 8px 32px rgba(60,40,10,0.2);
+
+      --amber:    #f0d8a0;
+      --amber-t:  #5a3a00;
+      --sienna:   #e8c4a0;
+      --sienna-t: #6a2a08;
+      --olive:    #d0e0b0;
+      --olive-t:  #2a4a10;
+      --teal:     #b8d8d8;
+      --teal-t:   #0a3838;
+      --rose:     #f0ccd8;
+      --rose-t:   #6a1030;
+      --slate:    #c8d4e0;
+      --slate-t:  #182840;
+      --lav:      #dcd0f0;
+      --lav-t:    #381868;
+      --blush:    #f0d0c0;
+      --blush-t:  #5a1808;
+      --gold:     #f0eacc;
+      --gold-t:   #4a3800;
+      --green:    #c8e8c8;
+      --green-t:  #0a4020;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); font-family: 'Inter', sans-serif; color: #180e04; min-height: 100vh; }
+
+    header {
+      text-align: center;
+      padding: 52px 24px 36px;
+      background: linear-gradient(135deg, #f5f2ec 0%, #ede0c8 100%);
+      border-bottom: 1px solid rgba(100,60,10,0.15);
+    }
+    header .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #8a5a1a; margin-bottom: 10px; }
+    header h1 { font-family: 'Playfair Display', serif; font-size: clamp(26px, 5vw, 46px); font-weight: 700; color: #180e04; line-height: 1.15; margin-bottom: 12px; }
+    header h1 em { font-style: italic; color: #7a3808; }
+    header p { font-size: 14px; color: #6a5030; max-width: 540px; margin: 0 auto 22px; line-height: 1.6; }
+
+    .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0 24px 10px; }
+    .chip { padding: 6px 16px; border-radius: 100px; font-size: 12px; font-weight: 500; cursor: pointer; border: 1.5px solid rgba(120,70,10,0.22); background: white; color: #4a3010; transition: all 0.2s; }
+    .chip:hover, .chip.active { background: #1e1008; color: white; border-color: #1e1008; }
+
+    .stats { text-align: center; font-size: 12px; color: #8a6840; padding: 8px 24px 28px; letter-spacing: 0.04em; }
+    .stats span { color: #4a3010; font-weight: 600; }
+
+    .board { column-count: 4; column-gap: 18px; padding: 0 24px 60px; max-width: 1400px; margin: 0 auto; }
+    @media (max-width: 1200px) { .board { column-count: 3; } }
+    @media (max-width: 860px)  { .board { column-count: 2; } }
+    @media (max-width: 540px)  { .board { column-count: 1; } }
+
+    .card { break-inside: avoid; margin-bottom: 18px; border-radius: 16px; background: #fff; box-shadow: var(--shadow); transition: transform 0.25s, box-shadow 0.25s; overflow: hidden; position: relative; }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .card.hidden { display: none; }
+
+    .card-band { height: 6px; }
+    .card-body { padding: 18px 20px 20px; }
+    .rank { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; font-size: 11px; font-weight: 700; margin-bottom: 10px; }
+    .tag { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; margin-bottom: 12px; margin-left: 6px; }
+    .concept { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; line-height: 1.25; margin-bottom: 8px; color: #100804; }
+    .author { font-size: 11px; font-weight: 500; color: #8a6840; margin-bottom: 10px; font-style: italic; }
+    .definition { font-size: 13px; line-height: 1.65; color: #281808; }
+    .formula { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: rgba(100,60,10,0.05); font-size: 12.5px; font-style: italic; line-height: 1.55; color: #381808; border-left: 3px solid rgba(100,60,10,0.2); }
+    .vs-table { margin-top: 12px; width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    .vs-table th { padding: 5px 8px; text-align: left; font-weight: 600; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: #6a4820; border-bottom: 1px solid rgba(100,60,10,0.12); }
+    .vs-table td { padding: 5px 8px; vertical-align: top; color: #281808; border-bottom: 1px solid rgba(100,60,10,0.06); }
+    .vs-table tr:last-child td { border-bottom: none; }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .pill { padding: 4px 10px; border-radius: 100px; font-size: 11.5px; font-weight: 500; background: rgba(100,60,10,0.07); color: #281808; }
+    .likelihood { position: absolute; top: 16px; right: 16px; font-size: 10px; color: #b87820; letter-spacing: 1px; }
+
+    .theme-racism .card-band { background: linear-gradient(90deg, #b84020, #e09060); }
+    .theme-racism .rank { background: var(--sienna); color: var(--sienna-t); }
+    .theme-racism .tag  { background: var(--sienna); color: var(--sienna-t); }
+
+    .theme-power .card-band { background: linear-gradient(90deg, #6030a8, #a870e0); }
+    .theme-power .rank { background: var(--lav); color: var(--lav-t); }
+    .theme-power .tag  { background: var(--lav); color: var(--lav-t); }
+
+    .theme-history .card-band { background: linear-gradient(90deg, #c07818, #e8b860); }
+    .theme-history .rank { background: var(--amber); color: var(--amber-t); }
+    .theme-history .tag  { background: var(--amber); color: var(--amber-t); }
+
+    .theme-wealth .card-band { background: linear-gradient(90deg, #186888, #58a8c8); }
+    .theme-wealth .rank { background: var(--teal); color: var(--teal-t); }
+    .theme-wealth .tag  { background: var(--teal); color: var(--teal-t); }
+
+    .theme-theory .card-band { background: linear-gradient(90deg, #308848, #78c888); }
+    .theme-theory .rank { background: var(--olive); color: var(--olive-t); }
+    .theme-theory .tag  { background: var(--olive); color: var(--olive-t); }
+
+    .theme-culture .card-band { background: linear-gradient(90deg, #d09018, #f0d060); }
+    .theme-culture .rank { background: var(--gold); color: var(--gold-t); }
+    .theme-culture .tag  { background: var(--gold); color: var(--gold-t); }
+
+    .theme-neoliberal .card-band { background: linear-gradient(90deg, #c03060, #e870a0); }
+    .theme-neoliberal .rank { background: var(--rose); color: var(--rose-t); }
+    .theme-neoliberal .tag  { background: var(--rose); color: var(--rose-t); }
+
+    .theme-policy .card-band { background: linear-gradient(90deg, #385888, #7898c8); }
+    .theme-policy .rank { background: var(--slate); color: var(--slate-t); }
+    .theme-policy .tag  { background: var(--slate); color: var(--slate-t); }
+
+    .theme-antiracism .card-band { background: linear-gradient(90deg, #188848, #58c888); }
+    .theme-antiracism .rank { background: var(--green); color: var(--green-t); }
+    .theme-antiracism .tag  { background: var(--green); color: var(--green-t); }
+
+    footer { text-align: center; padding: 28px; font-size: 12px; color: #a08060; border-top: 1px solid rgba(100,60,10,0.12); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">ESADE · C8 · Session 4</div>
+  <h1>Racism, Power &amp;<br/><em>Identity</em></h1>
+  <p>45 flashcards ordered by exam likelihood — most critical concepts first. Filter by category to study specific themes.</p>
+</header>
+
+<div class="filters">
+  <button class="chip active" onclick="filterCards('all',event)">All (45)</button>
+  <button class="chip" onclick="filterCards('racism',event)">Racism</button>
+  <button class="chip" onclick="filterCards('power',event)">Power</button>
+  <button class="chip" onclick="filterCards('history',event)">History of Race</button>
+  <button class="chip" onclick="filterCards('wealth',event)">Racial Wealth Gap</button>
+  <button class="chip" onclick="filterCards('theory',event)">Theory</button>
+  <button class="chip" onclick="filterCards('culture',event)">Culture &amp; Identity</button>
+  <button class="chip" onclick="filterCards('neoliberal',event)">Neoliberalism</button>
+  <button class="chip" onclick="filterCards('policy',event)">Policy</button>
+  <button class="chip" onclick="filterCards('antiracism',event)">Anti-Racism</button>
+</div>
+<div class="stats">Showing <span id="count">45</span> of 45 cards · ordered by exam relevance</div>
+
+<main class="board" id="board">
+
+  <!-- 1 -->
+  <div class="card theme-racism" data-cat="racism">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">1</span><span class="tag">Racism</span></div>
+      <div class="concept">Episodic vs. Systemic/Institutional Racism</div>
+      <div class="author">Session 4 Slides · Macpherson (1999)</div>
+      <div class="definition">Two fundamentally different forms of racism requiring different analytical tools:</div>
+      <table class="vs-table">
+        <tr><th></th><th>Episodic Racism</th><th>Systemic/Institutional Racism</th></tr>
+        <tr><td>Visibility</td><td>Visible; receives most attention</td><td>Normalised; less visible; more sinister</td></tr>
+        <tr><td>Nature</td><td>Individual acts, incidents</td><td>Embedded in processes, structures, institutions</td></tr>
+        <tr><td>Example</td><td>George Floyd / police violence</td><td>Racially biased sentencing; redlining</td></tr>
+        <tr><td>Relation</td><td>Tip of the iceberg</td><td>The massive underwater structure</td></tr>
+      </table>
+      <div class="formula">Key insight: systemic racism is the structural foundation that produces episodic racism. Fighting individual incidents without addressing the system is insufficient.</div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="card theme-racism" data-cat="racism">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">2</span><span class="tag">Racism</span></div>
+      <div class="concept">Institutional Racism — Macpherson Definition</div>
+      <div class="author">Sir William Macpherson, Stephen Lawrence Inquiry (1999)</div>
+      <div class="definition">Context: UK public inquiry into the Metropolitan Police's failure to properly investigate the murder of <strong>Stephen Lawrence</strong> (22 April 1993, a young Black man murdered by white youths). Macpherson concluded the Met was "institutionally racist" even though individual officers may not have been deliberately prejudiced.</div>
+      <div class="formula">"The collective failure of an organisation to provide an appropriate and professional service to people because of their colour, culture, or ethnic origin. It can be seen or detected in processes, attitudes and behaviours which amount to discrimination through <strong>unwitting prejudice, ignorance, thoughtlessness and racist stereotyping</strong> which disadvantage minority ethnic people." — Macpherson, 1999</div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="card theme-power" data-cat="power">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">3</span><span class="tag">Power</span></div>
+      <div class="concept">Three Faces of Power</div>
+      <div class="author">Dahl (1957) · Nussbaum (2000) · Lukes (2005)</div>
+      <div class="definition">Three increasingly insidious dimensions of power:</div>
+      <table class="vs-table">
+        <tr><th>Face</th><th>Author</th><th>Definition</th></tr>
+        <tr><td><strong>1st</strong></td><td>R. Dahl (1957)</td><td>"A has power over B to the extent that he can get B to do something that B would not otherwise do." — Visible, coercive, direct.</td></tr>
+        <tr><td><strong>2nd</strong></td><td>Nussbaum (2000)</td><td>Structural conditions shape preferences — when someone raised with no rights "endorses" her own subordination, this is not free consent. Invisible power over options.</td></tr>
+        <tr><td><strong>3rd</strong></td><td>Lukes (2005)</td><td>Power shapes minds so that people don't know they are oppressed. "The most supreme and insidious exercise of power."</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="card theme-power" data-cat="power">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">4</span><span class="tag">Power</span></div>
+      <div class="concept">Lukes — Third Face of Power</div>
+      <div class="author">Steven Lukes, <em>Power: A Radical View</em> (2005)</div>
+      <div class="definition">The most insidious form of power: preventing people from having grievances by <strong>shaping their perceptions, cognitions and preferences</strong> so that they accept their role in the existing order — because they cannot see an alternative, see it as natural/unchangeable, or see it as divinely ordained.</div>
+      <div class="formula">"Is it not the most supreme and insidious exercise of power to prevent people, to whatever degree, from having grievances by shaping their perceptions, cognitions and preferences in such a way that they accept their role in the existing order of things, either because they can see or imagine no alternative to it, or because they see it as natural and unchangeable, or because they value it as divinely ordained and beneficial?" — Lukes, 2005</div>
+      <div class="formula" style="margin-top:8px;">"Torturing bodies is less effective than moulding minds." — Session 4 Slides</div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="card theme-history" data-cat="history">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">5</span><span class="tag">History of Race</span></div>
+      <div class="concept">Race as Social Construction</div>
+      <div class="author">Suzanne Plihcik · Nell Irvin Painter · Scene on Radio</div>
+      <div class="definition">The scientific consensus: humans are <strong>99.9% genetically identical</strong>. There is more genetic variation <em>within</em> so-called racial groups than <em>across</em> them. There is more genetic variation in a flock of penguins than in the human race. Race is therefore "anthropological nonsense" from a biological standpoint — yet it is "powerfully real" socially and politically because it was <strong>deliberately constructed</strong> by Western colonial powers.</div>
+      <div class="formula">Conclusion: "Race is not real, but racism is." Race as a biological category does not exist; race as a social and political category has devastating real-world consequences.</div>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="card theme-history" data-cat="history">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">6</span><span class="tag">History of Race</span></div>
+      <div class="concept">Exploitation Precedes Racist Ideology — Kendi's Reversal</div>
+      <div class="author">Ibram X. Kendi · Scene on Radio</div>
+      <div class="definition">The traditional (and wrong) narrative: ignorance and prejudice led to slavery and exploitation. <strong>Kendi's corrected narrative:</strong> colonisers <em>first</em> wanted cheap labour and enslaved people — <em>then</em> deployed racist ideas to justify the dehumanisation.</div>
+      <div class="formula"><strong>Wrong order:</strong> prejudice → slavery<br/><strong>Correct order:</strong> desire for exploitation → slavery → racist ideology invented to justify it</div>
+      <div class="definition" style="margin-top:8px;">Key figure: <strong>Gomes Eanes de Zurara</strong> — commissioned by the King of Portugal in 1453 to justify Prince Henry the Navigator's exclusive African slave trade. First person to group all enslaved Africans into one "inferior people." Kendi: "slave traders commissioned the invention of codified racist ideas."</div>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="card theme-wealth" data-cat="wealth">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">7</span><span class="tag">Racial Wealth Gap</span></div>
+      <div class="concept">Racial Wealth Gap (US)</div>
+      <div class="author">Senator Cory Booker · racial_wealth_gap_notes</div>
+      <div class="definition"><strong>Wealth = Assets + Savings − Debt</strong> (NOT the same as income). Accumulated over time and passed across generations.</div>
+      <div class="formula">US median household wealth:<br/>White households: <strong>$171,000</strong><br/>Black households: <strong>$17,600</strong><br/>Ratio: White households have <strong>9.7× more wealth</strong></div>
+      <div class="definition" style="margin-top:8px;">The gap is <em>not</em> the result of personal choices or cultural differences. It is the direct outcome of <strong>deliberate government policy</strong>: refusal to redistribute land after slavery, redlining, and predatory subprime lending. Each policy created the gap and made the next gap harder to close.</div>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="card theme-wealth" data-cat="wealth">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">8</span><span class="tag">Racial Wealth Gap</span></div>
+      <div class="concept">Redlining</div>
+      <div class="author">FHA (New Deal era) · racial_wealth_gap_notes</div>
+      <div class="definition">The Federal Housing Administration (FHA) during the New Deal era rated neighbourhoods by "risk" — defining risk by <strong>race</strong>. Black neighbourhoods were marked in red on maps ("redlined"). Banks denied loans to anyone in redlined areas, keeping Black families from buying homes and building equity while white families accumulated intergenerational wealth.</div>
+      <div class="pill-list">
+        <span class="pill">Shaped where people lived</span>
+        <span class="pill">Determined school quality</span>
+        <span class="pill">Affected neighbourhood safety</span>
+        <span class="pill">Controlled job access</span>
+        <span class="pill">Suppressed property values</span>
+      </div>
+      <div class="formula">Housing is ~2/3 of household wealth. The New Deal built the American middle class — but only for white families.</div>
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="card theme-wealth" data-cat="wealth">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">9</span><span class="tag">Racial Wealth Gap</span></div>
+      <div class="concept">40 Acres and a Mule — The Broken Promise</div>
+      <div class="author">Sen. Cory Booker · racial_wealth_gap_notes</div>
+      <div class="definition">A pivotal turning point in the construction of the racial wealth gap:</div>
+      <div class="formula">
+        <strong>1865:</strong> Gen. Sherman's Special Field Order No. 15 — promised 40 acres per freed family. Lincoln approved.<br/>
+        <strong>1865:</strong> Lincoln assassinated. President Andrew Johnson <strong>reverses the order</strong>. Freed slaves evicted from the land.<br/>
+        <strong>Result:</strong> White Americans kept 246 years of accumulated wealth from enslaved labour. Black Americans started from <strong>zero</strong> — and were denied the promised land.<br/>
+        <strong>Compounding:</strong> $100 invested in 1863 at ~7% annual return = <strong>$3.5 million today</strong>. A 160-year head start.
+      </div>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="card theme-racism" data-cat="racism">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">10</span><span class="tag">Racism</span></div>
+      <div class="concept">Unconscious Bias</div>
+      <div class="author">Elias (2021) · Banks &amp; Ford (2008) · Bertrand &amp; Mullainathan (2004)</div>
+      <div class="definition">Racial biases that <strong>shape social outcomes without the person's awareness</strong> of the motives behind their choices. Humans have a propensity to like/dislike others based on personal affinity, commonality, and self-interest — without rational justification. Yet unconscious racial biases often determine social outcomes for various groups.</div>
+      <div class="formula"><strong>Key study (Bertrand &amp; Mullainathan, 2004):</strong> CVs with identical qualifications sent to employers — those with "white-sounding" names (Emily, Greg) received 50% more callbacks than those with "Black-sounding" names (Lakisha, Jamal).</div>
+    </div>
+  </div>
+
+  <!-- 11 -->
+  <div class="card theme-culture" data-cat="culture">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">11</span><span class="tag">Culture &amp; Identity</span></div>
+      <div class="concept">Culture — Definition &amp; Functions</div>
+      <div class="author">Session 4 Slides (Sociology I)</div>
+      <div class="definition">"The set of ways of thinking, feeling, and acting that are shared by a society." Functions: allows survival; gives meaning to members of a group. Metaphor: <strong>"the glasses we use to understand the world"</strong> — with two functions: (1) <em>cognitive</em> (how we perceive) and (2) <em>axiological</em> (how we evaluate/assign value). Critical point: these glasses are <strong>socially constructed</strong> — and we are usually unaware we wear them. This invisibility is what makes culture powerful.</div>
+    </div>
+  </div>
+
+  <!-- 12 -->
+  <div class="card theme-culture" data-cat="culture">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">12</span><span class="tag">Culture &amp; Identity</span></div>
+      <div class="concept">Identity — Manuel Castells</div>
+      <div class="author">Manuel Castells · Session 4 Slides</div>
+      <div class="definition">"The process whereby a social actor recognises himself/herself and constructs meaning, above all by virtue of a particular <strong>cultural attribute</strong> (or set of attributes), disregarding other social structures such as power, wealth or status." — Castells<br/><br/>Key point: identity is constructed through cultural attributes, not structural positions. This means identity can be a site of resistance — people can construct identities that challenge dominant power structures.</div>
+    </div>
+  </div>
+
+  <!-- 13 -->
+  <div class="card theme-power" data-cat="power">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">13</span><span class="tag">Power</span></div>
+      <div class="concept">Power and Mind-Shaping</div>
+      <div class="author">Session 4 Slides</div>
+      <div class="definition">The most decisive and stable source of power is not coercion but the <strong>construction of meaning in people's minds</strong>. Key propositions from Session 4:</div>
+      <div class="pill-list">
+        <span class="pill">"The way people think determines the fate of the institutions, norms and values on which societies are organised"</span>
+        <span class="pill">"Few institutional systems can last long if they are based just on coercion"</span>
+        <span class="pill">"Torturing bodies is less effective than moulding minds"</span>
+        <span class="pill">Foucault: "Where there is power, there is resistance"</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14 -->
+  <div class="card theme-racism" data-cat="racism">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">14</span><span class="tag">Racism</span></div>
+      <div class="concept">Contemporary vs. Traditional Racism</div>
+      <div class="author">Dr. Amanuel Elias (CRIS, 2021)</div>
+      <div class="definition"></div>
+      <table class="vs-table">
+        <tr><th></th><th>Traditional Racism</th><th>Contemporary Racism</th></tr>
+        <tr><td>Basis</td><td>Perceived biological difference and superiority</td><td>Cultural differences; coded language</td></tr>
+        <tr><td>Expression</td><td>Overt: explicit prejudice, contempt, revulsion</td><td>Subtle, insidious, covert</td></tr>
+        <tr><td>Markers</td><td>Race, skin colour</td><td>Race, ethnicity, culture, religion, ancestry, nationality</td></tr>
+        <tr><td>Mechanism</td><td>Visible discrimination</td><td>Unconscious bias; statistical rationalism; meritocracy facade</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 15 -->
+  <div class="card theme-theory" data-cat="theory">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">15</span><span class="tag">Theory</span></div>
+      <div class="concept">Bauman — "Human Waste" &amp; Liquid Modernity</div>
+      <div class="author">Zygmunt Bauman · Session 4 Slides</div>
+      <div class="definition">Bauman argues that the production of <strong>"wasted lives"</strong> — migrants, refugees, and outcasts deemed "superfluous" — is an <em>inevitable outcome of modernisation</em>, not an aberration.</div>
+      <div class="formula">"The production of 'human waste' — or more precisely, wasted lives, the 'superfluous' populations of migrants, refugees and other outcasts — is an inevitable outcome of modernization." — Bauman<br/><br/>"In a liquid modern life there are no permanent bonds, and any that we take up for a time must be tied loosely so that they can be untied again, as quickly and as effortlessly as possible, when circumstances change." — Bauman</div>
+    </div>
+  </div>
+
+  <!-- 16 -->
+  <div class="card theme-theory" data-cat="theory">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">16</span><span class="tag">Theory</span></div>
+      <div class="concept">Sennett — "Who Needs Me?"</div>
+      <div class="author">Richard Sennett, <em>The Corrosion of Character</em> · Session 4</div>
+      <div class="definition">Sennett's central question for contemporary capitalism: <strong>"Who needs me?"</strong> — the question of whether anyone, any institution, values one's existence. In winner-take-all markets with high inequality and institutional indifference, most people receive the answer: <em>nobody</em>.</div>
+      <div class="formula">"The system radiates indifference. It does so in terms of the outcomes of human striving... It radiates indifference in the organisation of absence of trust, where there is no reason to be needed. And it does so through reengineering of institutions in which people are treated as disposable." — Sennett<br/><br/>Key concepts: winner-take-all markets; reification; disposability.</div>
+    </div>
+  </div>
+
+  <!-- 17 -->
+  <div class="card theme-neoliberal" data-cat="neoliberal">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">17</span><span class="tag">Neoliberalism</span></div>
+      <div class="concept">Neoliberal Globalization &amp; Economic Inequality</div>
+      <div class="author">Session 4 Slides · Oxfam (2026)</div>
+      <div class="definition">Neoliberal globalization = massive transfer of wealth upward. Key data:</div>
+      <div class="pill-list">
+        <span class="pill">Top 10% own ~82% of global wealth (2023)</span>
+        <span class="pill">Billionaire wealth: +81% since 2020</span>
+        <span class="pill">Billionaires 4,000× more likely to hold political office than ordinary people</span>
+        <span class="pill">Oxfam 2026: billionaire wealth jumped 16% in 2025 to $18.3 trillion — highest in history</span>
+        <span class="pill">Top 0.001% hold 3× the wealth of the poorest half of humanity</span>
+        <span class="pill">1 in 4 people don't regularly have enough to eat</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 18 -->
+  <div class="card theme-theory" data-cat="theory">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">18</span><span class="tag">Theory</span></div>
+      <div class="concept">Triangle of Social Change</div>
+      <div class="author">Session 4 Slides</div>
+      <div class="definition">A three-dimensional framework for understanding what enables and constrains social transformation:</div>
+      <div class="pill-list">
+        <span class="pill">1. Techno-economic (technical): What CAN be done?</span>
+        <span class="pill">2. Sociopolitical (structural/institutional): What do social norms and regulations say?</span>
+        <span class="pill">3. Cultural (values and ideas): What is good or accepted?</span>
+      </div>
+      <div class="formula">Machiavelli (1532): "There is no more delicate matter to take in hand, nor more dangerous to conduct, nor more doubtful in its success, than the creation of a new order. For the initiator has the enmity of all who would profit by preservation of the old institutions and merely lukewarm defenders in those who would gain by the new ones."</div>
+    </div>
+  </div>
+
+  <!-- 19 -->
+  <div class="card theme-racism" data-cat="racism">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">19</span><span class="tag">Racism</span></div>
+      <div class="concept">W.E.B. Du Bois — The Color Line</div>
+      <div class="author">W.E.B. Du Bois (1903) · Elias (2021)</div>
+      <div class="definition">Du Bois famously declared "the problem of the twentieth century is the problem of the <strong>color line</strong>" — the division between people of different racial and ethno-national backgrounds. After more than a century of wars, revolutions, and social movements, the colour line remains visible through <strong>perpetual ethnic and racial inequities, systemic racism, and racial hatred</strong>. It has also kept transforming: new forms of racism are becoming pervasive even as overt forms are delegitimised.</div>
+    </div>
+  </div>
+
+  <!-- 20 -->
+  <div class="card theme-history" data-cat="history">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">20</span><span class="tag">History of Race</span></div>
+      <div class="concept">Race in the Ancient World — NO Racial Categories</div>
+      <div class="author">Nell Irvin Painter · Scene on Radio</div>
+      <div class="definition">In ancient Greece, there was <strong>no concept of race</strong>. Greeks noticed skin colour (describing Ethiopians as having "burnt skin") but categorised people by <strong>culture</strong>, not biology. Non-Greeks were deemed inferior not because of skin colour or anything hereditary, but because of "where and how they lived." Ancient slavery was not race-based — Greeks, Romans, Vikings, and West African kingdoms all practiced slavery, enslaving people of every colour. The racialisation of slavery is a specifically modern, post-1450 phenomenon.</div>
+    </div>
+  </div>
+
+  <!-- 21 -->
+  <div class="card theme-racism" data-cat="racism">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">21</span><span class="tag">Racism</span></div>
+      <div class="concept">Super-Diversity</div>
+      <div class="author">Steven Vertovec (2007) · Elias (2021)</div>
+      <div class="definition">A concept originally describing the complex <strong>ethno-linguistic and religious composition of immigrants</strong> arriving in the UK — highlighting diverse legal statuses, demographic and labour market experiences after arrival. Super-diversity highlights that new migration patterns produced "variable combinations of these traits, but that their combinations produced <strong>new hierarchical social positions, statuses or stratifications</strong>." Can produce intergroup tensions undermining social capital (Putnam, 2007) but — if properly managed — may yield economic and social dividends.</div>
+    </div>
+  </div>
+
+  <!-- 22 -->
+  <div class="card theme-racism" data-cat="racism">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">22</span><span class="tag">Racism</span></div>
+      <div class="concept">Contemporary Racism — Six Manifestations</div>
+      <div class="author">Dr. Amanuel Elias (CRIS, 2021)</div>
+      <div class="definition">The key forms of racism in the 21st century:</div>
+      <div class="pill-list">
+        <span class="pill">1. Islamophobia</span>
+        <span class="pill">2. Anti-Semitism</span>
+        <span class="pill">3. Racism against migrants</span>
+        <span class="pill">4. Far-right extremism / Alt-Right</span>
+        <span class="pill">5. Cyber-racism</span>
+        <span class="pill">6. Neoliberal anti-multiculturalism</span>
+        <span class="pill">7. Xenophobic nationalism</span>
+      </div>
+      <div class="formula">Common thread: all express hostility to ethnic, cultural, or religious difference, with exclusionary characteristics — even when couched in non-racial language.</div>
+    </div>
+  </div>
+
+  <!-- 23 -->
+  <div class="card theme-racism" data-cat="racism">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">23</span><span class="tag">Racism</span></div>
+      <div class="concept">Islamophobia</div>
+      <div class="author">Said (2003) · Elias (2021)</div>
+      <div class="definition">Anti-Islam sentiment deeply rooted in Western history since medieval times, intensified dramatically following <strong>9/11 (2001)</strong>. The "War on Terror" legitimised the <strong>securitisation of immigration, policing, and media</strong> across the Global North. Drives culturally coded security and social policies.<br/><br/><strong>Edward Said's Orientalism (2003):</strong> critically demonstrated the othering, homogenising, and essentialist Western conception of Muslims across Asia and North Africa — framing the Middle East as exotic, backward, and threatening in contrast to a modern, rational West.</div>
+    </div>
+  </div>
+
+  <!-- 24 -->
+  <div class="card theme-wealth" data-cat="wealth">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">24</span><span class="tag">Racial Wealth Gap</span></div>
+      <div class="concept">Compounding Wealth Inequality</div>
+      <div class="author">racial_wealth_gap_notes · Sen. Booker</div>
+      <div class="definition">The most important mechanism for understanding why the racial wealth gap persists and widens: <strong>wealth grows exponentially over time</strong>, not linearly. A head start in 1865 translates to a massive gap 160 years later.</div>
+      <div class="formula">$100 invested in 1863 at ~7% annual return = <strong>$3.5 million today</strong>.<br/><br/>Implication: even if income inequality were fixed today, <strong>accumulated wealth inequality would persist for generations</strong>. Income and wealth are not the same thing. Education raises income; it does not automatically transfer accumulated wealth.</div>
+    </div>
+  </div>
+
+  <!-- 25 -->
+  <div class="card theme-wealth" data-cat="wealth">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">25</span><span class="tag">Racial Wealth Gap</span></div>
+      <div class="concept">Education Paradox</div>
+      <div class="author">racial_wealth_gap_notes</div>
+      <div class="definition">The commonly held belief that getting a college degree closes the racial wealth gap is <strong>contradicted by research</strong>:</div>
+      <table class="vs-table">
+        <tr><th>Group</th><th>Effect of college graduation on wealth</th></tr>
+        <tr><td>White graduates</td><td>Wealth <strong>increases</strong> after graduation</td></tr>
+        <tr><td>Black graduates</td><td>Wealth <strong>decreases</strong> after graduation</td></tr>
+      </table>
+      <div class="formula">Explanation: White graduates can rely on family financial networks (parental support, inheritance, cosigned loans). Black graduates often cannot — and may take on debt to support family members instead. Income ≠ wealth.</div>
+    </div>
+  </div>
+
+  <!-- 26 -->
+  <div class="card theme-policy" data-cat="policy">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">26</span><span class="tag">Policy</span></div>
+      <div class="concept">Racial Disparities in US Imprisonment</div>
+      <div class="author">Bureau of Justice Statistics, Prisoners in 2019 · Session 4 Slides</div>
+      <div class="definition">Empirical demonstration of systemic racism in the criminal justice system. At peak disparity (ages 35–39):</div>
+      <div class="formula">White men imprisoned per 100,000: <strong>958</strong><br/>Black men imprisoned per 100,000: <strong>4,832</strong><br/>Ratio: Black men are incarcerated at <strong>5× the rate</strong> of white men</div>
+      <div class="definition" style="margin-top:8px;"><strong>Chase Legleitner vs. Lamar Lloyd case:</strong> Same crime (armed robbery), same judge, same courthouse, same criminal background, identical scoresheet (138.2 points). Legleitner (white, 19): 2 years county jail. Lloyd (Black, 21): 26 years prison.</div>
+    </div>
+  </div>
+
+  <!-- 27 -->
+  <div class="card theme-neoliberal" data-cat="neoliberal">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">27</span><span class="tag">Neoliberalism</span></div>
+      <div class="concept">Neoliberal Anti-Multiculturalism</div>
+      <div class="author">Lentin &amp; Titley (2011) · Kymlicka (2013) · Elias (2021)</div>
+      <div class="definition">A form of racism that uses the language of liberal individualism — opposing "identity politics," "political correctness," and multicultural policies — to mask racially exclusionary agendas. Presenting multiculturalism as a "failed experiment" allows "anxieties concerning migration, globalization and the socio-political transformations wrought by neoliberal governance to be ordered and explained" (Lentin &amp; Titley, 2011). Critics: opposition to multiculturalism attacks social bonds and collective identities while maintaining the economic interests of privileged Anglo-Celtic and European populations.</div>
+    </div>
+  </div>
+
+  <!-- 28 -->
+  <div class="card theme-racism" data-cat="racism">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">28</span><span class="tag">Racism</span></div>
+      <div class="concept">Cyber-Racism</div>
+      <div class="author">Elias (2021) · Jakubowicz (2017)</div>
+      <div class="definition">The transformation of racism by the internet into a <strong>"global, digitally-connected phenomenon"</strong>. Hate groups (White supremacists, nationalists, Alt-Right, neo-Nazis) now gain access to worldwide audiences. The anonymising nature of the internet enables both overt and covert racism — one can "perpetrate racism from home, as another can be exposed to it while comfortably sitting in their living room." The COVID-19 pandemic produced a surge in cyber-racism worldwide.</div>
+    </div>
+  </div>
+
+  <!-- 29 -->
+  <div class="card theme-culture" data-cat="culture">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">29</span><span class="tag">Culture &amp; Identity</span></div>
+      <div class="concept">Pope Francis — Fratelli Tutti: Globalism &amp; Cultural Model</div>
+      <div class="author">Pope Francis, <em>Fratelli Tutti</em> · Session 4</div>
+      <div class="definition">Pope Francis argues that local conflicts and lack of interest in the common good are being <strong>instrumentalised by the global economy to enforce a single cultural model</strong>. This model divides people and nations, weakening the communal dimension of existence and assigning people the role of <strong>consumers or spectators</strong>. The advancement of this globalism benefits stronger regions while seeking to weaken vulnerable and poorest regions by making them more susceptible and dependent.</div>
+      <div class="formula">"Politics becomes increasingly fragile in the face of multinational economic powers... We are lonelier than ever in this world." — Pope Francis, <em>Fratelli Tutti</em></div>
+    </div>
+  </div>
+
+  <!-- 30 -->
+  <div class="card theme-neoliberal" data-cat="neoliberal">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★☆</div>
+      <div><span class="rank">30</span><span class="tag">Neoliberalism</span></div>
+      <div class="concept">Neoliberal Globalization — Impacts on Identity</div>
+      <div class="author">Session 4 Slides</div>
+      <div class="definition">Nine key social impacts of neoliberal globalisation on culture and identity:</div>
+      <div class="pill-list">
+        <span class="pill">1. Loss of control over our own lives</span>
+        <span class="pill">2. Search for sense and belonging</span>
+        <span class="pill">3. Construction of new identities and communities</span>
+        <span class="pill">4. Growing inequality</span>
+        <span class="pill">5. Lack of trust in central institutions</span>
+        <span class="pill">6. Global feeling of disenfranchisement</span>
+        <span class="pill">7. Emergence of far-right, racist, exclusionary movements</span>
+        <span class="pill">8. Disintegration of class consciousness into lifestyle/consumption patterns</span>
+        <span class="pill">9. Reification — people become products in the job market</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 31 -->
+  <div class="card theme-history" data-cat="history">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">31</span><span class="tag">History of Race</span></div>
+      <div class="concept">Aristotle's Climate Theory &amp; Human Hierarchy</div>
+      <div class="author">Ibram X. Kendi · Scene on Radio</div>
+      <div class="definition">Aristotle created early human hierarchies based on <strong>climate theory</strong> — arguing that people from certain climate zones are more or less suited to certain social roles. This provided an early proto-racial framework based on geography. However, Alcidamas and early Christian fathers countered with arguments for human equality. This shows that even in antiquity, hierarchical and egalitarian frameworks competed — the racialisation of these hierarchies is a specifically modern, colonial development.</div>
+    </div>
+  </div>
+
+  <!-- 32 -->
+  <div class="card theme-wealth" data-cat="wealth">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">32</span><span class="tag">Racial Wealth Gap</span></div>
+      <div class="concept">Subprime Lending Crisis &amp; 2008</div>
+      <div class="author">racial_wealth_gap_notes</div>
+      <div class="definition">Black borrowers were <strong>more likely to receive subprime loans</strong> even when they qualified for better rates — banks actively targeted Black churches to market risky financial products. The 2008 Financial Crisis hit Black communities disproportionately: <strong>Black communities lost 53% of their wealth</strong>. Government bailouts rescued financial institutions but NOT individual families. Wells Fargo settled a discriminatory lending lawsuit for $175 million — but communities were not made whole. Predatory lending after redlining: discrimination continued through new financial instruments.</div>
+    </div>
+  </div>
+
+  <!-- 33 -->
+  <div class="card theme-policy" data-cat="policy">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">33</span><span class="tag">Policy</span></div>
+      <div class="concept">FRA Survey — Black People in the EU</div>
+      <div class="author">EU Fundamental Rights Agency (FRA) · Session 4</div>
+      <div class="definition">Key findings from the FRA EU Minorities and Discrimination Survey:</div>
+      <div class="formula">
+        1 in 4 (25%) of Black people in Europe experience racial discrimination at work or when looking for a job.<br/><br/>
+        In some countries: <strong>76%</strong> of young Black people are not in work, education, or training (NEET) — vs. only 8% of the general population. A <strong>9.5× disparity</strong>.
+      </div>
+      <div class="definition" style="margin-top:8px;">Policy recommendations: diversity audits in workplaces; public sector recruitment drives targeting Black people; tackling xenophobic and racist discourse in media.</div>
+    </div>
+  </div>
+
+  <!-- 34 -->
+  <div class="card theme-policy" data-cat="policy">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">34</span><span class="tag">Policy</span></div>
+      <div class="concept">"Poshness Tests" — Elite Firm Recruitment</div>
+      <div class="author">Social Mobility and Child Poverty Commission · Session 4</div>
+      <div class="definition">A study of recruitment at 13 elite UK law, accountancy, and financial firms (appointing 45,000 top jobs annually). Findings: <strong>70% of jobs went to applicants from private or selective schools</strong> even though these schools educate only <strong>11% of the population</strong>. "Soft skills" — accent, mannerisms, personal style — are used as <strong>"proxies for talent"</strong>. This demonstrates that class discrimination (intersecting with race) operates through cultural signals rather than formal credentials, making it invisible yet systematic.</div>
+    </div>
+  </div>
+
+  <!-- 35 -->
+  <div class="card theme-policy" data-cat="policy">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">35</span><span class="tag">Policy</span></div>
+      <div class="concept">Multiculturalism vs. Interculturalism</div>
+      <div class="author">Council of Europe (2008) · Elias (2021)</div>
+      <div class="definition">Two competing policy paradigms for managing diverse societies:</div>
+      <table class="vs-table">
+        <tr><th></th><th>Multiculturalism</th><th>Interculturalism</th></tr>
+        <tr><td>Approach</td><td>Recognition and accommodation of distinct cultural groups</td><td>Active dialogue and exchange across cultural groups</td></tr>
+        <tr><td>Debate</td><td>Critics: creates ethnic enclaves; "failed experiment"</td><td>Supported by Council of Europe (2008)</td></tr>
+        <tr><td>Critique</td><td>Presenting it as "failed" serves anti-immigration agendas</td><td>May undervalue minority cultural autonomy</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 36 -->
+  <div class="card theme-racism" data-cat="racism">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">36</span><span class="tag">Racism</span></div>
+      <div class="concept">Whiteness Ideology</div>
+      <div class="author">Elias (2021) · Bhattacharyya et al. (2016)</div>
+      <div class="definition">"An ideology of <strong>white-centric identity</strong> that identifies whiteness as the default, normal, and standard racial identity." Whiteness ideology operates as a socio-political adhesive — uniting otherwise disparate groups around a common racial identity that serves the economic interests of privileged Anglo-Celtic and European populations in the Global North. Marxist critique: racism and whiteness interact within global neoliberalism to maintain existing socio-political hierarchy — racism becomes an organising principle of global capitalism.</div>
+    </div>
+  </div>
+
+  <!-- 37 -->
+  <div class="card theme-racism" data-cat="racism">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">37</span><span class="tag">Racism</span></div>
+      <div class="concept">Xenophobic Nationalism</div>
+      <div class="author">Elias (2021)</div>
+      <div class="definition">A manifestation of racism reflecting <strong>exclusionary nationalism</strong> — drawing together groups rejecting immigration, cultural diversity, and religious pluralism. Global trend: the sweeping rise of populist far-right parties to power in US, UK, Austria, Hungary, Israel, Russia, Brazil, India, and Australia. Mainly respond to local conditions but global factors become constant sources of inspiration for repackaging xenophobic racism. As economic conditions harden and political polarisation widens, racist behaviours are expected to increase.</div>
+    </div>
+  </div>
+
+  <!-- 38 -->
+  <div class="card theme-history" data-cat="history">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">38</span><span class="tag">History of Race</span></div>
+      <div class="concept">Linnaeus &amp; Blumenbach — Pseudoscientific Race</div>
+      <div class="author">Scene on Radio · Kendi</div>
+      <div class="definition">During the Enlightenment, scientists <strong>Carl Linnaeus</strong> and <strong>Johann Friedrich Blumenbach</strong> began sorting humans into distinct racial categories, providing pseudo-scientific labels — Caucasoid, Mongoloid, Negroid — that were taught as fact in textbooks until the mid-20th century. These categories were "only became science in the sense of anthropologists said that this is true in the 1940s" (Painter). They provided intellectual legitimacy for racial hierarchies that were already being used to justify colonial exploitation.</div>
+    </div>
+  </div>
+
+  <!-- 39 -->
+  <div class="card theme-antiracism" data-cat="antiracism">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">39</span><span class="tag">Anti-Racism</span></div>
+      <div class="concept">Black Lives Matter — Globalisation of Anti-Racism</div>
+      <div class="author">Elias (2021) · Session 4</div>
+      <div class="definition">BLM exemplifies how anti-racism can travel globally via the same digital infrastructure as racism itself. Drew <strong>global solidarity with unprecedented symbolic actions</strong> across platforms and nations. Shows that the global transmission of racism has an antithesis in the globalisation of anti-racism. Historical roots: Rosa Parks (1955 bus boycott), Martin Luther King's marches — individual acts of resistance against systemic racism that catalysed mass movements.</div>
+    </div>
+  </div>
+
+  <!-- 40 -->
+  <div class="card theme-antiracism" data-cat="antiracism">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">40</span><span class="tag">Anti-Racism</span></div>
+      <div class="concept">Reparations</div>
+      <div class="author">racial_wealth_gap_notes · Sen. Booker</div>
+      <div class="definition">Financial compensation to descendants of enslaved people as redress for documented, policy-created harms. Core argument for reparations: the racial wealth gap is <strong>policy-made</strong>, not the result of personal choices or cultural differences — only policy can fix it. Market forces will not close a 300-year head start.</div>
+      <div class="formula">"Starting a race 300 years behind and expecting someone to catch up — without intervention — is not a fair race." — Sen. Cory Booker<br/><br/>Key objections: practical implementation complexity; questions of eligibility and fiscal cost.</div>
+    </div>
+  </div>
+
+  <!-- 41 -->
+  <div class="card theme-culture" data-cat="culture">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">41</span><span class="tag">Culture &amp; Identity</span></div>
+      <div class="concept">Three Epoch-Making Events of 21st-Century Racism</div>
+      <div class="author">Elias (2021)</div>
+      <div class="definition">Three events that substantially intensified racism and xenophobia globally:</div>
+      <div class="pill-list">
+        <span class="pill">1. <strong>9/11 (2001)</strong> — unleashed anti-Muslim sentiment; securitisation of immigration in the West</span>
+        <span class="pill">2. <strong>2008 Global Financial Crisis</strong> — triggered racism and xenophobia towards migrants worldwide; scapegoating the vulnerable</span>
+        <span class="pill">3. <strong>COVID-19 Pandemic</strong> — triggered anti-Asian racism and xenophobia; surge in cyber-racism globally</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 42 -->
+  <div class="card theme-theory" data-cat="theory">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">42</span><span class="tag">Theory</span></div>
+      <div class="concept">Orientalism</div>
+      <div class="author">Edward Said (2003)</div>
+      <div class="definition">A critical analysis of how the Western scholarly and cultural tradition constructed "the Orient" — the Middle East, Asia, and North Africa — as a homogeneous, exotic, backward, and potentially threatening "other" in contrast to a rational, modern, superior West. Said demonstrates the <strong>othering, homogenising, and essentialist</strong> Western conception of Muslims. Orientalism is not merely academic — it has shaped colonial policy, military intervention, and continues to underpin Islamophobia.</div>
+    </div>
+  </div>
+
+  <!-- 43 -->
+  <div class="card theme-power" data-cat="power">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">43</span><span class="tag">Power</span></div>
+      <div class="concept">Foucault — Power and Resistance</div>
+      <div class="author">Michel Foucault · Session 4 Slides</div>
+      <div class="definition">Foucault's foundational insight on the relationship between power and resistance: <strong>"Where there is power, there is resistance."</strong> Power is not a possession held by a single actor but a relation that circulates through all social relationships. Because power is relational and ubiquitous, resistance is always possible — power cannot be total. This insight underpins the course's argument that social change is possible despite the deeply embedded nature of systemic racism and patriarchy.</div>
+    </div>
+  </div>
+
+  <!-- 44 -->
+  <div class="card theme-neoliberal" data-cat="neoliberal">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★☆☆</div>
+      <div><span class="rank">44</span><span class="tag">Neoliberalism</span></div>
+      <div class="concept">New Values vs. Traditional Values: The Disconnection</div>
+      <div class="author">Session 4 Slides</div>
+      <div class="definition">The global market brings new values (individualism, competition, consumerism) that conflict with traditional values (solidarity, communal ownership, alternative notions of happiness). This conflict generates two types of reactions:</div>
+      <div class="pill-list">
+        <span class="pill">1. <strong>Fundamentalist reactions</strong> (backward-looking): nostalgia, ethnic nationalism, religious extremism</span>
+        <span class="pill">2. <strong>New alternatives for social change</strong> (forward-looking): new social movements, cooperatives, solidarity economy</span>
+      </div>
+      <div class="formula">Market dominance creates disconnection because it: (1) clashes with traditional cultures; (2) changes essential elements of Western Modernity — Human Rights, Democracy, and the Welfare State.</div>
+    </div>
+  </div>
+
+  <!-- 45 -->
+  <div class="card theme-racism" data-cat="racism">
+    <div class="card-band"></div>
+    <div class="card-body">
+      <div class="likelihood">★★★★★</div>
+      <div><span class="rank">45</span><span class="tag">Racism</span></div>
+      <div class="concept">Session 4: Central Intellectual Arc</div>
+      <div class="author">ESADE C8 — Synthesis</div>
+      <div class="definition">The intellectual architecture of Session 4:</div>
+      <div class="formula">
+        <strong>Culture, Values, Identity</strong> → socially constructed; invisible glasses shaping perception<br/>↓<br/>
+        <strong>Neoliberal globalisation</strong> → loss of control, disenfranchisement → far-right movements<br/>↓<br/>
+        <strong>Power</strong>: 3 faces (Dahl → Nussbaum → Lukes) → mind-shaping is most insidious<br/>↓<br/>
+        <strong>Race</strong>: not biological → invented 1453 to justify exploitation → spread through colonialism<br/>↓<br/>
+        <strong>Racism</strong>: episodic (tip) vs. systemic (iceberg) → Macpherson definition<br/>↓<br/>
+        <strong>Racial Wealth Gap</strong>: 246 years of slavery → broken promises → redlining → subprime → $171k vs. $17.6k<br/>↓<br/>
+        <strong>Solution</strong>: See power (visible + invisible) → then transform it. "Where there is power, there is resistance." (Foucault)
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>ESADE · Socio-Political Environment of Businesses · C8 · Session 4 · 45 flashcards</footer>
+
+<script>
+  function filterCards(cat, event) {
+    const cards = document.querySelectorAll('.card');
+    let count = 0;
+    cards.forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) { card.classList.remove('hidden'); count++; }
+      else { card.classList.add('hidden'); }
+    });
+    document.getElementById('count').textContent = count;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    if (event && event.target) event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>

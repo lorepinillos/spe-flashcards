@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 5 Flashcards – Platform Capitalism & Digital Society</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gig:#1d4ed8;     --gig-l:#dbeafe;
+  --algo:#7c3aed;    --algo-l:#ede9fe;
+  --ineq:#dc2626;    --ineq-l:#fee2e2;
+  --media:#b45309;   --media-l:#fef3c7;
+  --tech:#0e7490;    --tech-l:#cffafe;
+  --sol:#15803d;     --sol-l:#dcfce7;
+  --bg:#f1f5f9;--white:#fff;--text:#1e293b;--muted:#64748b;
+  --radius:16px;--shadow:0 4px 20px rgba(0,0,0,.12);
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{background:linear-gradient(135deg,#1e293b,#334155);color:#fff;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header h1{font-size:1.3rem;font-weight:700}
+header p{font-size:.8rem;opacity:.65;margin-top:3px}
+.mode-btns{display:flex;gap:8px}
+.mode-btn{padding:8px 18px;border:2px solid rgba(255,255,255,.35);border-radius:40px;background:transparent;color:#fff;font-size:.85rem;font-weight:600;cursor:pointer;transition:.2s}
+.mode-btn:hover,.mode-btn.active{background:#fff;color:#1e293b;border-color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px;padding:10px 28px;background:#fff;border-bottom:1px solid #e2e8f0}
+.leg{display:flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:20px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+#fc-view,#pin-view{display:none}
+#fc-view.on,#pin-view.on{display:block}
+#fc-view{padding:28px 16px}
+.fc-wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:20px;align-items:center}
+.prog-row{width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.prog-text{font-size:.8rem;color:var(--muted)}
+.stats{display:flex;gap:14px}
+.stat{text-align:center}
+.stat-n{font-size:1.2rem;font-weight:700}
+.stat-l{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.s-know .stat-n{color:#15803d}.s-again .stat-n{color:#dc2626}.s-left .stat-n{color:#1d4ed8}
+.prog-bar{width:100%;height:6px;background:#e2e8f0;border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#1d4ed8,#7c3aed,#15803d);border-radius:4px;transition:width .4s}
+.card-box{width:100%;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;border-top:6px solid #e2e8f0;transition:box-shadow .2s}
+.card-box:hover{box-shadow:0 6px 28px rgba(0,0,0,.16)}
+.card-front{padding:40px 36px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;min-height:260px;justify-content:center}
+.c-emoji{font-size:3.5rem;line-height:1}
+.c-cat{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:3px 12px;border-radius:20px}
+.c-term{font-size:1.5rem;font-weight:700;line-height:1.25}
+.c-hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+.card-back{display:none;padding:32px 36px;gap:14px;flex-direction:column;border-top:1px solid #f1f5f9;background:#fafafa;min-height:260px}
+.card-back.show{display:flex}
+.b-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.b-emoji{font-size:1.8rem;line-height:1}
+.b-term{font-size:1.1rem;font-weight:700}
+.b-cat{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 10px;border-radius:12px}
+.divider{height:1px;background:#e2e8f0}
+.b-def{font-size:.93rem;line-height:1.65}
+.b-extra{font-size:.8rem;color:var(--muted);line-height:1.5;padding-top:10px;border-top:1px dashed #e2e8f0}
+.action-row{width:100%;display:none;gap:12px}
+.action-row.show{display:flex}
+.act-btn{flex:1;padding:15px;border:none;border-radius:14px;font-size:.95rem;font-weight:700;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.act-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-know{background:#dcfce7;color:#15803d}
+.btn-again{background:#fee2e2;color:#dc2626}
+.nav-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.nav-btn{padding:8px 16px;border:1px solid #e2e8f0;border-radius:40px;background:#fff;font-size:.82rem;cursor:pointer;transition:.15s;color:var(--text)}
+.nav-btn:hover{background:#f1f5f9}
+.nav-btn.pri{background:#1e293b;color:#fff;border-color:#1e293b}
+#done-screen{display:none;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:40px 20px}
+#done-screen.show{display:flex}
+#done-screen h2{font-size:1.8rem}
+#done-screen p{color:var(--muted);max-width:400px;line-height:1.55}
+#pin-view{padding:20px}
+.pin-title{text-align:center;margin-bottom:18px;color:var(--muted);font-size:1rem;font-weight:700}
+.masonry{columns:4 260px;column-gap:14px}
+.pin{break-inside:avoid;margin-bottom:14px;border-radius:14px;background:var(--white);box-shadow:var(--shadow);overflow:hidden;border-left:5px solid #e2e8f0;transition:.2s}
+.pin:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.15)}
+.pin-body{padding:18px}
+.p-cat{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 9px;border-radius:12px;display:inline-block;margin-bottom:9px}
+.p-emoji{display:block;margin-bottom:7px;line-height:1}
+.p-term{font-weight:700;margin-bottom:7px;line-height:1.25}
+.p-def{color:#475569;line-height:1.55}
+.p-extra{margin-top:9px;font-size:.76rem;color:var(--muted);line-height:1.45;padding-top:8px;border-top:1px solid #f1f5f9}
+.sz-lg .p-emoji{font-size:2.4rem}.sz-lg .p-term{font-size:1.1rem}.sz-lg .p-def{font-size:.88rem}
+.sz-md .p-emoji{font-size:1.9rem}.sz-md .p-term{font-size:1rem}.sz-md .p-def{font-size:.83rem}
+.sz-sm .p-emoji{font-size:1.4rem}.sz-sm .p-term{font-size:.88rem}.sz-sm .p-def{font-size:.78rem}
+.gig  {background:var(--gig-l);  color:var(--gig);  border-left-color:var(--gig)!important;  border-top-color:var(--gig)!important}
+.algo {background:var(--algo-l); color:var(--algo); border-left-color:var(--algo)!important; border-top-color:var(--algo)!important}
+.ineq {background:var(--ineq-l); color:var(--ineq); border-left-color:var(--ineq)!important; border-top-color:var(--ineq)!important}
+.media{background:var(--media-l);color:var(--media);border-left-color:var(--media)!important;border-top-color:var(--media)!important}
+.tech {background:var(--tech-l); color:var(--tech); border-left-color:var(--tech)!important; border-top-color:var(--tech)!important}
+.sol  {background:var(--sol-l);  color:var(--sol);  border-left-color:var(--sol)!important;  border-top-color:var(--sol)!important}
+.card-box.gig  {border-top-color:var(--gig)}
+.card-box.algo {border-top-color:var(--algo)}
+.card-box.ineq {border-top-color:var(--ineq)}
+.card-box.media{border-top-color:var(--media)}
+.card-box.tech {border-top-color:var(--tech)}
+.card-box.sol  {border-top-color:var(--sol)}
+@media(max-width:580px){header h1{font-size:1.05rem}.c-term{font-size:1.2rem}.card-front{padding:28px 20px}.card-back{padding:24px 20px}.masonry{columns:1}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>📚 Session 5 — Platform Capitalism &amp; Digital Society</h1>
+    <p>30 concepts · 6 categories · 2 study modes</p>
+  </div>
+  <div class="mode-btns">
+    <button class="mode-btn active" id="btn-fc"  onclick="setMode('fc')">🃏 Flashcards</button>
+    <button class="mode-btn"        id="btn-pin" onclick="setMode('pin')">🔲 Pinterest</button>
+  </div>
+</header>
+<div class="legend">
+  <span class="leg gig">  <span class="dot" style="background:var(--gig)"></span>Gig Economy &amp; Labor</span>
+  <span class="leg algo"> <span class="dot" style="background:var(--algo)"></span>Algorithmic Power</span>
+  <span class="leg ineq"> <span class="dot" style="background:var(--ineq)"></span>Digital Inequality</span>
+  <span class="leg media"><span class="dot" style="background:var(--media)"></span>Social Media &amp; Democracy</span>
+  <span class="leg tech"> <span class="dot" style="background:var(--tech)"></span>Technology &amp; Society</span>
+  <span class="leg sol">  <span class="dot" style="background:var(--sol)"></span>Alternatives &amp; Solutions</span>
+</div>
+<div id="fc-view" class="on">
+  <div class="fc-wrap">
+    <div class="prog-row" style="width:100%">
+      <span class="prog-text" id="prog-text">Card 1 of 30</span>
+      <div class="stats">
+        <div class="stat s-know"><div class="stat-n" id="s-know">0</div><div class="stat-l">✅ Know it</div></div>
+        <div class="stat s-again"><div class="stat-n" id="s-again">0</div><div class="stat-l">🔄 Studying</div></div>
+        <div class="stat s-left"><div class="stat-n" id="s-left">30</div><div class="stat-l">📌 Left</div></div>
+      </div>
+    </div>
+    <div style="width:100%"><div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div></div>
+    <div class="card-box" id="card-box" onclick="flipCard()">
+      <div class="card-front" id="card-front"></div>
+      <div class="card-back"  id="card-back"></div>
+    </div>
+    <div class="action-row" id="action-row">
+      <button class="act-btn btn-know"  onclick="event.stopPropagation();markKnow()">✅ I knew it!</button>
+      <button class="act-btn btn-again" onclick="event.stopPropagation();markAgain()">🔄 Study again</button>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="prevCard()">← Prev</button>
+      <button class="nav-btn" onclick="shuffle()">🔀 Shuffle</button>
+      <button class="nav-btn" onclick="restart()">↺ Restart</button>
+      <button class="nav-btn pri" onclick="nextCard()">Next →</button>
+    </div>
+    <div id="done-screen">
+      <div style="font-size:4.5rem">🎉</div>
+      <h2>Round complete!</h2>
+      <p id="done-msg"></p>
+      <div class="nav-row"><button class="nav-btn pri" onclick="restart()">↺ Start over</button></div>
+    </div>
+  </div>
+</div>
+<div id="pin-view">
+  <p class="pin-title">All 30 concepts · sorted by relevance · scroll to explore</p>
+  <div class="masonry" id="pin-grid"></div>
+</div>
+<script>
+const cards=[
+  // GIG ECONOMY & LABOR
+  {id:1,emoji:'📱',cat:'gig',sz:'lg',
+   term:'Platform Capitalism',
+   def:'An economic system where digital platforms (GAFAM) act as intermediaries connecting service providers to customers. Revolutionises labour regimes by shifting risk entirely onto workers while platforms extract profit without assuming contractual responsibility.',
+   extra:'Key mechanism: platform avoids direct hiring → no benefits, no protections, no sick pay. Workers own their own tools but bear all costs. A 21st-century rentier relationship.'},
+  {id:2,emoji:'🔗',cat:'gig',sz:'lg',
+   term:'Bridled Labor (Moulier-Boutang)',
+   def:'Forms of employment that are not fully free — where migrant workers are trapped in labour relations that allow them to subsist but deny fundamental rights. Emerges from the collision between extreme platform flexibility and rigid migration regimes.',
+   extra:'Result: workers cannot leave (they need income to survive) but have no rights (they are classified as independent). Neither free labour nor slavery — a new category of unfreedom.'},
+  {id:3,emoji:'⏳',cat:'gig',sz:'md',
+   term:'Temporariness Trap',
+   def:'Platform work is perceived as a stopgap solution — but ends up being extended indefinitely. For migrants, it is supposed to be a bridge to regularisation; that expectation is usually frustrated.',
+   extra:'Psychological effect: generates a subjectivity marked by forced entrepreneurship, self-exploitation, and class repositioning. The "temporary" becomes permanent by design.'},
+  {id:4,emoji:'🔄',cat:'gig',sz:'md',
+   term:'Segmented Integration',
+   def:'Platform work allows migrants to access the labour market and earn income WITHOUT guaranteeing social rights, legal stability, or institutional recognition. Partial economic inclusion alongside persistent social exclusion.',
+   extra:'Paradox: visible in the economy (delivering food, driving) but invisible to institutions (no contract, no union, no benefits). Present in the city; absent from its protections.'},
+  {id:5,emoji:'🕵️',cat:'gig',sz:'md',
+   term:'Account Rental System',
+   def:'Migrant workers access platforms via profiles registered in third parties\' names. They must hand over up to 30% of income to the account holder — described as a "mafia-style exploitation fee."',
+   extra:'Consequence: compounds vulnerability — worker is invisible to platform AND to immigration authorities, cannot access earnings data, and is fully dependent on the account holder.'},
+  {id:6,emoji:'🏙️',cat:'gig',sz:'sm',
+   term:'Digital Proletariat',
+   def:'A new class of city workers omnipresent in the urban landscape — couriers, drivers, cleaners — but legally invisible as a formal labour force. No stable contracts, no union representation, no guaranteed benefits.',
+   extra:'Urban impact: streets, squares, and sidewalks become their open-air offices. They appropriate public infrastructure for work that generates private profit.'},
+
+  // ALGORITHMIC POWER
+  {id:7,emoji:'🏢',cat:'algo',sz:'lg',
+   term:'Code Ceiling',
+   def:'The digital equivalent of the glass ceiling: algorithmic management prevents career advancement regardless of performance. Entry-level gig workers are managed entirely by algorithms and rarely interact with human coworkers — so there is no pathway upward.',
+   extra:'Examples: Uber drivers will never run Uber; Amazon package deliverers will never become executives. The algorithm is both manager AND ceiling. No meritocratic ladder exists.'},
+  {id:8,emoji:'👁️',cat:'algo',sz:'lg',
+   term:'Algorithmic Management & Surveillance',
+   def:'Constant monitoring of workers by AI systems that determine pay, routes, ratings, and penalties — without human judgment. Workers are managed by an opaque black box optimised for efficiency and profit.',
+   extra:'Examples: Meituan/Ele.me algorithms reduce pay if delivery deadline missed · Amazon workers tracked at "Amazon pace" (between walking and jogging). Exhausting rhythms, constant stress, injury risks.'},
+  {id:9,emoji:'♟️',cat:'algo',sz:'md',
+   term:'Feudalism Parallels (Platform Economy)',
+   def:'Platform owners extract value from worker-operated means of production — like lords extracting surplus from peasants. Workers own their tools but bear all costs; platforms unilaterally change terms; the house always wins.',
+   extra:'Key difference from feudalism: workers CHOSE to enter; but once in, exit is structurally prevented by debt, dependency, and lack of alternatives. A voluntary servitude.'},
+  {id:10,emoji:'🕳️',cat:'algo',sz:'md',
+   term:'Algorithmic Inequality Trap',
+   def:'Once trapped in gig work, feedback loops compound the situation. Other algorithms then penalise the same workers: access to welfare, lending, insurance, healthcare, and even custodial sentences are determined by automated systems.',
+   extra:'Term: "Digital poorhouse." Being poor in the gig economy triggers algorithmic penalties across ALL life domains — housing, credit, justice — making escape structurally near-impossible.'},
+  {id:11,emoji:'📊',cat:'algo',sz:'sm',
+   term:'Three Zones of Social Impact',
+   def:'1. Integration Zone: stable job → solid social relationships → meaningful existence.\n2. Vulnerability Zone: precarious job → fragile relationships → fragile convictions.\n3. Exclusion Zone: no job → social isolation → insignificant existence.',
+   extra:'Platform capitalism systematically pushes workers toward zones 2 and 3 while making zone 1 structurally inaccessible for gig workers.'},
+
+  // DIGITAL INEQUALITY
+  {id:12,emoji:'📉',cat:'ineq',sz:'lg',
+   term:'K-Shaped Recovery',
+   def:'An economic recovery where the prospects of those at the top SOAR while everyone else\'s fortunes DIVE — creating a K shape instead of uniform growth. Caused by AI, algorithms, and automation reshaping the workforce.',
+   extra:'Contrast with traditional recovery where all sectors improve together. The K-shape is the economic signature of platform capitalism: extreme gains at the top, structural decline at the bottom.'},
+  {id:13,emoji:'🏗️',cat:'ineq',sz:'lg',
+   term:'New Digital Divide (3-Tier Class System)',
+   def:'A three-tiered class structure created by algorithmic capitalism:\n1. Masses who WORK FOR algorithms (gig workers)\n2. Privileged professionals who DESIGN AND TRAIN algorithmic systems\n3. Ultra-wealthy aristocracy who OWN the algorithmic platforms',
+   extra:'The divide is not just about access to technology — it is about who controls it, who is controlled by it, and who profits from it. Education alone does not bridge these tiers.'},
+  {id:14,emoji:'👥',cat:'ineq',sz:'lg',
+   term:'The Precariate (Guy Standing)',
+   def:'A new social class existing without predictability or security. Result of unrestricted digitalisation and automation. Lacks stable employment, social protections, and the ability to construct a coherent life plan.',
+   extra:'Historical novelty: no previous social class was defined by the absence of stability itself. Proposed solution: Universal Basic Income — but requires extraordinary political will to implement.'},
+  {id:15,emoji:'🔋',cat:'ineq',sz:'md',
+   term:'Job Polarisation',
+   def:'Middle-skill jobs are eroded; growth occurs only at high-skill and low-skill extremes. Automation eliminates the middle — leaving highly paid tech/professional roles and low-paid service/gig roles with nothing in between.',
+   extra:'Since 1990: every US recession followed by a jobless recovery. COVID-19 accelerated displacement. The middle class is structurally disappearing from the labour market.'},
+  {id:16,emoji:'🎓',cat:'ineq',sz:'sm',
+   term:'Automation Vulnerability by Sector',
+   def:'High exposure (50%+ replacement): office/admin support, transport, production.\nModerate exposure: manufacturing, healthcare support, retail.\nLow exposure: education, arts, professional services.',
+   extra:'By 2025: 97 million new jobs will emerge; 85 million will be displaced. Data analysis, AI/ML, digital transformation roles grow. Data entry, secretaries, factory workers decline.'},
+
+  // SOCIAL MEDIA & DEMOCRACY
+  {id:17,emoji:'🫧',cat:'media',sz:'lg',
+   term:'Filter Bubbles & Echo Chambers',
+   def:'Algorithmic curation creates environments where users see primarily information they agree with. Each exposure reinforces existing beliefs, making it structurally difficult to encounter opposing viewpoints.',
+   extra:'Mechanism: algorithms optimise for engagement → emotional content wins → outrage and confirmation travel fastest. Users are not choosing to be narrow — they are being algorithmically funnelled.'},
+  {id:18,emoji:'💢',cat:'media',sz:'lg',
+   term:'Affective Polarisation',
+   def:'Emotional polarisation: the development of hostile attitudes and negative stereotypes toward opposing groups — not just ideological disagreement, but deep emotional hostility. Filter bubbles + confirmation bias → societal fragmentation.',
+   extra:'Key distinction: ideological polarisation = disagreeing on policies; affective polarisation = hating the other side as people. Democracy can survive the former; the latter is far more dangerous.'},
+  {id:19,emoji:'🎭',cat:'media',sz:'lg',
+   term:'Democratic Vulnerability (Harari)',
+   def:'"Reliance on the heart might prove to be the Achilles heel of liberal democracy. For once somebody gains the technological ability to hack and manipulate the human heart, democratic politics will mutate into an emotional puppet show."',
+   extra:'Case study: Cambridge Analytica — psychological profiling + micro-targeting used to manipulate voters in 2016 US election and Brexit referendum. Emotions weaponised at scale through big data.'},
+  {id:20,emoji:'🕵️‍♂️',cat:'media',sz:'md',
+   term:'Surveillance Capitalism',
+   def:'An economic model where personal data is extracted, analysed, and sold to predict and modify human behaviour. User behaviour is the raw material; attention and behavioural change are the products sold to advertisers.',
+   extra:'Power concentration: enormous data and influence in hands of a few corporations. Users are not the customer — they are the product being shaped and sold.'},
+  {id:21,emoji:'🧠',cat:'media',sz:'sm',
+   term:'Algorithmic Authority Risk (Harari)',
+   def:'Society gradually learns to trust algorithms on more issues while simultaneously losing the ability to make decisions independently. "We google" rather than "we search" — truth is increasingly defined by top search results.',
+   extra:'Implication: as AI systems (like ChatGPT) are trusted more, human independent reasoning atrophies. Delegating cognition to algorithms is not neutral — it reshapes what we think is true.'},
+
+  // TECHNOLOGY & SOCIETY
+  {id:22,emoji:'🤖',cat:'tech',sz:'lg',
+   term:'AI as Process vs. Project (Rodrik)',
+   def:'Critical question: is AI an inevitable process — or a human project we can shape? Treating AI as unstoppable makes the same mistake as treating globalisation as inevitable. Society must ACTIVELY shape and regulate AI rather than adapt passively.',
+   extra:'Warning: consequences of non-action will be "quite undesirable." Technology is not neutral — it reflects choices made by those who build and deploy it. Those choices can be changed.'},
+  {id:23,emoji:'🚁',cat:'tech',sz:'lg',
+   term:'Slaughterbots / Autonomous Weapons',
+   def:'Autonomous weapons combining existing technologies (drones, AI, facial recognition, explosives) to make kill decisions WITHOUT human intervention. A $25M order provides capacity to "kill half a city." Available today.',
+   extra:'Systemic risk: attribution is impossible, proliferation to non-state actors is inevitable, and targeting based on political affiliation (social media posts) is feasible. Nuclear deterrence logic does not apply.'},
+  {id:24,emoji:'⚖️',cat:'tech',sz:'md',
+   term:'AI vs. Human Consciousness (Harari)',
+   def:'The danger: investing heavily in AI while underinvesting in human consciousness development. Sophisticated AI only empowers natural human stupidity. We must invest in human wisdom at least as much as in AI capability.',
+   extra:'"Dollar for dollar, minute for minute" — equal investment in advancing human consciousness as in improving AI. Technical advancement without moral development creates a dystopian scenario.'},
+  {id:25,emoji:'🔬',cat:'tech',sz:'sm',
+   term:'Technology Neutrality Principle',
+   def:'Technology is intrinsically neither good nor bad — the use to which it is put makes the difference. The same drone technology can deliver medicine or carry weapons. Outcomes depend on human choices and governance.',
+   extra:'Implication: "The spirit that has brought forth technology must contain within itself that which brings what has been created back into its order." (Jaspers) — Innovation must serve human purpose.'},
+
+  // ALTERNATIVES & SOLUTIONS
+  {id:26,emoji:'🤝',cat:'sol',sz:'lg',
+   term:'Cooperative Model vs. Platform Capitalism',
+   def:'Worker-controlled alternatives to hegemonic platforms with three pillars:\n1. Democratic ownership (horizontal structures)\n2. Fair working conditions and stable jobs\n3. Socio-environmental commitment\nDecisions made by workers for workers — not for external investors.',
+   extra:'Examples: Les Mercedes (women-led, 100% electric), Mensakas (migrant regularisation), Som Ecologística (11-cooperative federation). Prove viability but face asymmetric competition from VC-funded platforms.'},
+  {id:27,emoji:'📋',cat:'sol',sz:'md',
+   term:'Platform Regulation Framework',
+   def:'Four pillars for governing platform capitalism:\n1. Transparency: labour data + open-source software\n2. Employment: fair, legally enforceable contracts\n3. Accountability: algorithmic auditing of task assignment and pay\n4. Alternatives: support cooperatives and social-economy initiatives',
+   extra:'Example: Spain\'s "Rider Law" (Royal Decree-Law 9/2021) requires transparency in algorithmic decision-making. Barcelona\'s Special Plan requires companies to provide internal rider areas.'},
+  {id:28,emoji:'🏘️',cat:'sol',sz:'md',
+   term:'Micro-Logistics Hubs',
+   def:'Small urban distribution centres where couriers can pick up orders, recharge vehicles, and access basic services (water, toilets, rest areas). Decongests sidewalks, improves safety, and acknowledges gig workers as legitimate urban actors.',
+   extra:'Key insight: more precarious contractual status = greater dependency on public space. More formal employment = access to private facilities. Urban policy can leverage this to incentivise better labour standards.'},
+  {id:29,emoji:'🌐',cat:'sol',sz:'md',
+   term:'Obstacles to Cooperative Consolidation',
+   def:'Cooperatives face asymmetric competition: platforms use VC funding, tax avoidance, and labour law evasion to price below profitability. Consumer expectations of instant delivery at minimal cost entrench dominant platforms.',
+   extra:'Internal challenge: balancing social mission with economic sustainability. External challenge: limited institutional support and late implementation of protective legislation like the Rider Law.'},
+  {id:30,emoji:'📚',cat:'sol',sz:'sm',
+   term:'Education for the AI Era (Walsh)',
+   def:'The challenge is not using AI in teaching — it is teaching people how to HARNESS machine intelligence in their careers. Lifelong learning and constant retraining must replace the one-time degree model.',
+   extra:'Business responsibility: AT&T retrained half its workforce. Cisco, IBM, Caterpillar, McKinsey, JPMorgan offered internships and curriculum improvements. Retraining is not charity — it is necessary for workforce agility.'},
+];
+
+const catName={
+  gig:'Gig Economy & Labor',algo:'Algorithmic Power',ineq:'Digital Inequality',
+  media:'Social Media & Democracy',tech:'Technology & Society',sol:'Alternatives & Solutions'
+};
+
+let deck=[...cards],idx=0,knownIds=new Set(),againIds=new Set(),revealed=false;
+
+function setMode(m){
+  document.getElementById('fc-view').classList.toggle('on',m==='fc');
+  document.getElementById('pin-view').classList.toggle('on',m==='pin');
+  document.getElementById('btn-fc').classList.toggle('active',m==='fc');
+  document.getElementById('btn-pin').classList.toggle('active',m==='pin');
+  if(m==='pin') buildPin();
+}
+function render(){
+  const done=document.getElementById('done-screen'),box=document.getElementById('card-box'),actRow=document.getElementById('action-row');
+  if(deck.length===0){box.style.display='none';actRow.classList.remove('show');done.classList.add('show');const k=knownIds.size,a=againIds.size;document.getElementById('done-msg').textContent=`You knew ${k} card${k!==1?'s':''} and are still studying ${a}. `+(a===0?'Perfect score! 🏆':'Keep reviewing the marked ones!');updateProgress();return;}
+  done.classList.remove('show');box.style.display='';actRow.classList.remove('show');revealed=false;
+  const c=deck[idx];
+  document.getElementById('card-front').innerHTML=`<div class="c-emoji">${c.emoji}</div><span class="c-cat ${c.cat}">${catName[c.cat]}</span><div class="c-term">${c.term}</div><div class="c-hint">👆 Click to reveal definition</div>`;
+  document.getElementById('card-back').className='card-back';
+  document.getElementById('card-back').innerHTML=`<div class="b-header"><span class="b-emoji">${c.emoji}</span><div><span class="b-cat ${c.cat}">${catName[c.cat]}</span><div class="b-term">${c.term}</div></div></div><div class="divider"></div><div class="b-def">${c.def.replace(/\n/g,'<br>')}</div>${c.extra?`<div class="b-extra">${c.extra}</div>`:''}`;
+  document.getElementById('card-box').className='card-box '+c.cat;
+  updateProgress();
+}
+function updateProgress(){
+  const total=cards.length,done=knownIds.size;
+  document.getElementById('prog-text').textContent=deck.length>0?`Card ${idx+1} of ${deck.length} remaining`:'Done!';
+  document.getElementById('prog-fill').style.width=(done/total*100)+'%';
+  document.getElementById('s-know').textContent=knownIds.size;document.getElementById('s-again').textContent=againIds.size;document.getElementById('s-left').textContent=deck.length;
+}
+function flipCard(){if(deck.length===0)return;if(!revealed){revealed=true;document.getElementById('card-back').classList.add('show');document.getElementById('action-row').classList.add('show');}else{revealed=false;document.getElementById('card-back').classList.remove('show');document.getElementById('action-row').classList.remove('show');}}
+function markKnow(){const c=deck[idx];knownIds.add(c.id);againIds.delete(c.id);deck.splice(idx,1);if(idx>=deck.length&&deck.length>0)idx=0;render();}
+function markAgain(){const c=deck[idx];againIds.add(c.id);deck.splice(idx,1);deck.push(c);if(idx>=deck.length)idx=0;render();}
+function nextCard(){if(deck.length===0)return;idx=(idx+1)%deck.length;render();}
+function prevCard(){if(deck.length===0)return;idx=(idx-1+deck.length)%deck.length;render();}
+function shuffle(){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}idx=0;render();}
+function restart(){deck=[...cards];knownIds.clear();againIds.clear();idx=0;document.getElementById('done-screen').classList.remove('show');document.getElementById('card-box').style.display='';render();}
+function buildPin(){
+  const grid=document.getElementById('pin-grid');grid.innerHTML='';
+  const order={lg:0,md:1,sm:2};
+  [...cards].sort((a,b)=>order[a.sz]-order[b.sz]).forEach(c=>{
+    const p=document.createElement('div');p.className=`pin sz-${c.sz} ${c.cat}`;
+    p.innerHTML=`<div class="pin-body"><span class="p-cat ${c.cat}">${catName[c.cat]}</span><span class="p-emoji">${c.emoji}</span><div class="p-term">${c.term}</div><div class="p-def">${c.def.replace(/\n/g,'<br>')}</div>${c.extra?`<div class="p-extra">${c.extra}</div>`:''}</div>`;
+    grid.appendChild(p);
+  });
+}
+render();
+</script>
+</body>
+</html>
